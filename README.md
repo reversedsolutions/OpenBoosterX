@@ -81,13 +81,7 @@ Requires Visual Studio 2022 (or Build Tools 2022) and the .NET Framework 4.8 Dev
 msbuild OpenBoosterX.sln /p:Configuration=Release /t:Rebuild
 ```
 
-Output binaries are placed in `src/BoosterX/bin/Release/`:
-- `BoosterX.exe`
-- `NvNative.dll`
-- `PIManagerX.dll`
-- `libSkiaSharp.dll`
-- `wfpx.dll`
-- `de/`, `es/`, `fr/`, `it/`, `ja/`, `pl/`, `ru/`, `sv/`, `tr/`, `zh-cn/`, `zh-hant/`
+Output binary is a single standalone executable placed in `src/BoosterX/bin/Release/BoosterX.exe` (all managed and native dependencies are embedded inside the executable).
 
 ## Run
 

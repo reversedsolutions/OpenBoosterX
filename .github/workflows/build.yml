@@ -22,31 +22,23 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
-      - name: Build Release
+      - name: Build Single-File Release
         run: msbuild OpenBoosterX.sln /p:Configuration=Release /t:Rebuild /m
 
       - name: Package & Compute SHA-256
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          $zipPath = "dist/OpenBoosterX-win-x64.zip"
-          Compress-Archive -Path "src/BoosterX/bin/Release/*" -DestinationPath $zipPath -Force
+          Copy-Item -Path "src/BoosterX/bin/Release/BoosterX.exe" -Destination "dist/BoosterX.exe" -Force
 
-          $zipHash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLower()
-          $exeHash = (Get-FileHash -Path "src/BoosterX/bin/Release/BoosterX.exe" -Algorithm SHA256).Hash.ToLower()
-
-          @(
-            "$zipHash  OpenBoosterX-win-x64.zip"
-            "$exeHash  BoosterX.exe"
-          ) | Set-Content -Path "dist/SHA256SUMS.txt" -Encoding ASCII
-
-          "ZIP_SHA256=$zipHash" >> $env:GITHUB_ENV
+          $exeHash = (Get-FileHash -Path "dist/BoosterX.exe" -Algorithm SHA256).Hash.ToLower()
+          "$exeHash  BoosterX.exe" | Set-Content -Path "dist/SHA256SUMS.txt" -Encoding ASCII
           "EXE_SHA256=$exeHash" >> $env:GITHUB_ENV
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OpenBoosterX-win-x64
+          name: BoosterX-win-x64
           path: dist/
 
       - name: Publish GitHub Release
@@ -59,9 +51,8 @@ jobs:
           body: |
             ## Checksums (SHA-256)
             ```text
-            ${{ env.ZIP_SHA256 }}  OpenBoosterX-win-x64.zip
             ${{ env.EXE_SHA256 }}  BoosterX.exe
             ```
           files: |
-            dist/OpenBoosterX-win-x64.zip
+            dist/BoosterX.exe
             dist/SHA256SUMS.txt
