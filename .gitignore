@@ -3,14 +3,14 @@
 [Oo]bj/
 [Dd]ebug/
 [Rr]elease/
-x64/
-x86/
-ARM64/
-build/
-out/
-dist/
-distribution/
-artifacts/
+/x64/
+/x86/
+/ARM64/
+/build/
+/out/
+/dist/
+/distribution/
+/artifacts/
 
 # Visual Studio & IDE files
 .vs/
