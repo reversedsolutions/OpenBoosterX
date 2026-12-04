@@ -1,0 +1,1498 @@
+<UserControl
+	x:Class="BoosterX.Modules.Common.JsonTweak.UserControls.MaintweakUc" xmlns:usercontrols="clr-namespace:BoosterX.Modules.Common.JsonTweak.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid
+		UIElement.Visibility="{Binding ModeVisibility}">
+		<Grid
+			FrameworkElement.Margin="0,0,0,5">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+			</Grid.RowDefinitions>
+			<Grid
+				Row="0">
+				<Border
+					Tag="BoosterXLinkHighlight"
+					Border.Background="#FF000000"
+					CacheMode="BitmapCache"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Grid
+					FrameworkElement.Margin="15"
+					FrameworkElement.VerticalAlignment="Center">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid
+						Row="0"
+						Column="0"
+						FrameworkElement.VerticalAlignment="Center">
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="auto" />
+							<RowDefinition
+								RowDefinition.Height="auto" />
+						</Grid.RowDefinitions>
+						<Grid
+							Row="0"
+							FrameworkElement.HorizontalAlignment="Left">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+							</Grid.ColumnDefinitions>
+							<Button
+								Grid.Column="0"
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,-8,10,0"
+								Control.FontSize="24"
+								Click="OnClick">
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource ThinVioletTextButtonStyle}"
+										TargetType="{x:Type Button}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding ShowChildList}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+												<Setter
+													Property="ContentControl.Content"
+													Value="+" />
+												<Setter
+													Property="Control.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+											</DataTrigger>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding SignVisibility}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+												<Setter
+													Property="ContentControl.Content"
+													Value="+" />
+												<Setter
+													Property="Control.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+											</DataTrigger>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ShowChildList}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+												<Setter
+													Property="ContentControl.Content"
+													Value="−" />
+												<Setter
+													Property="Control.Foreground"
+													Value="{x:Static ui:ThemeColors.redColor}" />
+											</DataTrigger>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding SignVisibility}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+												<Setter
+													Property="ContentControl.Content"
+													Value="" />
+												<Setter
+													Property="UIElement.IsEnabled"
+													Value="False" />
+												<Setter
+													Property="Control.Foreground"
+													Value="{x:Static ui:ThemeColors.redColor}" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</Button>
+							<mi:MaterialIcon
+								Grid.Column="1"
+								FrameworkElement.Width="23"
+								FrameworkElement.Height="23"
+								FrameworkElement.Margin="0,0,5,0"
+								Control.Foreground="{Binding ModeIconBrush}"
+								Kind="{Binding Icon}"
+								ToolTip="{Binding ModeIconToolTip}" />
+							<CheckBox
+								Name="NameCheckBox"
+								Grid.Column="2"
+								FrameworkElement.Style="{DynamicResource EmptyTweaksToggleStyle}"
+								IsChecked="{Binding ShowDescription, Mode=TwoWay}" />
+							<TextBlock
+								Grid.Column="2"
+								FrameworkElement.Margin="5,0,15,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								IsHitTestVisible="False"
+								TextBlock.TextTrimming="CharacterEllipsis"
+								TextBlock.Text="{Binding Name}" />
+							<Image
+								Grid.Column="3"
+								FrameworkElement.Height="20"
+								FrameworkElement.Margin="10,0,0,0"
+								Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images\ProLabel.png"
+								UIElement.Visibility="{Binding ProVisibility}" />
+							<mi:MaterialIcon
+								Grid.Column="4"
+								FrameworkElement.Width="23"
+								FrameworkElement.Height="23"
+								FrameworkElement.Margin="5,0,0,0"
+								Kind="TestTube"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ToolTip="{Binding ExpToolTip}"
+								UIElement.Visibility="{Binding ExpVisibility}">
+								<Control.Foreground>
+									<SolidColorBrush
+										Color="{x:Static ui:ThemeColors.viloeColorAsColor}" />
+								</Control.Foreground>
+							</mi:MaterialIcon>
+							<Border
+								Grid.Column="5"
+								FrameworkElement.Height="20"
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.VerticalAlignment="Center"
+								Border.Background="{x:Static ui:ThemeColors.redColor}"
+								CornerRadius="4"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ToolTip="{Binding NoSupportText}"
+								UIElement.Visibility="{Binding NoSupportVisibility}">
+								<StackPanel
+									FrameworkElement.Margin="4,1,4,0"
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="13"
+										TextBlock.FontWeight="Bold"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="NOT SUPPORTED" />
+									<mi:MaterialIcon
+										FrameworkElement.Height="13"
+										FrameworkElement.Margin="2,-1,0,0"
+										Control.Foreground="#FFFFFFFF"
+										Kind="Error" />
+								</StackPanel>
+							</Border>
+							<mi:MaterialIcon
+								Grid.Column="6"
+								FrameworkElement.Width="23"
+								FrameworkElement.Height="23"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								Kind="{Binding AlertIcon}"
+								ToolTip="{Binding AlertText}"
+								UIElement.Visibility="{Binding AlertVisibility}" />
+							<mi:MaterialIcon
+								Grid.Column="7"
+								FrameworkElement.Width="23"
+								FrameworkElement.Height="23"
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.VerticalAlignment="Center"
+								Control.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+								Kind="AlertBox"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.ShowOnDisabled="True"
+								ToolTip="{Binding WarnText}"
+								UIElement.Visibility="{Binding WarnTextVisibility}" />
+						</Grid>
+					</Grid>
+					<TextBlock
+						Grid.Row="0"
+						Grid.Column="1"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="15"
+						TextBlock.FontWeight="Medium"
+						TextAlignment="Right"
+						TextBlock.Foreground="{Binding StatusForeground}"
+						Opacity="{Binding StatusOpacity}"
+						TextBlock.Text="{Binding Status}" />
+					<CheckBox
+						Name="DefaultCheckBox"
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						UIElement.IsEnabled="{Binding IsInteractionEnabled}"
+						IsChecked="{Binding DoubleSwitchIsChecked, Mode=TwoWay}"
+						FrameworkElement.Style="{Binding DoubleCheckBoxStyle}"
+						UIElement.Visibility="{Binding DoubleCBVisibility}" />
+					<ComboBox
+						Name="cmbSelect"
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Height="23"
+						FrameworkElement.Margin="10,0,0,0"
+						Control.FontSize="13"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+						ItemsControl.ItemsSource="{Binding MultiValues}"
+						UIElement.IsEnabled="{Binding IsInteractionEnabled}"
+						SelectedIndex="{Binding SelectedIndex}"
+						UIElement.Visibility="{Binding MultiVisibility}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<TextBlock
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="{Binding Foreground}"
+									TextBlock.Text="{Binding Name}" />
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ComboBox>
+					<ComboBox
+						Name="CustomValueComboBox"
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Height="23"
+						FrameworkElement.Margin="10,0,0,0"
+						Control.FontSize="13"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+						ItemsControl.ItemsSource="{Binding CustomValues}"
+						UIElement.IsEnabled="{Binding IsInteractionEnabled}"
+						SelectedItem="{Binding CustomSelectedValue}"
+						UIElement.Visibility="{Binding CustomVisibility}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<TextBlock
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="{Binding Foreground}"
+									TextBlock.Text="{Binding Name}" />
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ComboBox>
+					<CheckBox
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Height="30"
+						FrameworkElement.Margin="10,0,0,0"
+						UIElement.IsEnabled="{Binding IsInteractionEnabled}"
+						IsChecked="{Binding IsChecked, Mode=TwoWay}"
+						UIElement.Visibility="{Binding ImportVisibility}">
+						<FrameworkElement.Style>
+							<Style
+								BasedOn="{StaticResource OutlinedStateToggleStyle}"
+								TargetType="{x:Type CheckBox}">
+								<Style.Triggers>
+									<Trigger
+										Property="ToggleButton.IsChecked"
+										Value="True">
+										<Setter
+											Property="ContentControl.Content"
+											Value="{StaticResource cancel}" />
+									</Trigger>
+									<Trigger
+										Property="ToggleButton.IsChecked"
+										Value="False">
+										<Setter
+											Property="ContentControl.Content"
+											Value="{StaticResource import}" />
+									</Trigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</CheckBox>
+					<CheckBox
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Height="30"
+						FrameworkElement.Margin="10,0,0,0"
+						UIElement.IsEnabled="{Binding IsInteractionEnabled}"
+						IsChecked="{Binding IsChecked, Mode=TwoWay}"
+						UIElement.Visibility="{Binding ScriptVisibility}">
+						<FrameworkElement.Style>
+							<Style
+								BasedOn="{StaticResource OutlinedStateToggleStyle}"
+								TargetType="{x:Type CheckBox}">
+								<Style.Triggers>
+									<Trigger
+										Property="ToggleButton.IsChecked"
+										Value="False">
+										<Setter
+											Property="ContentControl.Content"
+											Value="{StaticResource Run}" />
+									</Trigger>
+									<Trigger
+										Property="ToggleButton.IsChecked"
+										Value="True">
+										<Setter
+											Property="ContentControl.Content"
+											Value="{StaticResource cancel}" />
+									</Trigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</CheckBox>
+					<CheckBox
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Height="30"
+						FrameworkElement.Margin="10,0,0,0"
+						IsChecked="{Binding IsChecked, Mode=TwoWay}"
+						UIElement.Visibility="{Binding DebloatVisibility}">
+						<FrameworkElement.Style>
+							<Style
+								BasedOn="{StaticResource OutlinedStateToggleStyle}"
+								TargetType="{x:Type CheckBox}">
+								<Setter
+									Property="UIElement.IsEnabled"
+									Value="{Binding IsInteractionEnabled}" />
+								<Style.Triggers>
+									<Trigger
+										Property="ToggleButton.IsChecked"
+										Value="True">
+										<Setter
+											Property="ContentControl.Content"
+											Value="{StaticResource cancel}" />
+									</Trigger>
+									<Trigger
+										Property="ToggleButton.IsChecked"
+										Value="False">
+										<Setter
+											Property="ContentControl.Content"
+											Value="{StaticResource delete}" />
+									</Trigger>
+									<MultiDataTrigger>
+										<MultiDataTrigger.Conditions>
+											<Condition
+												Value="DEBLOAT"
+												Binding="{Binding TmType}" />
+											<Condition
+												Value="False"
+												Binding="{Binding HasChanges}" />
+											<Condition
+												Value="True"
+												Binding="{Binding IsChecked}" />
+										</MultiDataTrigger.Conditions>
+										<Setter
+											Property="ContentControl.Content"
+											Value="{StaticResource Deleted}" />
+										<Setter
+											Property="UIElement.IsEnabled"
+											Value="False" />
+									</MultiDataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</CheckBox>
+					<Grid
+						Row="1"
+						Column="0"
+						ColumnSpan="3"
+						FrameworkElement.Height="0"
+						FrameworkElement.Margin="0,10,0,0"
+						UIElement.ClipToBounds="True"
+						Opacity="0"
+						UIElement.Visibility="Collapsed"
+						ui:CurrentAnimationHelper.IsExpanded="{Binding CustomValueChangerVisible}">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource EnterCustomValueHex}" />
+						<TextBox
+							Grid.Column="1"
+							FrameworkElement.Width="95"
+							FrameworkElement.HorizontalAlignment="Right"
+							ui:DependencyObjectHelper.Enabled="True"
+							CaretBrush="#FFFFFFFF"
+							Control.FontSize="14"
+							Control.FontWeight="Medium"
+							Control.Foreground="#FFFFFFFF"
+							MaxLength="8"
+							MaxLines="1"
+							Control.Template="{StaticResource TextBoxBaseControlTemplateForTweaks}"
+							TextAlignment="Center"
+							TextBox.Text="{Binding CustomValue}"
+							PreviewTextInput="OnPreviewTextInput" />
+						<Button
+							Grid.Column="2"
+							FrameworkElement.Margin="5,0,0,0"
+							ContentControl.Content="{DynamicResource ok}"
+							FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+							ButtonBase.Command="{Binding CustomOkCmd}" />
+					</Grid>
+					<StackPanel
+						Grid.Row="2"
+						Grid.Column="0"
+						Grid.ColumnSpan="3"
+						FrameworkElement.Height="0"
+						FrameworkElement.Margin="0,10,0,0"
+						UIElement.ClipToBounds="True"
+						Opacity="0"
+						UIElement.Visibility="Collapsed"
+						ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+						<TextBlock
+							FrameworkElement.Margin="0,0,0,0"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFDDDDDD"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding Description}"
+							UIElement.Visibility="{Binding DescriptionVisibility}" />
+						<TextBlock
+							FrameworkElement.Margin="0,0,0,0"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFDDDDDD"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding DescriptionShort}"
+							UIElement.Visibility="{Binding DescriptionVisibilityReverted}" />
+						<StackPanel
+							FrameworkElement.Margin="0,8,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Orientation="Horizontal"
+							UIElement.Visibility="Collapsed">
+							<Border
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								CornerRadius="10">
+								<StackPanel
+									FrameworkElement.Margin="9,2,9,2"
+									Orientation="Horizontal">
+									<TextBlock
+										TextBlock.FontSize="13"
+										TextBlock.FontWeight="Medium"
+										TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+										TextBlock.Text="Current RAM Usage: " />
+									<TextBlock
+										TextBlock.FontSize="13"
+										TextBlock.FontWeight="Medium"
+										TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+										TextBlock.Text="{Binding CurrentRamUsageText, Mode=OneWay}" />
+									<TextBlock
+										FrameworkElement.Margin="6,0,0,0"
+										Cursor="Help"
+										TextBlock.FontSize="13"
+										TextBlock.FontWeight="Bold"
+										TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+										TextBlock.Text="i"
+										ToolTipService.BetweenShowDelay="50"
+										ToolTipService.InitialShowDelay="50"
+										ToolTip="{Binding CurrentRamUsageToolTip, Mode=OneWay}" />
+								</StackPanel>
+							</Border>
+						</StackPanel>
+						<StackPanel
+							FrameworkElement.Margin="0,10,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Orientation="Horizontal">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Style.Triggers>
+										<MultiDataTrigger>
+											<MultiDataTrigger.Conditions>
+												<Condition
+													Value="Collapsed"
+													Binding="{Binding DescriptionVisibilityReverted}" />
+												<Condition
+													Binding="{Binding WikiArticlePath}"
+													Value="{x:Null}" />
+											</MultiDataTrigger.Conditions>
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Collapsed" />
+										</MultiDataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<Grid
+								FrameworkElement.Height="20"
+								FrameworkElement.VerticalAlignment="Center"
+								UIElement.Visibility="{Binding DescriptionVisibilityReverted}">
+								<Border
+									Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+									CornerRadius="10" />
+								<CheckBox
+									Name="ShowFullDescription"
+									FrameworkElement.Margin="5,2,8,0"
+									ContentControl.Content="{DynamicResource FULLDESCRIPTION}"
+									Control.Foreground="#FFFFFFFF"
+									FrameworkElement.Style="{DynamicResource DescriptionExpanderToggleStyle}"
+									IsChecked="{Binding ShowFullDescription}" />
+							</Grid>
+							<controls:ArticlePathButton
+								ArticlePath="{Binding WikiArticlePath}" />
+						</StackPanel>
+						<StackPanel
+							FrameworkElement.Height="0"
+							FrameworkElement.Margin="0,10,0,0"
+							UIElement.ClipToBounds="True"
+							Opacity="0"
+							UIElement.Visibility="Collapsed"
+							ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=ShowFullDescription, Path=IsChecked}">
+							<TextBlock
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFDDDDDD"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding DescriptionLong}" />
+						</StackPanel>
+						<Grid
+							FrameworkElement.Margin="0,10,0,0"
+							UIElement.Visibility="{Binding DescriptionVisibilityReverted}">
+							<Border
+								Border.Background="{x:Static ui:ThemeColors.mainColor}"
+								CornerRadius="20"
+								Opacity="0.3" />
+							<Border
+								Border.BorderBrush="{x:Static ui:ThemeColors.mainColor}"
+								Border.BorderThickness="2"
+								CornerRadius="20" />
+							<StackPanel
+								FrameworkElement.Margin="15">
+								<TextBlock
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Bold"
+									TextBlock.Foreground="#FFDDDDDD"
+									TextBlock.Text="{DynamicResource RECOMENDATION}"
+									TextBlock.TextWrapping="Wrap" />
+								<TextBlock
+									FrameworkElement.Margin="0,5,0,0"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFDDDDDD"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Text="{Binding Recommendation}" />
+								<TextBlock
+									FrameworkElement.Margin="0,8,0,0"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFDDDDDD"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Text="{Binding Consider}"
+									UIElement.Visibility="{Binding ConsiderVisibility}" />
+							</StackPanel>
+						</Grid>
+						<StackPanel
+							FrameworkElement.Margin="0,10,0,0"
+							Orientation="Horizontal"
+							UIElement.Visibility="{Binding ForceOnOffVisibility}">
+							<Button
+								FrameworkElement.Margin="0,0,10,0"
+								ContentControl.Content="{DynamicResource ForceOn}"
+								FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+								ToolTip="{DynamicResource ForceOnDesc}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ButtonBase.Command="{Binding ForceOn}"
+								UIElement.IsEnabled="{Binding IsInteractionEnabled}" />
+							<Button
+								ContentControl.Content="{DynamicResource ForceOff}"
+								FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+								ToolTip="{DynamicResource ForceOffDesc}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ButtonBase.Command="{Binding ForceOff}"
+								UIElement.IsEnabled="{Binding IsInteractionEnabled}" />
+						</StackPanel>
+						<Grid
+							FrameworkElement.Margin="0,10,0,0">
+							<StackPanel
+								FrameworkElement.HorizontalAlignment="Left"
+								Orientation="Horizontal">
+								<CheckBox
+									Name="ShowIncludedTweaksButton"
+									ContentControl.Content="{DynamicResource ShowWhatTweakChanges}"
+									Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+									FrameworkElement.Style="{DynamicResource TweakOptionToggleStyle}"
+									IsChecked="{Binding ShowTweaks}" />
+								<Image
+									FrameworkElement.Height="20"
+									FrameworkElement.Margin="10,0,0,0"
+									Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images\ProLabel.png" />
+								<FrameworkElement.Style>
+									<Style
+										TargetType="{x:Type StackPanel}">
+										<Style.Triggers>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="False"
+														Binding="{Binding ShowIncluded}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</MultiDataTrigger>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding IsInteractionEnabled}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</StackPanel>
+							<StackPanel
+								FrameworkElement.HorizontalAlignment="Right"
+								Orientation="Horizontal">
+								<TextBlock
+									Name="DeleteStatusText"
+									FrameworkElement.Margin="10,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									Opacity="0"
+									TextBlock.Text=""
+									TextBlock.TextTrimming="CharacterEllipsis"
+									TextBlock.TextWrapping="Wrap"
+									UIElement.Visibility="Collapsed" />
+								<Button
+									FrameworkElement.Margin="10,0,0,0"
+									ContentControl.Content="{DynamicResource Edit}"
+									FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+									ButtonBase.Command="{Binding EditCommand}" />
+								<Button
+									Name="DeleteButton"
+									FrameworkElement.Margin="10,0,0,0"
+									ContentControl.Content="{DynamicResource Delete}"
+									FrameworkElement.Style="{DynamicResource MediumRoundedButtonRed}"
+									Click="DeleteButton_Click" />
+								<FrameworkElement.Style>
+									<Style
+										TargetType="{x:Type StackPanel}">
+										<Style.Triggers>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="False"
+														Binding="{Binding IsEditable}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</MultiDataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</StackPanel>
+						</Grid>
+					</StackPanel>
+				</Grid>
+			</Grid>
+			<StackPanel
+				Grid.Row="1"
+				FrameworkElement.Height="0"
+				UIElement.ClipToBounds="True"
+				Opacity="0"
+				UIElement.Visibility="Collapsed">
+				<ItemsControl
+					FrameworkElement.Margin="20,0,0,0"
+					ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+					ScrollViewer.IsDeferredScrollingEnabled="False"
+					VirtualizingPanel.ScrollUnit="Pixel"
+					VirtualizingPanel.VirtualizationMode="Recycling"
+					ItemsControl.ItemsSource="{Binding TweakInfoVMs}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<usercontrols:MainTweakShowTweaksUc
+								DataContext="{Binding}" />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+				<FrameworkElement.Style>
+					<Style
+						TargetType="{x:Type StackPanel}">
+						<Setter
+							Property="ui:CurrentAnimationHelper.IsExpanded"
+							Value="False" />
+						<Style.Triggers>
+							<MultiDataTrigger>
+								<MultiDataTrigger.Conditions>
+									<Condition
+										Value="True"
+										Binding="{Binding ElementName=ShowIncludedTweaksButton, Path=IsChecked}" />
+									<Condition
+										Value="True"
+										Binding="{Binding ElementName=NameCheckBox, Path=IsChecked}" />
+								</MultiDataTrigger.Conditions>
+								<Setter
+									Property="ui:CurrentAnimationHelper.IsExpanded"
+									Value="True" />
+							</MultiDataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</StackPanel>
+			<StackPanel
+				Grid.Row="2"
+				FrameworkElement.HorizontalAlignment="Right"
+				Orientation="Horizontal">
+				<TextBlock
+					Name="StatusText"
+					FrameworkElement.Margin="10,10,0,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Medium"
+					TextBlock.Foreground="#FFFFFFFF"
+					Opacity="0"
+					TextBlock.Text=""
+					TextBlock.TextTrimming="CharacterEllipsis"
+					TextBlock.TextWrapping="Wrap"
+					UIElement.Visibility="Collapsed" />
+				<Button
+					Name="ApplyButton"
+					Grid.Row="2"
+					Grid.Column="0"
+					FrameworkElement.Height="34"
+					FrameworkElement.Margin="10,10,0,0"
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.VerticalAlignment="Bottom"
+					FrameworkElement.Style="{DynamicResource RoundedApplyButtonStyle}"
+					UIElement.IsEnabled="{Binding HasChanges}"
+					UIElement.Visibility="{Binding ApplyVisibility}"
+					Click="ApplyButton_Click">
+					<ContentControl.Content>
+						<StackPanel
+							FrameworkElement.Margin="10,0,10,0"
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource ApplyFilled}" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource apply}" />
+						</StackPanel>
+					</ContentControl.Content>
+				</Button>
+			</StackPanel>
+			<StackPanel
+				Grid.Row="2"
+				FrameworkElement.HorizontalAlignment="Left"
+				Orientation="Horizontal">
+				<Button
+					Name="AddButton"
+					Grid.Row="2"
+					Grid.Column="0"
+					FrameworkElement.Height="34"
+					FrameworkElement.Margin="0,10,10,0"
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.VerticalAlignment="Bottom"
+					FrameworkElement.Style="{DynamicResource LightBlueApplyButtonStyle}"
+					UIElement.Visibility="{Binding AddVisibility}"
+					Click="AddButton_Click">
+					<ContentControl.Content>
+						<StackPanel
+							FrameworkElement.Margin="10,0,10,0"
+							Orientation="Horizontal">
+							<mi:MaterialIcon
+								FrameworkElement.Width="18"
+								FrameworkElement.Margin="0,0,8,0"
+								Control.Foreground="#FFFFFFFF"
+								Kind="Star" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AddToMyTweaks}" />
+						</StackPanel>
+					</ContentControl.Content>
+				</Button>
+				<TextBlock
+					Name="StatusText2"
+					FrameworkElement.Margin="10,10,0,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Medium"
+					TextBlock.Foreground="#FFFFFFFF"
+					Opacity="0"
+					TextBlock.Text=""
+					TextBlock.TextTrimming="CharacterEllipsis"
+					TextBlock.TextWrapping="Wrap"
+					UIElement.Visibility="Collapsed" />
+			</StackPanel>
+			<Grid
+				Row="3"
+				FrameworkElement.Height="0"
+				UIElement.ClipToBounds="True"
+				Opacity="0"
+				UIElement.Visibility="Collapsed">
+				<ItemsControl
+					Grid.Row="3"
+					FrameworkElement.Margin="20,10,0,0"
+					ItemsControl.ItemsSource="{Binding Childs}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<VirtualizingStackPanel />
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<usercontrols:MaintweakUc
+								DataContext="{Binding}" />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+				<FrameworkElement.Style>
+					<Style
+						TargetType="{x:Type Grid}">
+						<Setter
+							Property="ui:CurrentAnimationHelper.IsExpanded"
+							Value="False" />
+						<Style.Triggers>
+							<DataTrigger
+								Value="True"
+								Binding="{Binding ShowChildList}">
+								<Setter
+									Property="ui:CurrentAnimationHelper.IsExpanded"
+									Value="True" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</Grid>
+			<FrameworkElement.Style>
+				<Style
+					TargetType="{x:Type Grid}">
+					<Setter
+						Property="ui:CurrentAnimationHelper.IsExpanded"
+						Value="True" />
+					<Style.Triggers>
+						<DataTrigger
+							Value="True"
+							Binding="{Binding OnEdit}">
+							<Setter
+								Property="ui:CurrentAnimationHelper.IsExpanded"
+								Value="False" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</FrameworkElement.Style>
+		</Grid>
+		<ContentControl
+			Grid.Row="0"
+			FrameworkElement.Margin="0,0,0,5"
+			UIElement.ClipToBounds="True"
+			FrameworkElement.Height="0"
+			Opacity="0"
+			UIElement.Visibility="Collapsed"
+			ContentControl.Content="{Binding}">
+			<ContentControl.ContentTemplate>
+				<DataTemplate>
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="auto" />
+							<RowDefinition
+								RowDefinition.Height="auto" />
+							<RowDefinition
+								RowDefinition.Height="auto" />
+						</Grid.RowDefinitions>
+						<Grid
+							FrameworkElement.Margin="0,0,0,5">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="auto" />
+							</Grid.RowDefinitions>
+							<Border
+								Border.Background="#FF000000"
+								CornerRadius="20"
+								Opacity="0.6" />
+							<StackPanel
+								FrameworkElement.Margin="15">
+								<Button
+									FrameworkElement.HorizontalAlignment="Left"
+									Cursor="Hand"
+									FrameworkElement.Style="{DynamicResource InvisibleButton}"
+									ButtonBase.Command="{Binding ChangeIcon}">
+									<StackPanel
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Medium"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource ChooseIcon}" />
+										<mi:MaterialIcon
+											FrameworkElement.Height="25"
+											FrameworkElement.Margin="5,0,0,0"
+											Control.Foreground="#FFFFFFFF"
+											Kind="{Binding IconB}" />
+									</StackPanel>
+								</Button>
+								<Grid
+									FrameworkElement.Height="0"
+									FrameworkElement.Margin="0,10,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									UIElement.ClipToBounds="True"
+									Opacity="0"
+									UIElement.Visibility="Collapsed">
+									<Grid.RowDefinitions>
+										<RowDefinition
+											RowDefinition.Height="*" />
+										<RowDefinition
+											RowDefinition.Height="Auto" />
+									</Grid.RowDefinitions>
+									<Border
+										Grid.RowSpan="2"
+										Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+										CornerRadius="5"
+										Opacity="0.2" />
+									<ListView
+										Grid.Row="0"
+										Grid.Column="0"
+										FrameworkElement.MaxHeight="320"
+										FrameworkElement.Margin="5,5,0,0"
+										ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+										ScrollViewer.IsDeferredScrollingEnabled="False"
+										VirtualizingPanel.ScrollUnit="Pixel"
+										VirtualizingPanel.VirtualizationMode="Standard"
+										ItemsControl.ItemsSource="{Binding AllIcons}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate>
+												<Button
+													FrameworkElement.Width="25"
+													FrameworkElement.Height="25"
+													FrameworkElement.Margin="0,0,5,5"
+													FrameworkElement.Style="{DynamicResource InvisibleButton}"
+													ButtonBase.Command="{Binding DataContext.IconChangeRequest, RelativeSource={RelativeSource AncestorType={x:Type ListView}}}"
+													ButtonBase.CommandParameter="{Binding}">
+													<mi:MaterialIcon
+														Control.Foreground="#FFFFFFFF"
+														Kind="{Binding}" />
+												</Button>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+										<ItemsControl.ItemsPanel>
+											<ItemsPanelTemplate>
+												<WrapPanel
+													Orientation="Horizontal" />
+											</ItemsPanelTemplate>
+										</ItemsControl.ItemsPanel>
+										<ItemsControl.ItemContainerStyle>
+											<Style
+												TargetType="{x:Type ListViewItem}">
+												<Setter
+													Property="Control.Template">
+													<Setter.Value>
+														<ControlTemplate
+															TargetType="{x:Type ListBoxItem}">
+															<Border
+																Name="RootBorder">
+																<ContentPresenter />
+															</Border>
+															<ControlTemplate.Triggers>
+																<Trigger
+																	Property="UIElement.IsMouseOver"
+																	Value="True">
+																	<Setter
+																		TargetName="RootBorder"
+																		Property="Border.BorderBrush"
+																		Value="#00FFFFFF" />
+																	<Setter
+																		TargetName="RootBorder"
+																		Property="Border.BorderThickness"
+																		Value="0" />
+																</Trigger>
+															</ControlTemplate.Triggers>
+														</ControlTemplate>
+													</Setter.Value>
+												</Setter>
+											</Style>
+										</ItemsControl.ItemContainerStyle>
+									</ListView>
+									<StackPanel
+										Grid.Row="1"
+										FrameworkElement.Margin="5,0,5,5"
+										FrameworkElement.HorizontalAlignment="Center"
+										Orientation="Horizontal">
+										<Button
+											FrameworkElement.Width="28"
+											FrameworkElement.Height="24"
+											FrameworkElement.Style="{DynamicResource InvisibleButton}"
+											ButtonBase.Command="{Binding PreviousIconPageCommand}"
+											UIElement.IsEnabled="{Binding HasPreviousIconPage}">
+											<mi:MaterialIcon
+												Control.Foreground="#FFFFFFFF"
+												Kind="ChevronLeft" />
+										</Button>
+										<TextBlock
+											FrameworkElement.MinWidth="55"
+											FrameworkElement.HorizontalAlignment="Center"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="13"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextAlignment="Center"
+											TextBlock.Text="{Binding IconPageDisplay}" />
+										<Button
+											FrameworkElement.Width="28"
+											FrameworkElement.Height="24"
+											FrameworkElement.Style="{DynamicResource InvisibleButton}"
+											ButtonBase.Command="{Binding NextIconPageCommand}"
+											UIElement.IsEnabled="{Binding HasNextIconPage}">
+											<mi:MaterialIcon
+												Control.Foreground="#FFFFFFFF"
+												Kind="ChevronRight" />
+										</Button>
+									</StackPanel>
+									<FrameworkElement.Style>
+										<Style
+											TargetType="{x:Type Grid}">
+											<Setter
+												Property="ui:CurrentAnimationHelper.IsExpanded"
+												Value="False" />
+											<Style.Triggers>
+												<DataTrigger
+													Value="True"
+													Binding="{Binding ChoosingIcon}">
+													<Setter
+														Property="ui:CurrentAnimationHelper.IsExpanded"
+														Value="True" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</FrameworkElement.Style>
+								</Grid>
+								<TextBlock
+									FrameworkElement.Margin="0,10,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource NameIs}" />
+								<Grid
+									FrameworkElement.Margin="0,5,0,0">
+									<Border
+										Border.Background="{x:Static ui:ThemeColors.darkComboColor}"
+										CornerRadius="5"
+										Opacity="1" />
+									<TextBox
+										FrameworkElement.Margin="5,3,5,3"
+										ui:DependencyObjectHelper.Enabled="True"
+										AcceptsReturn="True"
+										CaretBrush="#FFFFFFFF"
+										Control.FontSize="16"
+										Control.FontWeight="Regular"
+										Control.Foreground="#FFFFFFFF"
+										Control.Template="{DynamicResource TBTransparent}"
+										TextWrapping="Wrap"
+										TextBox.Text="{Binding NameB, Mode=TwoWay}" />
+								</Grid>
+								<TextBlock
+									FrameworkElement.Margin="0,10,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource DescIs}" />
+								<Grid
+									FrameworkElement.Margin="0,5,0,0">
+									<Border
+										Border.Background="{x:Static ui:ThemeColors.darkComboColor}"
+										CornerRadius="5"
+										Opacity="1" />
+									<TextBox
+										FrameworkElement.Margin="5,3,5,3"
+										ui:DependencyObjectHelper.Enabled="True"
+										AcceptsReturn="True"
+										CaretBrush="#FFFFFFFF"
+										Control.FontSize="16"
+										Control.FontWeight="Regular"
+										Control.Foreground="#FFFFFFFF"
+										Control.Template="{DynamicResource TBTransparent}"
+										TextWrapping="Wrap"
+										TextBox.Text="{Binding DescB, Mode=TwoWay}" />
+								</Grid>
+								<TextBlock
+									FrameworkElement.Margin="0,10,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ChooseTweakType}" />
+								<CheckBox
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.Style="{DynamicResource TweakTypeToggleStyle}"
+									IsChecked="{Binding IsScript, Mode=TwoWay}" />
+							</StackPanel>
+						</Grid>
+						<Grid
+							Row="1"
+							FrameworkElement.Margin="0,0,0,0">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="auto" />
+								<RowDefinition
+									RowDefinition.Height="auto" />
+							</Grid.RowDefinitions>
+							<ItemsControl
+								Grid.Row="0"
+								FrameworkElement.Height="0"
+								FrameworkElement.Margin="20,0,0,0"
+								UIElement.ClipToBounds="True"
+								Opacity="0"
+								ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+								ScrollViewer.IsDeferredScrollingEnabled="False"
+								VirtualizingPanel.ScrollUnit="Pixel"
+								VirtualizingPanel.VirtualizationMode="Recycling"
+								UIElement.Visibility="Collapsed"
+								ItemsControl.ItemsSource="{Binding TweakStepsDouble}">
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<usercontrols:MainTweakShowTweaksUc
+											DataContext="{Binding}" />
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+								<FrameworkElement.Style>
+									<Style
+										TargetType="{x:Type ItemsControl}">
+										<Setter
+											Property="ui:CurrentAnimationHelper.IsExpanded"
+											Value="False" />
+										<Style.Triggers>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding IsScript, Mode=OneWay}">
+												<Setter
+													Property="ui:CurrentAnimationHelper.IsExpanded"
+													Value="True" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</ItemsControl>
+							<ItemsControl
+								Grid.Row="0"
+								FrameworkElement.Height="0"
+								FrameworkElement.Margin="20,0,0,0"
+								UIElement.ClipToBounds="True"
+								Opacity="0"
+								ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+								ScrollViewer.IsDeferredScrollingEnabled="False"
+								VirtualizingPanel.ScrollUnit="Pixel"
+								VirtualizingPanel.VirtualizationMode="Recycling"
+								UIElement.Visibility="Collapsed"
+								ItemsControl.ItemsSource="{Binding TweakStepsScript}">
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<usercontrols:MainTweakShowTweaksUc
+											DataContext="{Binding}" />
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+								<FrameworkElement.Style>
+									<Style
+										TargetType="{x:Type ItemsControl}">
+										<Setter
+											Property="ui:CurrentAnimationHelper.IsExpanded"
+											Value="False" />
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding IsScript, Mode=OneWay}">
+												<Setter
+													Property="ui:CurrentAnimationHelper.IsExpanded"
+													Value="True" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</ItemsControl>
+							<StackPanel
+								Grid.Row="2"
+								FrameworkElement.Height="0"
+								UIElement.ClipToBounds="True"
+								Opacity="0"
+								UIElement.Visibility="Collapsed">
+								<TextBlock
+									FrameworkElement.Margin="5,10,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource AddElement}" />
+								<StackPanel
+									Orientation="Horizontal">
+									<Button
+										FrameworkElement.Height="34"
+										FrameworkElement.Margin="5,5,5,0"
+										FrameworkElement.HorizontalAlignment="Right"
+										FrameworkElement.VerticalAlignment="Bottom"
+										FrameworkElement.Style="{DynamicResource LightBlueApplyButtonStyle}"
+										ButtonBase.Command="{Binding AddRegistry}">
+										<ContentControl.Content>
+											<StackPanel
+												FrameworkElement.Margin="10,0,10,0"
+												Orientation="Horizontal">
+												<Image
+													FrameworkElement.Width="16"
+													FrameworkElement.Margin="0,0,5,0"
+													Image.Source="{DynamicResource RegistrySvg}" />
+												<TextBlock
+													FrameworkElement.HorizontalAlignment="Center"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="15"
+													TextBlock.FontWeight="Regular"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource Registry}" />
+											</StackPanel>
+										</ContentControl.Content>
+									</Button>
+									<Button
+										FrameworkElement.Height="34"
+										FrameworkElement.Margin="5,5,5,0"
+										FrameworkElement.HorizontalAlignment="Right"
+										FrameworkElement.VerticalAlignment="Bottom"
+										FrameworkElement.Style="{DynamicResource LightBlueApplyButtonStyle}"
+										ButtonBase.Command="{Binding AddTask}">
+										<ContentControl.Content>
+											<StackPanel
+												FrameworkElement.Margin="10,0,10,0"
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="18"
+													FrameworkElement.Margin="0,0,5,0"
+													Control.Foreground="#FFFFFFFF"
+													Kind="TaskAdd" />
+												<TextBlock
+													FrameworkElement.HorizontalAlignment="Center"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="15"
+													TextBlock.FontWeight="Regular"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource Task}" />
+											</StackPanel>
+										</ContentControl.Content>
+									</Button>
+									<Button
+										FrameworkElement.Height="34"
+										FrameworkElement.Margin="5,5,5,0"
+										FrameworkElement.HorizontalAlignment="Right"
+										FrameworkElement.VerticalAlignment="Bottom"
+										FrameworkElement.Style="{DynamicResource LightBlueApplyButtonStyle}"
+										ButtonBase.Command="{Binding AddBcdedit}">
+										<ContentControl.Content>
+											<StackPanel
+												FrameworkElement.Margin="10,0,10,0"
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="18"
+													FrameworkElement.Margin="0,0,5,0"
+													Control.Foreground="#FFFFFFFF"
+													Kind="Power" />
+												<TextBlock
+													FrameworkElement.HorizontalAlignment="Center"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="15"
+													TextBlock.FontWeight="Regular"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource BcdeditTweak}" />
+											</StackPanel>
+										</ContentControl.Content>
+									</Button>
+									<Button
+										FrameworkElement.Height="34"
+										FrameworkElement.Margin="5,5,5,0"
+										FrameworkElement.HorizontalAlignment="Right"
+										FrameworkElement.VerticalAlignment="Bottom"
+										FrameworkElement.Style="{DynamicResource LightBlueApplyButtonStyle}"
+										ButtonBase.Command="{Binding AddDevice}">
+										<ContentControl.Content>
+											<StackPanel
+												FrameworkElement.Margin="10,0,10,0"
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="18"
+													FrameworkElement.Margin="0,0,5,0"
+													Control.Foreground="#FFFFFFFF"
+													Kind="Devices" />
+												<TextBlock
+													FrameworkElement.HorizontalAlignment="Center"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="15"
+													TextBlock.FontWeight="Regular"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource Device}" />
+											</StackPanel>
+										</ContentControl.Content>
+									</Button>
+								</StackPanel>
+								<FrameworkElement.Style>
+									<Style
+										TargetType="{x:Type StackPanel}">
+										<Setter
+											Property="ui:CurrentAnimationHelper.IsExpanded"
+											Value="False" />
+										<Style.Triggers>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding IsScript}">
+												<Setter
+													Property="ui:CurrentAnimationHelper.IsExpanded"
+													Value="True" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</StackPanel>
+						</Grid>
+						<Grid
+							Row="2"
+							FrameworkElement.Margin="0,10,0,20"
+							UIElement.ClipToBounds="True">
+							<StackPanel
+								FrameworkElement.HorizontalAlignment="Right"
+								Orientation="Horizontal">
+								<TextBlock
+									Name="SaveStatusText"
+									FrameworkElement.Margin="10,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									Opacity="0"
+									TextBlock.Text=""
+									TextBlock.TextTrimming="CharacterEllipsis"
+									TextBlock.TextWrapping="Wrap"
+									UIElement.Visibility="Collapsed" />
+								<Button
+									FrameworkElement.Height="34"
+									FrameworkElement.Margin="10,0,0,0"
+									FrameworkElement.HorizontalAlignment="Right"
+									FrameworkElement.VerticalAlignment="Bottom"
+									FrameworkElement.Style="{DynamicResource DarkGrayApplyButtonStyle}"
+									ButtonBase.Command="{Binding CancelEditCommand}">
+									<ContentControl.Content>
+										<StackPanel
+											FrameworkElement.Margin="10,0,10,0"
+											Orientation="Horizontal">
+											<mi:MaterialIcon
+												FrameworkElement.Width="18"
+												FrameworkElement.Margin="0,0,5,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="Cancel" />
+											<TextBlock
+												FrameworkElement.HorizontalAlignment="Center"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="15"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource cancel}" />
+										</StackPanel>
+									</ContentControl.Content>
+								</Button>
+								<Button
+									Name="SaveButton"
+									FrameworkElement.Height="34"
+									FrameworkElement.Margin="10,0,10,0"
+									FrameworkElement.HorizontalAlignment="Right"
+									FrameworkElement.VerticalAlignment="Bottom"
+									FrameworkElement.Style="{DynamicResource ApplyButtonStyle}"
+									Click="SaveButton_Click">
+									<ContentControl.Content>
+										<StackPanel
+											FrameworkElement.Margin="10,0,10,0"
+											Orientation="Horizontal">
+											<mi:MaterialIcon
+												FrameworkElement.Width="18"
+												FrameworkElement.Margin="0,0,5,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="ContentSave" />
+											<TextBlock
+												FrameworkElement.HorizontalAlignment="Center"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="15"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource save}" />
+										</StackPanel>
+									</ContentControl.Content>
+								</Button>
+							</StackPanel>
+						</Grid>
+					</Grid>
+				</DataTemplate>
+			</ContentControl.ContentTemplate>
+			<FrameworkElement.Style>
+				<Style
+					TargetType="{x:Type ContentControl}">
+					<Setter
+						Property="ui:CurrentAnimationHelper.IsExpanded"
+						Value="False" />
+					<Style.Triggers>
+						<DataTrigger
+							Value="True"
+							Binding="{Binding OnEdit}">
+							<Setter
+								Property="ui:CurrentAnimationHelper.IsExpanded"
+								Value="True" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</FrameworkElement.Style>
+		</ContentControl>
+	</Grid>
+</UserControl>

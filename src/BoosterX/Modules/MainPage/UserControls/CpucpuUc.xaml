@@ -1,0 +1,563 @@
+<UserControl
+	x:Class="BoosterX.Modules.MainPage.UserControls.CpucpuUc" xmlns:customprogre="clr-namespace:BoosterX.Modules.Common.UserControls.CustomProgressBar" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	IsVisibleChanged="OnIsVisibleChanged">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="HardwareMonitorOpenButtonStyle"
+				BasedOn="{StaticResource OutlineButtonStyle}"
+				TargetType="{x:Type Button}">
+				<Setter
+					Property="UIElement.Opacity"
+					Value="0" />
+				<Setter
+					Property="UIElement.IsHitTestVisible"
+					Value="False" />
+				<Style.Triggers>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Grid}}">
+						<Setter
+							Property="UIElement.IsHitTestVisible"
+							Value="True" />
+						<TriggerBase.EnterActions>
+							<BeginStoryboard
+								HandoffBehavior="SnapshotAndReplace">
+								<Storyboard>
+									<DoubleAnimation
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.18" />
+								</Storyboard>
+							</BeginStoryboard>
+						</TriggerBase.EnterActions>
+						<TriggerBase.ExitActions>
+							<BeginStoryboard
+								HandoffBehavior="SnapshotAndReplace">
+								<Storyboard>
+									<DoubleAnimation
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.18" />
+								</Storyboard>
+							</BeginStoryboard>
+						</TriggerBase.ExitActions>
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		FrameworkElement.Margin="10"
+		FrameworkElement.HorizontalAlignment="Right">
+		<StackPanel>
+			<Grid>
+				<Grid
+					FrameworkElement.Width="198"
+					FrameworkElement.Height="198">
+					<Border
+						Grid.ColumnSpan="3"
+						FrameworkElement.Width="198"
+						FrameworkElement.Height="198"
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Top"
+						Border.Background="#FF000000"
+						CornerRadius="20"
+						Opacity="0.6" />
+					<StackPanel
+						Name="EnableGrid2"
+						Grid.ColumnSpan="3"
+						FrameworkElement.Margin="20">
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="22"
+							TextBlock.FontWeight="Bold"
+							TextBlock.Foreground="#FFFFFFFF"
+							RenderOptions.BitmapScalingMode="Fant"
+							TextBlock.Text="{DynamicResource CPU}" />
+						<Grid
+							FrameworkElement.Height="auto">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition />
+								<ColumnDefinition />
+							</Grid.ColumnDefinitions>
+							<Grid.RowDefinitions>
+								<RowDefinition />
+								<RowDefinition />
+							</Grid.RowDefinitions>
+							<StackPanel
+								Grid.Row="0"
+								Grid.Column="1">
+								<Grid
+									FrameworkElement.Margin="0,5,0,0"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight">
+									<Ellipse
+										FrameworkElement.Width="60"
+										FrameworkElement.Height="60"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.VerticalAlignment="Center"
+										Opacity="0.5"
+										Shape.Stroke="{x:Static ui:ThemeColors.mainColor}"
+										Shape.StrokeThickness="3" />
+									<customprogre:CircleUc
+										x:Name="CpuTempCircle"
+										FrameworkElement.Width="60"
+										FrameworkElement.Height="60" />
+									<StackPanel
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										Orientation="Horizontal">
+										<TextBlock
+											Name="CPUTempTextBlock"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="0"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="C°"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</Grid>
+							</StackPanel>
+							<StackPanel
+								Grid.Row="0"
+								Grid.Column="0">
+								<Grid
+									FrameworkElement.Margin="0,5,0,0"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight">
+									<Ellipse
+										FrameworkElement.Width="60"
+										FrameworkElement.Height="60"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.VerticalAlignment="Center"
+										Opacity="0.5"
+										Shape.Stroke="{x:Static ui:ThemeColors.mainColor}"
+										Shape.StrokeThickness="3" />
+									<customprogre:CircleUc
+										x:Name="CpuUsageCircle"
+										FrameworkElement.Width="60"
+										FrameworkElement.Height="60" />
+									<StackPanel
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										Orientation="Horizontal">
+										<TextBlock
+											Name="CpuUsageTextBlock"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="0"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="%"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</Grid>
+							</StackPanel>
+							<StackPanel
+								Grid.Row="1"
+								Grid.Column="0"
+								Grid.ColumnSpan="2"
+								FrameworkElement.Margin="0,5,0,0">
+								<StackPanel
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="Normal"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource Clock}"
+										TextAlignment="Center"
+										TextBlock.TextWrapping="Wrap" />
+									<StackPanel
+										FrameworkElement.FlowDirection="LeftToRight"
+										Orientation="Horizontal">
+										<TextBlock
+											Name="CpuClockTextBlock"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="0"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text=" MHz"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</StackPanel>
+								<StackPanel
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="Normal"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource Power}"
+										TextAlignment="Center"
+										TextBlock.TextWrapping="Wrap" />
+									<StackPanel
+										FrameworkElement.FlowDirection="LeftToRight"
+										Orientation="Horizontal">
+										<TextBlock
+											Name="CpuVoltageTextBlock"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="99"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text=" W"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</StackPanel>
+							</StackPanel>
+						</Grid>
+						<UIElement.Effect>
+							<BlurEffect
+								x:Name="EnableGrid"
+								Radius="0" />
+						</UIElement.Effect>
+					</StackPanel>
+					<Button
+						FrameworkElement.Width="30"
+						FrameworkElement.Height="30"
+						FrameworkElement.Margin="0,14,14,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						FrameworkElement.VerticalAlignment="Top"
+						Panel.ZIndex="10"
+						FrameworkElement.Style="{StaticResource HardwareMonitorOpenButtonStyle}"
+						ToolTip="{DynamicResource HardwareMonitorOpen}"
+						Click="OnClick_2">
+						<mi:MaterialIcon
+							FrameworkElement.Width="20"
+							FrameworkElement.Height="20"
+							Control.Foreground="#FFFFFFFF"
+							Kind="Fullscreen" />
+					</Button>
+				</Grid>
+				<StackPanel
+					Name="EnableGrid3"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center"
+					Opacity="0"
+					UIElement.Visibility="Collapsed">
+					<TextBlock
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="#FFFFFFFF"
+						RenderOptions.BitmapScalingMode="Fant"
+						TextBlock.Text="{DynamicResource ShowCPUMetricsEnable}"
+						TextAlignment="Center"
+						TextBlock.TextWrapping="Wrap" />
+					<Button
+						FrameworkElement.Margin="0,12,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						ContentControl.Content="{DynamicResource TweakerModeOpenSettings}"
+						Control.FontSize="14"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+						Click="OnClick" />
+				</StackPanel>
+			</Grid>
+			<Grid>
+				<Grid
+					FrameworkElement.Width="198"
+					FrameworkElement.Height="198"
+					FrameworkElement.Margin="0,20,0,0">
+					<Border
+						Grid.ColumnSpan="3"
+						FrameworkElement.Width="198"
+						FrameworkElement.Height="198"
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Top"
+						Border.Background="#FF000000"
+						CornerRadius="20"
+						Opacity="0.6" />
+					<StackPanel
+						Name="EnableGrid22"
+						Grid.ColumnSpan="3"
+						FrameworkElement.Margin="20">
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="22"
+							TextBlock.FontWeight="Bold"
+							TextBlock.Foreground="#FFFFFFFF"
+							RenderOptions.BitmapScalingMode="Fant"
+							TextBlock.Text="{DynamicResource GPU}" />
+						<Grid
+							FrameworkElement.Height="auto">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition />
+								<ColumnDefinition />
+							</Grid.ColumnDefinitions>
+							<Grid.RowDefinitions>
+								<RowDefinition />
+								<RowDefinition />
+							</Grid.RowDefinitions>
+							<StackPanel
+								Grid.Row="0"
+								Grid.Column="1">
+								<Grid
+									FrameworkElement.Margin="0,5,0,0"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight">
+									<Ellipse
+										FrameworkElement.Width="60"
+										FrameworkElement.Height="60"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.VerticalAlignment="Center"
+										Opacity="0.5"
+										Shape.Stroke="{x:Static ui:ThemeColors.mainColor}"
+										Shape.StrokeThickness="3" />
+									<customprogre:CircleUc
+										x:Name="GpuTempCircle"
+										FrameworkElement.Width="60"
+										FrameworkElement.Height="60" />
+									<StackPanel
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										Orientation="Horizontal">
+										<TextBlock
+											Name="GPUTempTextBlock"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="0"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="C°"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</Grid>
+							</StackPanel>
+							<StackPanel
+								Grid.Row="0"
+								Grid.Column="0">
+								<Grid
+									FrameworkElement.Margin="0,5,0,0"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight">
+									<Ellipse
+										FrameworkElement.Width="60"
+										FrameworkElement.Height="60"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.VerticalAlignment="Center"
+										Opacity="0.5"
+										Shape.Stroke="{x:Static ui:ThemeColors.mainColor}"
+										Shape.StrokeThickness="3" />
+									<customprogre:CircleUc
+										x:Name="GpuUsageCircle"
+										FrameworkElement.Width="60"
+										FrameworkElement.Height="60" />
+									<StackPanel
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										Orientation="Horizontal">
+										<TextBlock
+											Name="GpuUsageTextBlock"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="0"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="%"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</Grid>
+							</StackPanel>
+							<StackPanel
+								Grid.Row="1"
+								Grid.Column="0"
+								Grid.ColumnSpan="2"
+								FrameworkElement.Margin="0,5,0,0">
+								<StackPanel
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="Normal"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource CoreClock}"
+										TextAlignment="Center"
+										TextBlock.TextWrapping="Wrap" />
+									<StackPanel
+										FrameworkElement.FlowDirection="LeftToRight"
+										Orientation="Horizontal">
+										<TextBlock
+											Name="GpuClockTextBlock"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="0"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text=" MHz"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</StackPanel>
+								<StackPanel
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="Normal"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource MemoryClock}"
+										TextAlignment="Center"
+										TextBlock.TextWrapping="Wrap" />
+									<StackPanel
+										FrameworkElement.FlowDirection="LeftToRight"
+										Orientation="Horizontal">
+										<TextBlock
+											Name="GpuVoltageTextBlock"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="0"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Normal"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text=" MHz"
+											TextAlignment="Center"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</StackPanel>
+							</StackPanel>
+						</Grid>
+						<UIElement.Effect>
+							<BlurEffect
+								x:Name="EnableGrid1"
+								Radius="0" />
+						</UIElement.Effect>
+					</StackPanel>
+					<Button
+						FrameworkElement.Width="30"
+						FrameworkElement.Height="30"
+						FrameworkElement.Margin="0,14,14,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						FrameworkElement.VerticalAlignment="Top"
+						Panel.ZIndex="10"
+						FrameworkElement.Style="{StaticResource HardwareMonitorOpenButtonStyle}"
+						ToolTip="{DynamicResource HardwareMonitorOpen}"
+						Click="OnClick_2">
+						<mi:MaterialIcon
+							FrameworkElement.Width="20"
+							FrameworkElement.Height="20"
+							Control.Foreground="#FFFFFFFF"
+							Kind="Fullscreen" />
+					</Button>
+				</Grid>
+				<StackPanel
+					Name="EnableGrid33"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center"
+					Opacity="0"
+					UIElement.Visibility="Collapsed">
+					<TextBlock
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="#FFFFFFFF"
+						RenderOptions.BitmapScalingMode="Fant"
+						TextBlock.Text="{DynamicResource ShowGPUMetricsEnable}"
+						TextAlignment="Center"
+						TextBlock.TextWrapping="Wrap" />
+					<Button
+						FrameworkElement.Margin="0,12,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						ContentControl.Content="{DynamicResource TweakerModeOpenSettings}"
+						Control.FontSize="14"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+						Click="OnClick" />
+				</StackPanel>
+			</Grid>
+		</StackPanel>
+	</Grid>
+</UserControl>

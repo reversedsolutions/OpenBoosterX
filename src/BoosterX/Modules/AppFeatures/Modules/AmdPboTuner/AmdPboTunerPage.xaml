@@ -1,0 +1,3732 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.AmdPboTuner.AmdPboTunerPage" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns:conv="clr-namespace:BoosterX.UI.Converters" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	x:Name="RootPage"
+	Title="AmdPboTunerPage"
+	FontFamily="{DynamicResource GlobalFontFamily}"
+	FontSize="16"
+	PreviewMouseDown="RootPage_PreviewMouseDown"
+	PreviewMouseWheel="RootPage_PreviewMouseWheel"
+	PreviewKeyDown="RootPage_PreviewKeyDown">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<conv:AmdPboCoreColumnsConverter
+				x:Key="AmdPboCoreColumnsConverter" />
+			<DataTemplate
+				x:Key="AutoCoSettingTemplate">
+				<Border
+					FrameworkElement.Margin="0,4,0,0"
+					Padding="16,0,16,22"
+					ToolTipService.ShowOnDisabled="True"
+					ToolTipService.InitialShowDelay="50"
+					UIElement.IsEnabled="{Binding Product.IsAutoIdle, RelativeSource={RelativeSource AncestorType=Page}}">
+					<FrameworkElement.ToolTip>
+						<ToolTip
+							FrameworkElement.MaxWidth="360">
+							<TextBlock
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding Description}" />
+						</ToolTip>
+					</FrameworkElement.ToolTip>
+					<StackPanel>
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								FrameworkElement.Margin="0,0,8,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Normal"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{Binding Label}" />
+							<TextBox
+								ui:DependencyObjectHelper.Enabled="True"
+								Grid.Column="1"
+								FrameworkElement.Width="48"
+								FrameworkElement.Height="24"
+								Control.Padding="2,0"
+								Control.VerticalContentAlignment="Center"
+								Control.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+								Control.FontSize="15"
+								Control.FontWeight="SemiBold"
+								FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+								TextAlignment="Right"
+								AutomationProperties.Name="{Binding Label}"
+								TextBox.Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" />
+						</Grid>
+						<Slider
+							FrameworkElement.Height="18"
+							IsSnapToTickEnabled="True"
+							Tag="CustomSetting"
+							AutomationProperties.Name="{Binding Label}"
+							LargeChange="{Binding Step}"
+							Maximum="{Binding Maximum}"
+							Minimum="{Binding Minimum}"
+							SmallChange="{Binding Step}"
+							TickFrequency="{Binding Step}"
+							Value="{Binding Value, Mode=OneWay, FallbackValue=0}"
+							ValueChanged="OnValueChanged">
+							<FrameworkElement.Style>
+								<Style
+									BasedOn="{StaticResource RoundedSliderStyle}"
+									TargetType="{x:Type Slider}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="MaximumTemperature"
+											Binding="{Binding Key}">
+											<Setter
+												Property="Slider.Ticks"
+												Value="0,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</Slider>
+						<Grid
+							FrameworkElement.Margin="0,-2,0,0">
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Left"
+								TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+								TextBlock.FontSize="12"
+								TextBlock.Foreground="#FFFFFFFF"
+								Opacity="0.75">
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource {x:Type TextBlock}}"
+										TargetType="{x:Type TextBlock}">
+										<Setter
+											Property="TextBlock.Text"
+											Value="{Binding Minimum}" />
+										<Style.Triggers>
+											<DataTrigger
+												Value="MaximumTemperature"
+												Binding="{Binding Key}">
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource Auto}" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</TextBlock>
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Right"
+								TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+								TextBlock.FontSize="12"
+								TextBlock.Foreground="#FFFFFFFF"
+								Opacity="0.75"
+								TextBlock.Text="{Binding Maximum}" />
+						</Grid>
+					</StackPanel>
+				</Border>
+			</DataTemplate>
+			<BooleanToVisibilityConverter
+				x:Key="BoolToVisibilityConverter" />
+			<FontFamily
+				x:Key="AmdPboNumericFontFamily">Consolas, Courier New, /BoosterX;component/Resources/Assets/Fonts/#Jost</FontFamily>
+			<Style
+				x:Key="{x:Type TextBlock}"
+				BasedOn="{StaticResource {x:Type TextBlock}}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="16" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFFFFFFF" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="Wrap" />
+			</Style>
+			<Style
+				x:Key="PboLabelStyle"
+				BasedOn="{StaticResource AmdPboLabelStyle}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="15" />
+				<Setter
+					Property="UIElement.Opacity"
+					Value="0.75" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="Wrap" />
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,0,8,0" />
+			</Style>
+			<Style
+				x:Key="PboDescriptionStyle"
+				BasedOn="{StaticResource AmdPboDescriptionStyle}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="15" />
+				<Setter
+					Property="UIElement.Opacity"
+					Value="0.75" />
+			</Style>
+			<Style
+				x:Key="PboValueStyle"
+				BasedOn="{StaticResource AmdPboValueStyle}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{StaticResource AmdPboNumericFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="16" />
+			</Style>
+			<Style
+				x:Key="PboButtonStyle"
+				BasedOn="{StaticResource DarkGrayApplyButtonStyle}"
+				TargetType="{x:Type Button}">
+				<Setter
+					Property="Control.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Setter
+					Property="Control.FontSize"
+					Value="16" />
+				<Setter
+					Property="Control.Foreground"
+					Value="#FFFFFFFF" />
+				<Setter
+					Property="FrameworkElement.MinHeight"
+					Value="44" />
+				<Setter
+					Property="Control.Padding"
+					Value="14,8" />
+				<Setter
+					Property="Control.HorizontalContentAlignment"
+					Value="Center" />
+				<Setter
+					Property="Control.VerticalContentAlignment"
+					Value="Center" />
+				<Setter
+					Property="Control.Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type Button}">
+							<Border
+								Padding="{TemplateBinding Control.Padding}"
+								Border.Background="{TemplateBinding Control.Background}"
+								CornerRadius="15">
+								<ContentPresenter
+									FrameworkElement.HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}"
+									FrameworkElement.VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}"
+									ContentPresenter.RecognizesAccessKey="True" />
+							</Border>
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+				<Style.Triggers>
+					<Trigger
+						Property="UIElement.IsMouseOver"
+						Value="True">
+						<Setter
+							Property="UIElement.Opacity"
+							Value="0.85" />
+					</Trigger>
+					<Trigger
+						Property="ButtonBase.IsPressed"
+						Value="True">
+						<Setter
+							Property="UIElement.Opacity"
+							Value="0.7" />
+					</Trigger>
+					<Trigger
+						Property="UIElement.IsEnabled"
+						Value="False">
+						<Setter
+							Property="UIElement.Opacity"
+							Value="0.55" />
+					</Trigger>
+				</Style.Triggers>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		FrameworkElement.MaxWidth="1155"
+		FrameworkElement.Margin="20,16,20,20">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0">
+			<StackPanel
+				Orientation="Horizontal">
+				<Button
+					FrameworkElement.Width="30"
+					FrameworkElement.Height="30"
+					FrameworkElement.Margin="0"
+					FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+					ToolTip="{DynamicResource Back}"
+					Click="OnClick_26">
+					<mi:MaterialIcon
+						FrameworkElement.Width="25"
+						FrameworkElement.Height="25"
+						Control.Foreground="#FFFFFFFF"
+						Kind="ArrowLeft"
+						RenderOptions.BitmapScalingMode="Fant" />
+				</Button>
+				<TextBlock
+					FrameworkElement.Margin="10,0,0,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="23"
+					TextBlock.FontWeight="SemiBold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource AmdPboPageTitle}" />
+				<controls:ArticlePathButton
+					ArticlePath="addons/amd-pbo-tuner" />
+				<Border
+					FrameworkElement.Margin="8,0,0,0"
+					Padding="4,0"
+					FrameworkElement.Height="20"
+					FrameworkElement.VerticalAlignment="Center"
+					Border.Background="{x:Static ui:ThemeColors.mainColor}"
+					CornerRadius="5">
+					<TextBlock
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="12"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource FeatureBetaLabel}" />
+				</Border>
+				<TextBlock
+					FrameworkElement.Margin="14,0,0,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="16"
+					TextBlock.Foreground="#FFFFFFFF"
+					Opacity="0.6"
+					TextBlock.TextTrimming="CharacterEllipsis"
+					TextBlock.TextWrapping="NoWrap"
+					TextBlock.Text="{Binding CpuName, Mode=OneWay}" />
+				<Button
+					FrameworkElement.Width="18"
+					FrameworkElement.Height="18"
+					FrameworkElement.Margin="8,0,0,0"
+					FrameworkElement.VerticalAlignment="Center"
+					Cursor="Hand"
+					FrameworkElement.Style="{StaticResource InvisibleButton}"
+					AutomationProperties.Name="{Binding CpuSummary, Mode=OneWay}"
+					Tag="{Binding CpuSummary, Mode=OneWay}">
+					<mi:MaterialIcon
+						FrameworkElement.Width="14"
+						FrameworkElement.Height="14"
+						Control.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+						Kind="InformationOutline" />
+					<FrameworkElement.ToolTip>
+						<ToolTip
+							FrameworkElement.MaxWidth="420">
+							<TextBlock
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource AncestorType=ToolTip}}" />
+						</ToolTip>
+					</FrameworkElement.ToolTip>
+				</Button>
+			</StackPanel>
+		</Grid>
+		<Grid
+			Row="1"
+			FrameworkElement.Margin="0,10,0,0">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+				<ColumnDefinition
+					ColumnDefinition.Width="Auto" />
+			</Grid.ColumnDefinitions>
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="Auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+			</Grid.RowDefinitions>
+			<Grid
+				Row="0"
+				ColumnSpan="2"
+				FrameworkElement.Margin="0,0,0,16"
+				UIElement.Visibility="{Binding IsContentVisible, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="46" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+				</Grid.RowDefinitions>
+				<Border
+					Grid.RowSpan="2"
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Button
+					Name="TemporaryApplyButton"
+					FrameworkElement.Width="230"
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="6.5,0,0,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					Control.Background="{x:Static ui:ThemeColors.mainColor}"
+					UIElement.IsEnabled="False"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					Click="TemporaryApplyButton_Click">
+					<StackPanel
+						Orientation="Horizontal">
+						<Image
+							FrameworkElement.Width="15"
+							FrameworkElement.Margin="0,0,8,0"
+							Image.Source="{StaticResource SpeedometerMax}" />
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource AmdPboApplyTemporarily}" />
+					</StackPanel>
+				</Button>
+				<Button
+					Name="RestoreInitialButton"
+					FrameworkElement.Width="112"
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="244.5,0,0,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+					UIElement.IsEnabled="False"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					ToolTipService.ShowOnDisabled="True"
+					Click="RestoreInitialButton_Click">
+					<FrameworkElement.ToolTip>
+						<ToolTip
+							FrameworkElement.MaxWidth="360">
+							<TextBlock
+								TextBlock.Text="{DynamicResource AmdPboRestoreInitialToolTip}"
+								TextBlock.TextWrapping="Wrap" />
+						</ToolTip>
+					</FrameworkElement.ToolTip>
+					<StackPanel
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							FrameworkElement.Width="16"
+							FrameworkElement.Height="16"
+							FrameworkElement.Margin="0,0,7,0"
+							FrameworkElement.VerticalAlignment="Center"
+							Control.Foreground="#FFFFFFFF"
+							Kind="Restore" />
+						<TextBlock
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource AmdPboRestoreInitial}" />
+					</StackPanel>
+				</Button>
+				<Grid
+					FrameworkElement.Margin="366,0,165,0"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="Auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="Auto" />
+					</Grid.ColumnDefinitions>
+					<TextBlock
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.TextTrimming="CharacterEllipsis"
+						TextBlock.Text="{Binding PboStatus, Mode=OneWay}"
+						ToolTip="{Binding PboStatus, Mode=OneWay}" />
+					<Button
+						Grid.Column="1"
+						FrameworkElement.Width="18"
+						FrameworkElement.Height="18"
+						FrameworkElement.Margin="8,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						Cursor="Hand"
+						FrameworkElement.Style="{StaticResource InvisibleButton}"
+						AutomationProperties.Name="{Binding PboStatus, Mode=OneWay}"
+						Tag="{Binding Product.RuntimeSupport, ElementName=RootPage}">
+						<mi:MaterialIcon
+							FrameworkElement.Width="14"
+							FrameworkElement.Height="14"
+							Control.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+							Kind="InformationOutline" />
+						<FrameworkElement.ToolTip>
+							<ToolTip
+								FrameworkElement.MaxWidth="420">
+								<StackPanel>
+									<TextBlock
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource AncestorType=ToolTip}}" />
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Reason, Mode=OneWay}" />
+								</StackPanel>
+							</ToolTip>
+						</FrameworkElement.ToolTip>
+					</Button>
+				</Grid>
+				<Button
+					FrameworkElement.Width="150"
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="0,0,5,0"
+					FrameworkElement.HorizontalAlignment="Right"
+					Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					Click="OnClick">
+					<StackPanel
+						Orientation="Horizontal">
+						<Image
+							FrameworkElement.Width="15"
+							FrameworkElement.Margin="0,0,8,0"
+							Image.Source="{StaticResource RefreshIcon}" />
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource update}" />
+					</StackPanel>
+				</Button>
+				<UniformGrid
+					Grid.Row="1"
+					FrameworkElement.Margin="15,8,62,14"
+					Columns="5"
+					UIElement.Visibility="{Binding Product.AutoSetupVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}">
+					<StackPanel
+						FrameworkElement.Margin="0,0,10,0">
+						<TextBlock
+							TextBlock.FontSize="12"
+							TextBlock.Foreground="#FFFFFFFF"
+							Opacity="0.75"
+							TextBlock.Text="{DynamicResource AmdPboTemperature}" />
+						<TextBlock
+							FrameworkElement.Margin="0,3,0,0"
+							TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{Binding CpuTemperature, Mode=OneWay}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="0,0,10,0">
+						<TextBlock
+							TextBlock.FontSize="12"
+							TextBlock.Foreground="#FFFFFFFF"
+							Opacity="0.75"
+							TextBlock.Text="{DynamicResource AmdPboEffectiveClock}" />
+						<TextBlock
+							FrameworkElement.Margin="0,3,0,0"
+							TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{Binding EffectiveClock, Mode=OneWay}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="0,0,10,0"
+						ToolTip="{Binding ObservedPptProvenance, Mode=OneWay}">
+						<TextBlock
+							TextBlock.FontSize="12"
+							TextBlock.Foreground="#FFFFFFFF"
+							Opacity="0.75"
+							TextBlock.Text="PPT" />
+						<TextBlock
+							FrameworkElement.Margin="0,3,0,0"
+							TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{Binding ObservedPpt, Mode=OneWay}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="0,0,10,0"
+						ToolTip="{Binding ObservedTdcProvenance, Mode=OneWay}">
+						<TextBlock
+							TextBlock.FontSize="12"
+							TextBlock.Foreground="#FFFFFFFF"
+							Opacity="0.75"
+							TextBlock.Text="TDC" />
+						<TextBlock
+							FrameworkElement.Margin="0,3,0,0"
+							TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{Binding ObservedTdc, Mode=OneWay}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="0,0,10,0"
+						ToolTip="{Binding ObservedEdcProvenance, Mode=OneWay}">
+						<TextBlock
+							TextBlock.FontSize="12"
+							TextBlock.Foreground="#FFFFFFFF"
+							Opacity="0.75"
+							TextBlock.Text="EDC" />
+						<TextBlock
+							FrameworkElement.Margin="0,3,0,0"
+							TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{Binding ObservedEdc, Mode=OneWay}" />
+					</StackPanel>
+				</UniformGrid>
+				<Button
+					Name="MonitorToggleButton"
+					Grid.Row="1"
+					FrameworkElement.Width="42"
+					FrameworkElement.Height="42"
+					FrameworkElement.Margin="0,0,10,6"
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.VerticalAlignment="Center"
+					FrameworkElement.Style="{DynamicResource InvisibleButton}"
+					AutomationProperties.Name="{DynamicResource AmdPboMonitorToggle}"
+					ToolTip="{DynamicResource AmdPboMonitorToggle}"
+					UIElement.Visibility="{Binding Product.AutoSetupVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+					Click="MonitorToggleButton_Click">
+					<Image
+						Name="MonitorToggleIcon"
+						FrameworkElement.Width="22"
+						FrameworkElement.Height="22"
+						Image.Source="{DynamicResource LeftPanelOpenSvg}" />
+				</Button>
+			</Grid>
+			<ScrollViewer
+				Name="PboSettingsScroll"
+				Grid.Row="1"
+				FrameworkElement.Margin="0"
+				ScrollViewer.VerticalScrollBarVisibility="Auto"
+				UIElement.Visibility="{Binding IsContentVisible, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}">
+				<StackPanel
+					FrameworkElement.Margin="0">
+					<StackPanel>
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type StackPanel}">
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding IsProcessorUnsupported}">
+										<Setter
+											Property="UIElement.Opacity"
+											Value="0.4" />
+										<Setter
+											Property="UIElement.IsEnabled"
+											Value="False" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+						<Grid
+							FrameworkElement.Margin="0">
+							<Border
+								Grid.Column="0"
+								Padding="0,22,0,22"
+								FrameworkElement.Style="{DynamicResource AmdPboCardStyle}">
+								<StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="22,0"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="18"
+											TextBlock.FontWeight="SemiBold"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource AmdPboPowerLimitsTitle}" />
+										<Button
+											FrameworkElement.Width="18"
+											FrameworkElement.Height="18"
+											FrameworkElement.Margin="8,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											AutomationProperties.Name="{DynamicResource AmdPboPowerLimitsTitle}"
+											Cursor="Hand"
+											FrameworkElement.Style="{StaticResource InvisibleButton}"
+											ToolTipService.ShowOnDisabled="True">
+											<mi:MaterialIcon
+												FrameworkElement.Width="14"
+												FrameworkElement.Height="14"
+												Control.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+												Kind="InformationOutline" />
+											<FrameworkElement.ToolTip>
+												<ToolTip
+													FrameworkElement.MaxWidth="420">
+													<TextBlock
+														TextBlock.Text="{DynamicResource AmdPboPowerLimitsDescription}"
+														TextBlock.TextWrapping="Wrap" />
+												</ToolTip>
+											</FrameworkElement.ToolTip>
+										</Button>
+									</StackPanel>
+									<Grid
+										FrameworkElement.Margin="22,12,22,0">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="32" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="32" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<Grid.RowDefinitions>
+											<RowDefinition
+												RowDefinition.Height="Auto" />
+											<RowDefinition
+												RowDefinition.Height="Auto" />
+										</Grid.RowDefinitions>
+										<Border
+											Grid.Row="0"
+											Grid.Column="0"
+											FrameworkElement.Margin="0,4,0,0"
+											Padding="0,0,0,22"
+											ToolTipService.ShowOnDisabled="True"
+											ToolTip="{Binding PptBlockReason, Mode=OneWay}">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Normal"
+														TextBlock.Text="PPT" />
+													<StackPanel
+														Grid.Column="1"
+														Orientation="Horizontal">
+														<TextBox
+															ui:DependencyObjectHelper.Enabled="True"
+															FrameworkElement.Width="48"
+															FrameworkElement.Height="24"
+															Control.Padding="2,0"
+															Control.HorizontalContentAlignment="Right"
+															Control.VerticalContentAlignment="Center"
+															AutomationProperties.Name="PPT"
+															Control.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+															Control.FontSize="15"
+															Control.FontWeight="SemiBold"
+															FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+															TextBox.Text="{Binding PptEditorValue, TargetNullValue=—, Mode=TwoWay, UpdateSourceTrigger=LostFocus, ValidatesOnExceptions=True}" />
+														<TextBlock
+															FrameworkElement.Width="28"
+															FrameworkElement.Margin="3,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="15"
+															Opacity="0.75"
+															TextBlock.Text="W" />
+													</StackPanel>
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0">
+													<Slider
+														FrameworkElement.Height="18"
+														AutomationProperties.Name="PPT"
+														IsSnapToTickEnabled="True"
+														FrameworkElement.Style="{DynamicResource RoundedSliderStyle}"
+														Tag="PptWatts"
+														LargeChange="{Binding PptRange.Step}"
+														Maximum="{Binding PptRange.Maximum}"
+														Minimum="{Binding PptRange.Minimum}"
+														SmallChange="{Binding PptRange.Step}"
+														TickFrequency="{Binding PptRange.Step}"
+														UIElement.Visibility="{Binding HasPptValue, Converter='{StaticResource BoolToVisibilityConverter}'}"
+														Value="{Binding PptEditorValue, Mode=OneWay, TargetNullValue=0}"
+														ValueChanged="OnValueChanged" />
+												</Grid>
+												<ContentControl
+													FrameworkElement.Margin="0,-2,0,0"
+													Control.HorizontalContentAlignment="Stretch"
+													Control.FontSize="14"
+													Control.Foreground="#BFFFFFFF">
+													<FrameworkElement.Resources>
+														<ResourceDictionary>
+															<Style
+																x:Key="{x:Type TextBlock}"
+																BasedOn="{StaticResource PboLabelStyle}"
+																TargetType="{x:Type TextBlock}">
+																<Setter
+																	Property="TextBlock.FontFamily"
+																	Value="{StaticResource AmdPboNumericFontFamily}" />
+																<Setter
+																	Property="TextBlock.FontSize"
+																	Value="12" />
+																<Setter
+																	Property="FrameworkElement.Margin"
+																	Value="0" />
+																<Setter
+																	Property="TextBlock.TextWrapping"
+																	Value="NoWrap" />
+															</Style>
+														</ResourceDictionary>
+													</FrameworkElement.Resources>
+													<Grid>
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															TextBlock.Text="{Binding PptRange.Minimum, StringFormat='{}{0} W'}" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.Text="{Binding PptRange.Maximum, StringFormat='{}{0} W'}" />
+													</Grid>
+												</ContentControl>
+											</StackPanel>
+										</Border>
+										<Border
+											Grid.Row="0"
+											Grid.Column="2"
+											FrameworkElement.Margin="0,4,0,0"
+											Padding="0,0,0,22"
+											ToolTipService.ShowOnDisabled="True"
+											UIElement.IsEnabled="{Binding CanApplyTdc, Mode=OneWay}"
+											ToolTip="{Binding TdcBlockReason, Mode=OneWay}">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Normal"
+														TextBlock.Text="TDC" />
+													<StackPanel
+														Grid.Column="1"
+														Orientation="Horizontal">
+														<TextBox
+															ui:DependencyObjectHelper.Enabled="True"
+															FrameworkElement.Width="48"
+															FrameworkElement.Height="24"
+															Control.Padding="2,0"
+															Control.HorizontalContentAlignment="Right"
+															Control.VerticalContentAlignment="Center"
+															AutomationProperties.Name="TDC"
+															Control.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+															Control.FontSize="15"
+															Control.FontWeight="SemiBold"
+															FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+															TextBox.Text="{Binding TdcEditorValue, TargetNullValue=—, Mode=TwoWay, UpdateSourceTrigger=LostFocus, ValidatesOnExceptions=True}" />
+														<TextBlock
+															FrameworkElement.Width="28"
+															FrameworkElement.Margin="3,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="15"
+															Opacity="0.75"
+															TextBlock.Text="A" />
+													</StackPanel>
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0">
+													<Slider
+														FrameworkElement.Height="18"
+														AutomationProperties.Name="TDC"
+														IsSnapToTickEnabled="True"
+														FrameworkElement.Style="{DynamicResource RoundedSliderStyle}"
+														Tag="TdcAmps"
+														LargeChange="{Binding TdcRange.Step}"
+														Maximum="{Binding TdcRange.Maximum}"
+														Minimum="{Binding TdcRange.Minimum}"
+														SmallChange="{Binding TdcRange.Step}"
+														TickFrequency="{Binding TdcRange.Step}"
+														UIElement.Visibility="{Binding HasTdcValue, Converter='{StaticResource BoolToVisibilityConverter}'}"
+														Value="{Binding TdcEditorValue, Mode=OneWay, TargetNullValue=0}"
+														ValueChanged="OnValueChanged" />
+												</Grid>
+												<ContentControl
+													FrameworkElement.Margin="0,-2,0,0"
+													Control.HorizontalContentAlignment="Stretch"
+													Control.FontSize="14"
+													Control.Foreground="#BFFFFFFF">
+													<FrameworkElement.Resources>
+														<ResourceDictionary>
+															<Style
+																x:Key="{x:Type TextBlock}"
+																BasedOn="{StaticResource PboLabelStyle}"
+																TargetType="{x:Type TextBlock}">
+																<Setter
+																	Property="TextBlock.FontFamily"
+																	Value="{StaticResource AmdPboNumericFontFamily}" />
+																<Setter
+																	Property="TextBlock.FontSize"
+																	Value="12" />
+																<Setter
+																	Property="FrameworkElement.Margin"
+																	Value="0" />
+																<Setter
+																	Property="TextBlock.TextWrapping"
+																	Value="NoWrap" />
+															</Style>
+														</ResourceDictionary>
+													</FrameworkElement.Resources>
+													<Grid>
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															TextBlock.Text="{Binding TdcRange.Minimum, StringFormat='{}{0} A'}" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.Text="{Binding TdcRange.Maximum, StringFormat='{}{0} A'}" />
+													</Grid>
+												</ContentControl>
+											</StackPanel>
+										</Border>
+										<Border
+											Grid.Row="0"
+											Grid.Column="4"
+											FrameworkElement.Margin="0,4,0,0"
+											Padding="0,0,0,22"
+											ToolTipService.ShowOnDisabled="True"
+											UIElement.IsEnabled="{Binding CanApplyEdc, Mode=OneWay}"
+											ToolTip="{Binding EdcBlockReason, Mode=OneWay}">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Normal"
+														TextBlock.Text="EDC" />
+													<StackPanel
+														Grid.Column="1"
+														Orientation="Horizontal">
+														<TextBox
+															ui:DependencyObjectHelper.Enabled="True"
+															FrameworkElement.Width="48"
+															FrameworkElement.Height="24"
+															Control.Padding="2,0"
+															Control.HorizontalContentAlignment="Right"
+															Control.VerticalContentAlignment="Center"
+															AutomationProperties.Name="EDC"
+															Control.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+															Control.FontSize="15"
+															Control.FontWeight="SemiBold"
+															FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+															TextBox.Text="{Binding EdcEditorValue, TargetNullValue=—, Mode=TwoWay, UpdateSourceTrigger=LostFocus, ValidatesOnExceptions=True}" />
+														<TextBlock
+															FrameworkElement.Width="28"
+															FrameworkElement.Margin="3,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="15"
+															Opacity="0.75"
+															TextBlock.Text="A" />
+													</StackPanel>
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0">
+													<Slider
+														FrameworkElement.Height="18"
+														AutomationProperties.Name="EDC"
+														IsSnapToTickEnabled="True"
+														FrameworkElement.Style="{DynamicResource RoundedSliderStyle}"
+														Tag="EdcAmps"
+														LargeChange="{Binding EdcRange.Step}"
+														Maximum="{Binding EdcRange.Maximum}"
+														Minimum="{Binding EdcRange.Minimum}"
+														SmallChange="{Binding EdcRange.Step}"
+														TickFrequency="{Binding EdcRange.Step}"
+														UIElement.Visibility="{Binding HasEdcValue, Converter='{StaticResource BoolToVisibilityConverter}'}"
+														Value="{Binding EdcEditorValue, Mode=OneWay, TargetNullValue=0}"
+														ValueChanged="OnValueChanged" />
+												</Grid>
+												<ContentControl
+													FrameworkElement.Margin="0,-2,0,0"
+													Control.HorizontalContentAlignment="Stretch"
+													Control.FontSize="14"
+													Control.Foreground="#BFFFFFFF">
+													<FrameworkElement.Resources>
+														<ResourceDictionary>
+															<Style
+																x:Key="{x:Type TextBlock}"
+																BasedOn="{StaticResource PboLabelStyle}"
+																TargetType="{x:Type TextBlock}">
+																<Setter
+																	Property="TextBlock.FontFamily"
+																	Value="{StaticResource AmdPboNumericFontFamily}" />
+																<Setter
+																	Property="TextBlock.FontSize"
+																	Value="12" />
+																<Setter
+																	Property="FrameworkElement.Margin"
+																	Value="0" />
+																<Setter
+																	Property="TextBlock.TextWrapping"
+																	Value="NoWrap" />
+															</Style>
+														</ResourceDictionary>
+													</FrameworkElement.Resources>
+													<Grid>
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															TextBlock.Text="{Binding EdcRange.Minimum, StringFormat='{}{0} A'}" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.Text="{Binding EdcRange.Maximum, StringFormat='{}{0} A'}" />
+													</Grid>
+												</ContentControl>
+											</StackPanel>
+										</Border>
+										<Border
+											Grid.Row="1"
+											Grid.Column="0"
+											FrameworkElement.Margin="0,4,0,0"
+											Padding="0"
+											ToolTipService.ShowOnDisabled="True"
+											UIElement.IsEnabled="{Binding CanApplyThermal, Mode=OneWay}"
+											ToolTip="{Binding ThermalBlockReason, Mode=OneWay}">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Normal"
+														TextBlock.Text="{DynamicResource AmdPboThermalLimit}" />
+													<StackPanel
+														Grid.Column="1"
+														Orientation="Horizontal">
+														<TextBox
+															ui:DependencyObjectHelper.Enabled="True"
+															FrameworkElement.Width="48"
+															FrameworkElement.Height="24"
+															Control.Padding="2,0"
+															Control.HorizontalContentAlignment="Right"
+															Control.VerticalContentAlignment="Center"
+															AutomationProperties.Name="{DynamicResource AmdPboThermalLimit}"
+															Control.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+															Control.FontSize="15"
+															Control.FontWeight="SemiBold"
+															FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+															TextBox.Text="{Binding ThermalEditorValue, TargetNullValue=—, Mode=TwoWay, UpdateSourceTrigger=LostFocus, ValidatesOnExceptions=True}" />
+														<TextBlock
+															FrameworkElement.Width="28"
+															FrameworkElement.Margin="3,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="15"
+															Opacity="0.75"
+															TextBlock.Text="°C" />
+													</StackPanel>
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0">
+													<Slider
+														FrameworkElement.Height="18"
+														AutomationProperties.Name="{DynamicResource AmdPboThermalLimit}"
+														IsSnapToTickEnabled="True"
+														FrameworkElement.Style="{DynamicResource RoundedSliderStyle}"
+														Tag="ThermalCelsius"
+														LargeChange="{Binding ThermalRange.Step}"
+														Maximum="{Binding ThermalRange.Maximum}"
+														Minimum="{Binding ThermalRange.Minimum}"
+														SmallChange="{Binding ThermalRange.Step}"
+														TickFrequency="{Binding ThermalRange.Step}"
+														UIElement.Visibility="{Binding HasThermalValue, Converter='{StaticResource BoolToVisibilityConverter}'}"
+														Value="{Binding ThermalEditorValue, Mode=OneWay, TargetNullValue=0}"
+														ValueChanged="OnValueChanged" />
+												</Grid>
+												<ContentControl
+													FrameworkElement.Margin="0,-2,0,0"
+													Control.HorizontalContentAlignment="Stretch"
+													Control.FontSize="14"
+													Control.Foreground="#BFFFFFFF">
+													<FrameworkElement.Resources>
+														<ResourceDictionary>
+															<Style
+																x:Key="{x:Type TextBlock}"
+																BasedOn="{StaticResource PboLabelStyle}"
+																TargetType="{x:Type TextBlock}">
+																<Setter
+																	Property="TextBlock.FontFamily"
+																	Value="{StaticResource AmdPboNumericFontFamily}" />
+																<Setter
+																	Property="TextBlock.FontSize"
+																	Value="12" />
+																<Setter
+																	Property="FrameworkElement.Margin"
+																	Value="0" />
+																<Setter
+																	Property="TextBlock.TextWrapping"
+																	Value="NoWrap" />
+															</Style>
+														</ResourceDictionary>
+													</FrameworkElement.Resources>
+													<Grid>
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															TextBlock.Text="{Binding ThermalRange.Minimum, StringFormat='{}{0} °C'}" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.Text="{Binding ThermalRange.Maximum, StringFormat='{}{0} °C'}" />
+													</Grid>
+												</ContentControl>
+											</StackPanel>
+										</Border>
+										<Border
+											Grid.Row="1"
+											Grid.Column="2"
+											FrameworkElement.Margin="0,4,0,0"
+											Padding="0"
+											ToolTipService.ShowOnDisabled="True"
+											UIElement.IsEnabled="{Binding CanApplyBoost, Mode=OneWay}"
+											ToolTip="{Binding BoostBlockReason, Mode=OneWay}">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Normal"
+														TextBlock.Text="{DynamicResource AmdPboProductBoostOverride}" />
+													<StackPanel
+														Grid.Column="1"
+														Orientation="Horizontal">
+														<TextBox
+															ui:DependencyObjectHelper.Enabled="True"
+															FrameworkElement.Width="48"
+															FrameworkElement.Height="24"
+															Control.Padding="2,0"
+															Control.HorizontalContentAlignment="Right"
+															Control.VerticalContentAlignment="Center"
+															AutomationProperties.Name="{DynamicResource AmdPboProductBoostOverride}"
+															Control.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+															Control.FontSize="15"
+															Control.FontWeight="SemiBold"
+															FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+															TextBox.Text="{Binding BoostOverrideMhz, Mode=TwoWay, UpdateSourceTrigger=LostFocus, ValidatesOnExceptions=True}" />
+														<TextBlock
+															FrameworkElement.Width="36"
+															FrameworkElement.Margin="3,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="15"
+															Opacity="0.75"
+															TextBlock.Text="MHz"
+															TextBlock.TextWrapping="NoWrap" />
+													</StackPanel>
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0">
+													<Border
+														FrameworkElement.Width="1"
+														FrameworkElement.Height="12"
+														FrameworkElement.HorizontalAlignment="Center"
+														FrameworkElement.VerticalAlignment="Center"
+														Border.Background="#FFFFFFFF"
+														IsHitTestVisible="False"
+														Opacity="0.45" />
+													<Slider
+														FrameworkElement.Height="18"
+														AutomationProperties.Name="{DynamicResource AmdPboProductBoostOverride}"
+														IsSnapToTickEnabled="True"
+														FrameworkElement.Style="{DynamicResource RoundedSliderStyle}"
+														Tag="BoostOverrideMhz"
+														LargeChange="{Binding BoostRange.Step}"
+														Maximum="{Binding BoostRange.Maximum}"
+														Minimum="{Binding BoostRange.Minimum}"
+														SmallChange="{Binding BoostRange.Step}"
+														TickFrequency="{Binding BoostRange.Step}"
+														UIElement.Visibility="{Binding HasBoostValue, Converter='{StaticResource BoolToVisibilityConverter}'}"
+														Value="{Binding BoostOverrideMhz, Mode=OneWay, TargetNullValue=0}"
+														ValueChanged="OnValueChanged" />
+												</Grid>
+												<ContentControl
+													FrameworkElement.Margin="0,-2,0,0"
+													Control.HorizontalContentAlignment="Stretch"
+													Control.FontSize="14"
+													Control.Foreground="#BFFFFFFF">
+													<FrameworkElement.Resources>
+														<ResourceDictionary>
+															<Style
+																x:Key="{x:Type TextBlock}"
+																BasedOn="{StaticResource PboLabelStyle}"
+																TargetType="{x:Type TextBlock}">
+																<Setter
+																	Property="TextBlock.FontFamily"
+																	Value="{StaticResource AmdPboNumericFontFamily}" />
+																<Setter
+																	Property="TextBlock.FontSize"
+																	Value="12" />
+																<Setter
+																	Property="FrameworkElement.Margin"
+																	Value="0" />
+																<Setter
+																	Property="TextBlock.TextWrapping"
+																	Value="NoWrap" />
+															</Style>
+														</ResourceDictionary>
+													</FrameworkElement.Resources>
+													<Grid>
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															TextBlock.Text="{Binding BoostRange.Minimum, StringFormat='{}{0} MHz'}" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Center"
+															TextBlock.Text="0" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.Text="{Binding BoostRange.Maximum, StringFormat='{}{0} MHz'}" />
+													</Grid>
+												</ContentControl>
+											</StackPanel>
+										</Border>
+										<Border
+											Grid.Row="1"
+											Grid.Column="4"
+											FrameworkElement.Margin="0,4,0,0"
+											Padding="0"
+											ToolTipService.ShowOnDisabled="True"
+											UIElement.IsEnabled="{Binding CanApplyScalar, Mode=OneWay}"
+											ToolTip="{Binding ScalarBlockReason, Mode=OneWay}">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Normal"
+														TextBlock.Text="Scalar" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.HorizontalAlignment="Right"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+														TextBlock.FontSize="16"
+														TextBlock.Text="{Binding Scalar, StringFormat={}{0}X, TargetNullValue=—}" />
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0">
+													<Slider
+														FrameworkElement.Height="18"
+														FrameworkElement.Margin="6,0"
+														AutomationProperties.Name="Scalar"
+														IsSnapToTickEnabled="True"
+														FrameworkElement.Style="{DynamicResource RoundedSliderStyle}"
+														Tag="Scalar"
+														LargeChange="{Binding ScalarRange.Step}"
+														Maximum="{Binding ScalarRange.Maximum}"
+														Minimum="{Binding ScalarRange.Minimum}"
+														SmallChange="{Binding ScalarRange.Step}"
+														TickFrequency="{Binding ScalarRange.Step}"
+														UIElement.Visibility="{Binding HasScalarValue, Converter='{StaticResource BoolToVisibilityConverter}'}"
+														Value="{Binding Scalar, Mode=OneWay, TargetNullValue=0}"
+														ValueChanged="OnValueChanged" />
+												</Grid>
+												<ContentControl
+													FrameworkElement.Margin="0,-2,0,0"
+													Control.HorizontalContentAlignment="Stretch"
+													Control.FontSize="14"
+													Control.Foreground="#BFFFFFFF">
+													<FrameworkElement.Resources>
+														<ResourceDictionary>
+															<Style
+																x:Key="{x:Type TextBlock}"
+																BasedOn="{StaticResource PboLabelStyle}"
+																TargetType="{x:Type TextBlock}">
+																<Setter
+																	Property="TextBlock.FontFamily"
+																	Value="{StaticResource AmdPboNumericFontFamily}" />
+																<Setter
+																	Property="TextBlock.FontSize"
+																	Value="12" />
+																<Setter
+																	Property="FrameworkElement.Margin"
+																	Value="0" />
+																<Setter
+																	Property="TextBlock.TextWrapping"
+																	Value="NoWrap" />
+															</Style>
+														</ResourceDictionary>
+													</FrameworkElement.Resources>
+													<Grid>
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															TextBlock.Text="{Binding ScalarRange.Minimum, StringFormat={}{0}X}" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.Text="{Binding ScalarRange.Maximum, StringFormat={}{0}X}" />
+													</Grid>
+												</ContentControl>
+											</StackPanel>
+										</Border>
+									</Grid>
+									<TextBlock
+										FrameworkElement.Margin="22,10,22,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding ApplyMessage, Mode=OneWay}"
+										UIElement.Visibility="{Binding HasApplyMessage, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+								</StackPanel>
+							</Border>
+						</Grid>
+						<Border
+							FrameworkElement.Margin="0,14,0,0"
+							FrameworkElement.Style="{DynamicResource AmdPboCardStyle}">
+							<StackPanel>
+								<StackPanel
+									UIElement.Visibility="{Binding Product.AutoSetupVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}">
+									<Grid>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<StackPanel
+											Grid.Column="0"
+											Orientation="Horizontal">
+											<TextBlock
+												FrameworkElement.VerticalAlignment="Center"
+												FrameworkElement.Style="{DynamicResource AmdPboSectionTitleStyle}"
+												TextBlock.Text="{DynamicResource AmdPboCurveOptimizerTitle}" />
+											<Button
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												AutomationProperties.Name="{DynamicResource AmdPboCurveOptimizerTitle}"
+												Cursor="Hand"
+												FrameworkElement.Style="{StaticResource InvisibleButton}"
+												ToolTipService.ShowOnDisabled="True"
+												Tag="{Binding Product, ElementName=RootPage}">
+												<mi:MaterialIcon
+													FrameworkElement.Width="14"
+													FrameworkElement.Height="14"
+													Control.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+													Kind="InformationOutline" />
+												<FrameworkElement.ToolTip>
+													<ToolTip
+														FrameworkElement.MaxWidth="420"
+														DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}">
+														<StackPanel>
+															<TextBlock
+																TextBlock.Text="{DynamicResource AmdPboCoEditorHint}"
+																TextBlock.TextWrapping="Wrap" />
+															<TextBlock
+																FrameworkElement.Margin="0,6,0,0"
+																TextBlock.TextWrapping="Wrap"
+																TextBlock.Text="{Binding CoRangeDescription}" />
+															<TextBlock
+																FrameworkElement.Margin="0,6,0,0"
+																TextBlock.TextWrapping="Wrap"
+																TextBlock.Text="{Binding CurrentCoStateText}" />
+															<TextBlock
+																FrameworkElement.Margin="0,6,0,0"
+																TextBlock.TextWrapping="Wrap"
+																TextBlock.Text="{Binding CoApplyStatusText}" />
+														</StackPanel>
+													</ToolTip>
+												</FrameworkElement.ToolTip>
+											</Button>
+										</StackPanel>
+										<StackPanel
+											Grid.Column="1"
+											FrameworkElement.Margin="12,0,0,0"
+											FrameworkElement.HorizontalAlignment="Left"
+											Orientation="Horizontal">
+											<ComboBox
+												FrameworkElement.Width="Auto"
+												FrameworkElement.Height="30"
+												FrameworkElement.MinWidth="0"
+												Control.FontSize="12"
+												ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+												FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+												UIElement.IsEnabled="{Binding Product.CanEditCurveOptimizer, ElementName=RootPage}"
+												SelectedIndex="{Binding Product.SelectedCoMode, ElementName=RootPage, Mode=TwoWay}">
+												<ComboBoxItem>
+													<ContentControl.Content>
+														<StackPanel
+															Orientation="Horizontal">
+															<mi:MaterialIcon
+																FrameworkElement.Width="16"
+																FrameworkElement.Height="16"
+																Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+																Kind="Cpu64Bit" />
+															<TextBlock
+																FrameworkElement.Margin="6,0,0,0"
+																FrameworkElement.VerticalAlignment="Center"
+																TextBlock.FontSize="12"
+																TextBlock.Foreground="#FFFFFFFF"
+																TextBlock.Text="{DynamicResource AmdPboProductAllCores}" />
+														</StackPanel>
+													</ContentControl.Content>
+												</ComboBoxItem>
+												<ComboBoxItem>
+													<ContentControl.Content>
+														<StackPanel
+															Orientation="Horizontal">
+															<mi:MaterialIcon
+																FrameworkElement.Width="16"
+																FrameworkElement.Height="16"
+																Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+																Kind="Chip" />
+															<TextBlock
+																FrameworkElement.Margin="6,0,0,0"
+																FrameworkElement.VerticalAlignment="Center"
+																TextBlock.FontSize="12"
+																TextBlock.Foreground="#FFFFFFFF"
+																TextBlock.Text="{DynamicResource AmdPboProductPerCore}" />
+														</StackPanel>
+													</ContentControl.Content>
+												</ComboBoxItem>
+											</ComboBox>
+										</StackPanel>
+									</Grid>
+									<StackPanel
+										FrameworkElement.Margin="0,16,0,0">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type StackPanel}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+												<Style.Triggers>
+													<DataTrigger
+														Value="0"
+														Binding="{Binding Product.SelectedCoMode, ElementName=RootPage}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Visible" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+										<Border
+											Padding="0,2,0,6"
+											ToolTipService.ShowOnDisabled="True"
+											UIElement.IsEnabled="{Binding Product.CanEditCurveOptimizer, ElementName=RootPage}"
+											ToolTip="{Binding Product.AutoOptimizeToolTip, ElementName=RootPage}">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Normal"
+														TextBlock.Text="{DynamicResource AmdPboProductAllCoreValue}" />
+													<TextBox
+														ui:DependencyObjectHelper.Enabled="True"
+														Grid.Column="1"
+														FrameworkElement.Width="48"
+														FrameworkElement.Height="24"
+														Control.Padding="2,0"
+														Control.HorizontalContentAlignment="Right"
+														Control.VerticalContentAlignment="Center"
+														AutomationProperties.Name="{DynamicResource AmdPboProductAllCoreValue}"
+														Control.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+														Control.FontSize="15"
+														Control.FontWeight="SemiBold"
+														FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+														TextAlignment="Right"
+														TextBox.Text="{Binding Product.AllCoreValue, ElementName=RootPage, Mode=TwoWay, UpdateSourceTrigger=LostFocus, TargetNullValue=—}" />
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0">
+													<Border
+														FrameworkElement.Height="3"
+														FrameworkElement.VerticalAlignment="Center"
+														Border.Background="#FF24283F"
+														CornerRadius="1.5"
+														IsHitTestVisible="False" />
+													<Border
+														FrameworkElement.Width="1"
+														FrameworkElement.Height="12"
+														FrameworkElement.HorizontalAlignment="Center"
+														FrameworkElement.VerticalAlignment="Center"
+														Border.Background="#FFFFFFFF"
+														IsHitTestVisible="False"
+														Opacity="0.45" />
+													<Slider
+														FrameworkElement.Height="18"
+														AutomationProperties.Name="{DynamicResource AmdPboProductAllCoreValue}"
+														IsSnapToTickEnabled="True"
+														Tag="AllCoreValue"
+														LargeChange="{Binding Product.Cores[0].Step, ElementName=RootPage, FallbackValue=1}"
+														Maximum="{Binding Product.Cores[0].Maximum, ElementName=RootPage, FallbackValue=0}"
+														Minimum="{Binding Product.Cores[0].Minimum, ElementName=RootPage, FallbackValue=0}"
+														SmallChange="{Binding Product.Cores[0].Step, ElementName=RootPage, FallbackValue=1}"
+														TickFrequency="{Binding Product.Cores[0].Step, ElementName=RootPage, FallbackValue=1}"
+														Value="{Binding Product.AllCoreValue, ElementName=RootPage, Mode=OneWay, TargetNullValue=0}"
+														ValueChanged="OnValueChanged">
+														<FrameworkElement.Style>
+															<Style
+																BasedOn="{StaticResource RoundedSliderStyle}"
+																TargetType="{x:Type Slider}">
+																<Style.Triggers>
+																	<DataTrigger
+																		Binding="{Binding Product.AllCoreValue, ElementName=RootPage}"
+																		Value="{x:Null}">
+																		<Setter
+																			Property="UIElement.Visibility"
+																			Value="Hidden" />
+																	</DataTrigger>
+																</Style.Triggers>
+															</Style>
+														</FrameworkElement.Style>
+													</Slider>
+												</Grid>
+												<ContentControl
+													FrameworkElement.Margin="0,-2,0,0"
+													Control.HorizontalContentAlignment="Stretch"
+													Control.FontSize="14"
+													Control.Foreground="#BFFFFFFF">
+													<FrameworkElement.Resources>
+														<ResourceDictionary>
+															<Style
+																x:Key="{x:Type TextBlock}"
+																BasedOn="{StaticResource PboLabelStyle}"
+																TargetType="{x:Type TextBlock}">
+																<Setter
+																	Property="TextBlock.FontFamily"
+																	Value="{StaticResource AmdPboNumericFontFamily}" />
+																<Setter
+																	Property="TextBlock.FontSize"
+																	Value="12" />
+																<Setter
+																	Property="FrameworkElement.Margin"
+																	Value="0" />
+																<Setter
+																	Property="TextBlock.TextWrapping"
+																	Value="NoWrap" />
+															</Style>
+														</ResourceDictionary>
+													</FrameworkElement.Resources>
+													<Grid>
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															TextBlock.Text="{Binding Product.Cores[0].Minimum, ElementName=RootPage, FallbackValue=—}" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Center"
+															TextBlock.Text="{Binding Product.Cores[0].Midpoint, ElementName=RootPage, StringFormat={}{0:+0.#;-0.#;0}, FallbackValue=—}" />
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.Text="{Binding Product.Cores[0].Maximum, ElementName=RootPage, StringFormat={}{0:+0;-0;0}, FallbackValue=—}" />
+													</Grid>
+												</ContentControl>
+											</StackPanel>
+										</Border>
+									</StackPanel>
+									<ItemsControl
+										FrameworkElement.Margin="-16,12,-16,0"
+										AlternationCount="2147483647"
+										ItemsControl.ItemsSource="{Binding Product.Cores, ElementName=RootPage}">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type ItemsControl}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+												<Style.Triggers>
+													<DataTrigger
+														Value="0"
+														Binding="{Binding Product.SelectedCoMode, ElementName=RootPage}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+										<ItemsControl.ItemsPanel>
+											<ItemsPanelTemplate>
+												<UniformGrid
+													Rows="0"
+													Columns="{Binding Product.Cores.Count, Converter='{StaticResource AmdPboCoreColumnsConverter}', FallbackValue=4, TargetNullValue=4, RelativeSource={RelativeSource AncestorType=Page}}" />
+											</ItemsPanelTemplate>
+										</ItemsControl.ItemsPanel>
+										<ItemsControl.ItemTemplate>
+											<DataTemplate>
+												<Border
+													FrameworkElement.Margin="0,4,0,0"
+													Padding="16,0,16,22"
+													CornerRadius="8">
+													<FrameworkElement.Style>
+														<Style
+															TargetType="{x:Type Border}">
+															<Style.Triggers>
+																<DataTrigger
+																	Value="True"
+																	Binding="{Binding IsAutoTesting}">
+																	<Setter
+																		Property="Border.Background"
+																		Value="#25385EFF" />
+																	<Setter
+																		Property="Border.BorderBrush"
+																		Value="#FFFFCA5A" />
+																	<Setter
+																		Property="Border.BorderThickness"
+																		Value="1" />
+																</DataTrigger>
+															</Style.Triggers>
+														</Style>
+													</FrameworkElement.Style>
+													<StackPanel>
+														<Grid>
+															<Grid.ColumnDefinitions>
+																<ColumnDefinition
+																	ColumnDefinition.Width="*" />
+																<ColumnDefinition
+																	ColumnDefinition.Width="Auto" />
+															</Grid.ColumnDefinitions>
+															<StackPanel
+																FrameworkElement.VerticalAlignment="Center"
+																Orientation="Horizontal">
+																<TextBlock
+																	FrameworkElement.Margin="0,0,10,0"
+																	TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+																	TextBlock.FontWeight="Normal"
+																	TextBlock.Foreground="{Binding CcdBrush}"
+																	TextBlock.Text="{Binding CcdLabel}"
+																	UIElement.Visibility="{Binding ShowCcd, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+																<TextBlock
+																	TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+																	TextBlock.FontWeight="Normal"
+																	TextBlock.Foreground="#FFFFFFFF"
+																	TextBlock.Text="{Binding EditorCoreLabel}" />
+															</StackPanel>
+															<TextBox
+																ui:DependencyObjectHelper.Enabled="True"
+																Grid.Column="1"
+																FrameworkElement.Width="48"
+																FrameworkElement.Height="24"
+																Control.Padding="2,0"
+																Control.HorizontalContentAlignment="Right"
+																Control.VerticalContentAlignment="Center"
+																Control.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+																Control.FontSize="15"
+																Control.FontWeight="SemiBold"
+																FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+																TextAlignment="Right"
+																AutomationProperties.Name="{Binding EditorCoreLabel}"
+																IsHitTestVisible="{Binding Product.CanEditCurveOptimizer, RelativeSource={RelativeSource AncestorType=Page}}"
+																UIElement.Focusable="{Binding Product.CanEditCurveOptimizer, RelativeSource={RelativeSource AncestorType=Page}}"
+																TextBox.Text="{Binding EditorValue, Mode=TwoWay, UpdateSourceTrigger=LostFocus, TargetNullValue=—}" />
+														</Grid>
+														<Grid
+															FrameworkElement.Margin="0">
+															<Border
+																FrameworkElement.Height="3"
+																FrameworkElement.VerticalAlignment="Center"
+																Border.Background="#FF24283F"
+																CornerRadius="1.5"
+																IsHitTestVisible="False" />
+															<Border
+																FrameworkElement.Width="1"
+																FrameworkElement.Height="12"
+																FrameworkElement.HorizontalAlignment="Center"
+																FrameworkElement.VerticalAlignment="Center"
+																Border.Background="#FFFFFFFF"
+																IsHitTestVisible="False"
+																Opacity="0.45" />
+															<Slider
+																FrameworkElement.Height="18"
+																IsSnapToTickEnabled="True"
+																Tag="EditorValue"
+																AutomationProperties.Name="{Binding EditorCoreLabel}"
+																IsHitTestVisible="{Binding Product.CanEditCurveOptimizer, RelativeSource={RelativeSource AncestorType=Page}}"
+																UIElement.Focusable="{Binding Product.CanEditCurveOptimizer, RelativeSource={RelativeSource AncestorType=Page}}"
+																LargeChange="{Binding Step}"
+																Maximum="{Binding Maximum}"
+																Minimum="{Binding Minimum}"
+																SmallChange="{Binding Step}"
+																TickFrequency="{Binding Step}"
+																Value="{Binding EditorValue, Mode=OneWay, TargetNullValue=0}"
+																ValueChanged="OnValueChanged">
+																<FrameworkElement.Style>
+																	<Style
+																		BasedOn="{StaticResource RoundedSliderStyle}"
+																		TargetType="{x:Type Slider}">
+																		<Style.Triggers>
+																			<DataTrigger
+																				Binding="{Binding EditorValue}"
+																				Value="{x:Null}">
+																				<Setter
+																					Property="UIElement.Visibility"
+																					Value="Hidden" />
+																			</DataTrigger>
+																		</Style.Triggers>
+																	</Style>
+																</FrameworkElement.Style>
+															</Slider>
+														</Grid>
+														<ContentControl
+															FrameworkElement.Margin="0,-2,0,0"
+															Control.HorizontalContentAlignment="Stretch"
+															Control.FontSize="14"
+															Control.Foreground="#BFFFFFFF">
+															<FrameworkElement.Resources>
+																<ResourceDictionary>
+																	<Style
+																		x:Key="{x:Type TextBlock}"
+																		BasedOn="{StaticResource PboLabelStyle}"
+																		TargetType="{x:Type TextBlock}">
+																		<Setter
+																			Property="TextBlock.FontFamily"
+																			Value="{StaticResource AmdPboNumericFontFamily}" />
+																		<Setter
+																			Property="TextBlock.FontSize"
+																			Value="12" />
+																		<Setter
+																			Property="FrameworkElement.Margin"
+																			Value="0" />
+																		<Setter
+																			Property="TextBlock.TextWrapping"
+																			Value="NoWrap" />
+																	</Style>
+																</ResourceDictionary>
+															</FrameworkElement.Resources>
+															<Grid>
+																<TextBlock
+																	FrameworkElement.HorizontalAlignment="Left"
+																	TextBlock.Text="{Binding Minimum}" />
+																<TextBlock
+																	FrameworkElement.HorizontalAlignment="Center"
+																	TextBlock.Text="{Binding Midpoint, StringFormat={}{0:+0.#;-0.#;0}}" />
+																<TextBlock
+																	FrameworkElement.HorizontalAlignment="Right"
+																	TextBlock.Text="{Binding Maximum, StringFormat={}{0:+0;-0;0}}" />
+															</Grid>
+														</ContentControl>
+													</StackPanel>
+												</Border>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.ProfileStatus, ElementName=RootPage}"
+										UIElement.Visibility="{Binding Product.HasProfileStatus, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+								</StackPanel>
+								<StackPanel
+									FrameworkElement.Margin="0,18,0,0">
+									<Grid>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<StackPanel
+											Orientation="Horizontal">
+											<TextBlock
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="18"
+												TextBlock.FontWeight="SemiBold"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdPboProductAutoTitle}" />
+											<Button
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												AutomationProperties.Name="{DynamicResource AmdPboProductAutoTitle}"
+												Cursor="Hand"
+												FrameworkElement.Style="{StaticResource InvisibleButton}">
+												<mi:MaterialIcon
+													FrameworkElement.Width="14"
+													FrameworkElement.Height="14"
+													Control.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+													Kind="InformationOutline" />
+												<FrameworkElement.ToolTip>
+													<ToolTip
+														FrameworkElement.MaxWidth="420">
+														<TextBlock
+															TextBlock.Text="{DynamicResource AmdPboProductAutoDescription}"
+															TextBlock.TextWrapping="Wrap" />
+													</ToolTip>
+												</FrameworkElement.ToolTip>
+											</Button>
+										</StackPanel>
+										<ComboBox
+											Grid.Column="1"
+											FrameworkElement.Width="Auto"
+											FrameworkElement.Height="30"
+											FrameworkElement.MinWidth="0"
+											FrameworkElement.Margin="12,0,0,0"
+											FrameworkElement.HorizontalAlignment="Left"
+											Control.FontSize="12"
+											ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+											FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+											UIElement.IsEnabled="{Binding Product.IsAutoIdle, ElementName=RootPage}"
+											SelectedIndex="{Binding Product.SelectedAutoMode, ElementName=RootPage, Mode=TwoWay}"
+											UIElement.Visibility="{Binding Product.AutoSetupVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}">
+											<ComboBoxItem
+												ToolTipService.BetweenShowDelay="50"
+												ToolTipService.InitialShowDelay="50">
+												<ContentControl.Content>
+													<StackPanel
+														Orientation="Horizontal">
+														<mi:MaterialIcon
+															FrameworkElement.Width="16"
+															FrameworkElement.Height="16"
+															Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+															Kind="Flash" />
+														<TextBlock
+															FrameworkElement.Margin="6,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="12"
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.Text="{DynamicResource AmdAutoModeFast}" />
+													</StackPanel>
+												</ContentControl.Content>
+												<FrameworkElement.ToolTip>
+													<ToolTip
+														FrameworkElement.MaxWidth="420">
+														<TextBlock
+															TextBlock.Text="{DynamicResource AmdAutoDescriptionFast}"
+															TextBlock.TextWrapping="Wrap" />
+													</ToolTip>
+												</FrameworkElement.ToolTip>
+											</ComboBoxItem>
+											<ComboBoxItem
+												ToolTipService.BetweenShowDelay="50"
+												ToolTipService.InitialShowDelay="50">
+												<ContentControl.Content>
+													<StackPanel
+														Orientation="Horizontal">
+														<mi:MaterialIcon
+															FrameworkElement.Width="16"
+															FrameworkElement.Height="16"
+															Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+															Kind="Check" />
+														<TextBlock
+															FrameworkElement.Margin="6,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="12"
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.Text="{DynamicResource AmdAutoModeRecommended}" />
+													</StackPanel>
+												</ContentControl.Content>
+												<FrameworkElement.ToolTip>
+													<ToolTip
+														FrameworkElement.MaxWidth="420">
+														<TextBlock
+															TextBlock.Text="{DynamicResource AmdAutoDescriptionRecommended}"
+															TextBlock.TextWrapping="Wrap" />
+													</ToolTip>
+												</FrameworkElement.ToolTip>
+											</ComboBoxItem>
+											<ComboBoxItem
+												ToolTipService.BetweenShowDelay="50"
+												ToolTipService.InitialShowDelay="50">
+												<ContentControl.Content>
+													<StackPanel
+														Orientation="Horizontal">
+														<mi:MaterialIcon
+															FrameworkElement.Width="16"
+															FrameworkElement.Height="16"
+															Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+															Kind="Magnify" />
+														<TextBlock
+															FrameworkElement.Margin="6,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="12"
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.Text="{DynamicResource AmdAutoModeThorough}" />
+													</StackPanel>
+												</ContentControl.Content>
+												<FrameworkElement.ToolTip>
+													<ToolTip
+														FrameworkElement.MaxWidth="420">
+														<TextBlock
+															TextBlock.Text="{DynamicResource AmdAutoDescriptionThorough}"
+															TextBlock.TextWrapping="Wrap" />
+													</ToolTip>
+												</FrameworkElement.ToolTip>
+											</ComboBoxItem>
+											<ComboBoxItem
+												ToolTipService.BetweenShowDelay="50"
+												ToolTipService.InitialShowDelay="50">
+												<ContentControl.Content>
+													<StackPanel
+														Orientation="Horizontal">
+														<mi:MaterialIcon
+															FrameworkElement.Width="16"
+															FrameworkElement.Height="16"
+															Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+															Kind="Cog" />
+														<TextBlock
+															FrameworkElement.Margin="6,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="12"
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.Text="{DynamicResource AmdAutoModeCustom}" />
+													</StackPanel>
+												</ContentControl.Content>
+												<FrameworkElement.ToolTip>
+													<ToolTip
+														FrameworkElement.MaxWidth="420">
+														<TextBlock
+															TextBlock.Text="{DynamicResource AmdAutoDescriptionCustom}"
+															TextBlock.TextWrapping="Wrap" />
+													</ToolTip>
+												</FrameworkElement.ToolTip>
+											</ComboBoxItem>
+										</ComboBox>
+										<Button
+											Grid.Column="2"
+											FrameworkElement.Height="30"
+											FrameworkElement.MinHeight="30"
+											FrameworkElement.Margin="8,0,0,0"
+											Control.Padding="10,4"
+											FrameworkElement.VerticalAlignment="Center"
+											ContentControl.Content="{DynamicResource AmdAutoReset}"
+											Control.FontSize="12"
+											FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+											UIElement.IsEnabled="{Binding Product.IsAutoIdle, ElementName=RootPage}"
+											UIElement.Visibility="{Binding Product.AutoCustomSetupVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+											Click="OnClick_7" />
+									</Grid>
+									<StackPanel
+										UIElement.Visibility="{Binding Product.AutoSetupVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}">
+										<StackPanel
+											FrameworkElement.Margin="0,12,0,0">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdAutoStartStrategy}" />
+											<ComboBox
+												FrameworkElement.Height="30"
+												FrameworkElement.MinWidth="210"
+												FrameworkElement.Margin="0,6,0,0"
+												FrameworkElement.HorizontalAlignment="Left"
+												ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+												ToolTipService.InitialShowDelay="50"
+												ToolTipService.BetweenShowDelay="50"
+												ToolTipService.ShowOnDisabled="True"
+												FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+												UIElement.IsEnabled="{Binding Product.CanUseProfileFiles, ElementName=RootPage}"
+												SelectedIndex="{Binding Product.SelectedAutoStartStrategy, ElementName=RootPage, Mode=TwoWay}"
+												Tag="{Binding Product.AutoStartStrategyDescription, ElementName=RootPage}">
+												<FrameworkElement.ToolTip>
+													<ToolTip
+														FrameworkElement.MaxWidth="360">
+														<TextBlock
+															TextBlock.TextWrapping="Wrap"
+															TextBlock.Text="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource AncestorType=ToolTip}}" />
+													</ToolTip>
+												</FrameworkElement.ToolTip>
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdAutoStartAdaptive}"
+													ToolTipService.InitialShowDelay="50"
+													ToolTipService.BetweenShowDelay="50"
+													ToolTipService.ShowOnDisabled="True">
+													<FrameworkElement.ToolTip>
+														<ToolTip
+															FrameworkElement.MaxWidth="360">
+															<TextBlock
+																TextBlock.Text="{DynamicResource AmdAutoStartDescriptionAdaptive}"
+																TextBlock.TextWrapping="Wrap" />
+														</ToolTip>
+													</FrameworkElement.ToolTip>
+												</ComboBoxItem>
+												<ComboBoxItem
+													UIElement.Visibility="Collapsed"
+													UIElement.IsEnabled="False"
+													UIElement.Focusable="False" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdAutoStartPreviousValidated}"
+													ToolTipService.InitialShowDelay="50"
+													ToolTipService.BetweenShowDelay="50"
+													ToolTipService.ShowOnDisabled="True"
+													UIElement.IsEnabled="{Binding Product.CanUsePreviousValidatedStart, ElementName=RootPage}">
+													<FrameworkElement.ToolTip>
+														<ToolTip
+															FrameworkElement.MaxWidth="360">
+															<TextBlock
+																TextBlock.Text="{DynamicResource AmdAutoStartDescriptionPreviousValidated}"
+																TextBlock.TextWrapping="Wrap" />
+														</ToolTip>
+													</FrameworkElement.ToolTip>
+												</ComboBoxItem>
+											</ComboBox>
+										</StackPanel>
+										<StackPanel
+											FrameworkElement.Margin="0,12,0,0"
+											UIElement.Visibility="{Binding Product.IsCustomAutoMode, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}">
+											<TextBlock
+												FrameworkElement.Margin="0,0,0,12"
+												TextBlock.FontSize="12"
+												Opacity="0.7"
+												TextBlock.TextWrapping="Wrap"
+												TextBlock.Text="{DynamicResource AmdAutoCustomAdaptiveSearch}" />
+											<CheckBox
+												Name="AutoSearchToggle"
+												FrameworkElement.Margin="-5,0,0,0"
+												ContentControl.Content="{DynamicResource AmdAutoSearch}"
+												Control.Foreground="#FFFFFFFF"
+												IsChecked="True"
+												FrameworkElement.Style="{DynamicResource BoldTweakOptionToggleStyle}" />
+											<StackPanel
+												FrameworkElement.Height="0"
+												FrameworkElement.Margin="0,10,0,0"
+												UIElement.ClipToBounds="True"
+												Opacity="0"
+												UIElement.Visibility="Collapsed"
+												ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=AutoSearchToggle, Path=IsChecked}">
+												<ItemsControl
+													FrameworkElement.Margin="-16,0,-16,0"
+													ItemsControl.ItemTemplate="{StaticResource AutoCoSettingTemplate}"
+													ItemsControl.ItemsSource="{Binding Product.CustomAutoSettings.Search, ElementName=RootPage}">
+													<ItemsControl.ItemsPanel>
+														<ItemsPanelTemplate>
+															<UniformGrid
+																Columns="3" />
+														</ItemsPanelTemplate>
+													</ItemsControl.ItemsPanel>
+												</ItemsControl>
+											</StackPanel>
+											<CheckBox
+												Name="AutoStressToggle"
+												FrameworkElement.Margin="-5,14,0,0"
+												ContentControl.Content="{DynamicResource AmdAutoStress}"
+												Control.Foreground="#FFFFFFFF"
+												FrameworkElement.Style="{DynamicResource BoldTweakOptionToggleStyle}" />
+											<StackPanel
+												FrameworkElement.Height="0"
+												FrameworkElement.Margin="0,10,0,0"
+												UIElement.ClipToBounds="True"
+												Opacity="0"
+												UIElement.Visibility="Collapsed"
+												ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=AutoStressToggle, Path=IsChecked}">
+												<StackPanel>
+													<ItemsControl
+														FrameworkElement.Margin="-16,0,-16,0"
+														ItemsControl.ItemTemplate="{StaticResource AutoCoSettingTemplate}"
+														ItemsControl.ItemsSource="{Binding Product.CustomAutoSettings.Stress, ElementName=RootPage}">
+														<ItemsControl.ItemsPanel>
+															<ItemsPanelTemplate>
+																<UniformGrid
+																	Columns="3" />
+															</ItemsPanelTemplate>
+														</ItemsControl.ItemsPanel>
+													</ItemsControl>
+													<TextBlock
+														FrameworkElement.Margin="0,8"
+														TextBlock.FontSize="14"
+														TextBlock.Text="{DynamicResource AmdAutoCustomRequiredCoverage}"
+														TextBlock.TextWrapping="Wrap" />
+													<TextBlock
+														FrameworkElement.Margin="0,0,0,10"
+														TextBlock.FontSize="12"
+														Opacity="0.7"
+														TextBlock.TextWrapping="Wrap"
+														TextBlock.Text="{Binding Product.CustomAutoSettings.ConfirmationSummary, ElementName=RootPage}" />
+													<CheckBox
+														ContentControl.Content="{DynamicResource AmdAutoCustomMixed}"
+														Control.Foreground="#FFFFFFFF"
+														FrameworkElement.Style="{DynamicResource StandardCheckBoxStyle}"
+														IsChecked="{Binding Product.CustomAutoSettings.IncludeMixed, ElementName=RootPage}" />
+													<CheckBox
+														FrameworkElement.Margin="0,6,0,0"
+														ContentControl.Content="{DynamicResource AmdAutoCustomHeavy}"
+														Control.Foreground="#FFFFFFFF"
+														FrameworkElement.Style="{DynamicResource StandardCheckBoxStyle}"
+														IsChecked="{Binding Product.CustomAutoSettings.IncludeHeavy, ElementName=RootPage}" />
+												</StackPanel>
+											</StackPanel>
+											<CheckBox
+												Name="AutoFinalToggle"
+												FrameworkElement.Margin="-5,14,0,0"
+												ContentControl.Content="{DynamicResource AmdAutoFinal}"
+												Control.Foreground="#FFFFFFFF"
+												FrameworkElement.Style="{DynamicResource BoldTweakOptionToggleStyle}" />
+											<StackPanel
+												FrameworkElement.Height="0"
+												FrameworkElement.Margin="0,10,0,0"
+												UIElement.ClipToBounds="True"
+												Opacity="0"
+												UIElement.Visibility="Collapsed"
+												ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=AutoFinalToggle, Path=IsChecked}">
+												<ItemsControl
+													FrameworkElement.Margin="-16,0,-16,0"
+													ItemsControl.ItemTemplate="{StaticResource AutoCoSettingTemplate}"
+													ItemsControl.ItemsSource="{Binding Product.CustomAutoSettings.Final, ElementName=RootPage}">
+													<ItemsControl.ItemsPanel>
+														<ItemsPanelTemplate>
+															<UniformGrid
+																Columns="3" />
+														</ItemsPanelTemplate>
+													</ItemsControl.ItemsPanel>
+												</ItemsControl>
+											</StackPanel>
+										</StackPanel>
+										<TextBlock
+											FrameworkElement.Margin="0,8,0,0"
+											TextBlock.Foreground="#FFFFCA5A"
+											TextBlock.Text="{Binding Product.AutoConfigurationError, ElementName=RootPage}">
+											<FrameworkElement.Style>
+												<Style
+													BasedOn="{StaticResource {x:Type TextBlock}}"
+													TargetType="{x:Type TextBlock}">
+													<Style.Triggers>
+														<DataTrigger
+															Value=""
+															Binding="{Binding Product.AutoConfigurationError, ElementName=RootPage}">
+															<Setter
+																Property="UIElement.Visibility"
+																Value="Collapsed" />
+														</DataTrigger>
+														<DataTrigger
+															Binding="{Binding Product.AutoConfigurationError, ElementName=RootPage}"
+															Value="{x:Null}">
+															<Setter
+																Property="UIElement.Visibility"
+																Value="Collapsed" />
+														</DataTrigger>
+													</Style.Triggers>
+												</Style>
+											</FrameworkElement.Style>
+										</TextBlock>
+									</StackPanel>
+									<WrapPanel
+										FrameworkElement.Margin="0,8,0,0">
+										<Button
+											FrameworkElement.Margin="0,0,8,0"
+											Control.Background="{x:Static ui:ThemeColors.mainColor}"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanStartAutoOptimize, ElementName=RootPage}"
+											UIElement.Visibility="{Binding Product.AutoStartVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+											ToolTip="{Binding Product.AutoOptimizeToolTip, ElementName=RootPage}"
+											Click="OnClick_6">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdPboProductStart}" />
+										</Button>
+										<Button
+											Name="AutoPauseButton"
+											FrameworkElement.Margin="0,0,8,0"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanPauseAuto, ElementName=RootPage}"
+											UIElement.Visibility="{Binding Product.CanPauseAuto, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+											Click="AutoPauseButton_Click">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdCoAutoPause}" />
+										</Button>
+										<Button
+											Name="AutoResumePausedButton"
+											FrameworkElement.Margin="0,0,8,0"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanResumePausedAuto, ElementName=RootPage}"
+											UIElement.Visibility="{Binding Product.CanResumePausedAuto, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+											Click="AutoResumePausedButton_Click">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdCoAutoResumePaused}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,0"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanRetryCoPreparation, ElementName=RootPage}"
+											UIElement.Visibility="{Binding Product.CanRetryCoPreparation, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+											Click="OnClick_4">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdCoAutoRetry}" />
+										</Button>
+										<Button
+											Name="AutoCancelButton"
+											FrameworkElement.Margin="0,0,8,0"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanCancelAuto, ElementName=RootPage}"
+											UIElement.Visibility="{Binding Product.AutoCancelVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+											Click="AutoCancelButton_Click">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdCpuStabilityCancel}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,0"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											ToolTipService.ShowOnDisabled="True"
+											UIElement.IsEnabled="{Binding Product.CanResume, ElementName=RootPage}"
+											ToolTip="{Binding Product.ResumeToolTip, ElementName=RootPage}"
+											UIElement.Visibility="{Binding Product.AutoResumeVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+											Click="OnClick_12">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdPboProductResume}" />
+										</Button>
+									</WrapPanel>
+									<TextBlock
+										FrameworkElement.Margin="0,12,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										Opacity="0.75"
+										ToolTip="{DynamicResource AmdAutoEstimatedDurationHelp}"
+										TextBlock.Text="{Binding Product.EstimatedDuration, ElementName=RootPage}"
+										UIElement.Visibility="{Binding Product.AutoSetupVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										UIElement.Visibility="{Binding Product.AutoSetupVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}"
+										TextBlock.Text="{Binding Product.AutoCoAvailabilityText, ElementName=RootPage}" />
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.AutoProgressText, ElementName=RootPage}">
+										<FrameworkElement.Style>
+											<Style
+												BasedOn="{StaticResource {x:Type TextBlock}}"
+												TargetType="{x:Type TextBlock}">
+												<Style.Triggers>
+													<DataTrigger
+														Value=""
+														Binding="{Binding Product.AutoProgressText, ElementName=RootPage}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+													<DataTrigger
+														Binding="{Binding Product.AutoProgressText, ElementName=RootPage}"
+														Value="{x:Null}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</TextBlock>
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{Binding Product.AutoClockText, ElementName=RootPage}"
+										UIElement.Visibility="{Binding Product.IsAutoRunning, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.Foreground="#FFFFCA5A"
+										TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.AutoResultText, ElementName=RootPage}">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type TextBlock}">
+												<Style.Triggers>
+													<DataTrigger
+														Value=""
+														Binding="{Binding Product.AutoResultText, ElementName=RootPage}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+													<DataTrigger
+														Binding="{Binding Product.AutoResultText, ElementName=RootPage}"
+														Value="{x:Null}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+													<DataTrigger
+														Value="True"
+														Binding="{Binding Product.AutoExecutionVisible, ElementName=RootPage}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</TextBlock>
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.Foreground="#FFFFCA5A"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.RecoveryStatus, ElementName=RootPage}"
+										UIElement.Visibility="{Binding Product.AutoResumeVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+									<ScrollViewer
+										Name="AutoCoreTelemetryScroll"
+										FrameworkElement.Margin="0,14,0,0"
+										FrameworkElement.MaxHeight="350"
+										ScrollViewer.HorizontalScrollBarVisibility="Auto"
+										ScrollViewer.VerticalScrollBarVisibility="Auto"
+										UIElement.Visibility="{Binding Product.AutoExecutionVisible, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}">
+										<StackPanel
+											FrameworkElement.MinWidth="650"
+											FrameworkElement.Width="{Binding ViewportWidth, ElementName=AutoCoreTelemetryScroll}">
+											<FrameworkElement.Resources>
+												<ResourceDictionary>
+													<Style
+														x:Key="AutoCoreTelemetryTextStyle"
+														BasedOn="{StaticResource {x:Type TextBlock}}"
+														TargetType="{x:Type TextBlock}">
+														<Setter
+															Property="TextBlock.FontFamily"
+															Value="{StaticResource AmdPboNumericFontFamily}" />
+														<Setter
+															Property="TextBlock.FontSize"
+															Value="12" />
+														<Setter
+															Property="TextBlock.TextWrapping"
+															Value="NoWrap" />
+														<Setter
+															Property="FrameworkElement.Margin"
+															Value="0,0,16,0" />
+													</Style>
+												</ResourceDictionary>
+											</FrameworkElement.Resources>
+											<Grid
+												FrameworkElement.Margin="6,0,6,6">
+												<Grid.ColumnDefinitions>
+													<ColumnDefinition
+														ColumnDefinition.Width="1.3*"
+														ColumnDefinition.MinWidth="120" />
+													<ColumnDefinition
+														ColumnDefinition.Width="0.45*"
+														ColumnDefinition.MinWidth="40" />
+													<ColumnDefinition
+														ColumnDefinition.Width="1.4*"
+														ColumnDefinition.MinWidth="128" />
+													<ColumnDefinition
+														ColumnDefinition.Width="2*"
+														ColumnDefinition.MinWidth="184" />
+													<ColumnDefinition
+														ColumnDefinition.Width="1*"
+														ColumnDefinition.MinWidth="90" />
+													<ColumnDefinition
+														ColumnDefinition.Width="1*"
+														ColumnDefinition.MinWidth="72" />
+												</Grid.ColumnDefinitions>
+												<TextBlock
+													FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+													Grid.Column="0"
+													TextBlock.Foreground="#FFFFFFFF"
+													Opacity="0.7"
+													TextBlock.Text="{DynamicResource AmdAutoCoreHeader}" />
+												<TextBlock
+													FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+													Grid.Column="1"
+													TextBlock.Foreground="#FFFFFFFF"
+													Opacity="0.7"
+													TextBlock.Text="{DynamicResource AmdAutoCoHeader}" />
+												<TextBlock
+													FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+													Grid.Column="2"
+													TextBlock.Foreground="#FFFFFFFF"
+													Opacity="0.7"
+													TextBlock.Text="{DynamicResource AmdAutoTemperatureHeader}" />
+												<TextBlock
+													FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+													Grid.Column="3"
+													TextBlock.Foreground="#FFFFFFFF"
+													Opacity="0.7"
+													TextBlock.Text="{DynamicResource AmdAutoEffectiveHeader}" />
+												<TextBlock
+													FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+													Grid.Column="4"
+													TextBlock.Foreground="#FFFFFFFF"
+													Opacity="0.7"
+													TextBlock.Text="{DynamicResource AmdAutoClockHeader}" />
+												<TextBlock
+													FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+													Grid.Column="5"
+													TextBlock.Foreground="#FFFFFFFF"
+													Opacity="0.7"
+													TextBlock.Text="{DynamicResource AmdAutoStatusHeader}" />
+											</Grid>
+											<ItemsControl
+												ItemsControl.ItemsSource="{Binding Product.Cores, ElementName=RootPage}">
+												<ItemsControl.ItemTemplate>
+													<DataTemplate>
+														<Border
+															Padding="6,7">
+															<Grid>
+																<Grid.ColumnDefinitions>
+																	<ColumnDefinition
+																		ColumnDefinition.Width="1.3*"
+																		ColumnDefinition.MinWidth="120" />
+																	<ColumnDefinition
+																		ColumnDefinition.Width="0.45*"
+																		ColumnDefinition.MinWidth="40" />
+																	<ColumnDefinition
+																		ColumnDefinition.Width="1.4*"
+																		ColumnDefinition.MinWidth="128" />
+																	<ColumnDefinition
+																		ColumnDefinition.Width="2*"
+																		ColumnDefinition.MinWidth="184" />
+																	<ColumnDefinition
+																		ColumnDefinition.Width="1*"
+																		ColumnDefinition.MinWidth="90" />
+																	<ColumnDefinition
+																		ColumnDefinition.Width="1*"
+																		ColumnDefinition.MinWidth="72" />
+																</Grid.ColumnDefinitions>
+																<TextBlock
+																	Grid.Column="0"
+																	TextBlock.TextTrimming="CharacterEllipsis"
+																	TextBlock.Text="{Binding TopologyLabel}">
+																	<FrameworkElement.Style>
+																		<Style
+																			BasedOn="{StaticResource AutoCoreTelemetryTextStyle}"
+																			TargetType="{x:Type TextBlock}">
+																			<Setter
+																				Property="TextBlock.Foreground"
+																				Value="#FFFFFFFF" />
+																			<Style.Triggers>
+																				<DataTrigger
+																					Value="True"
+																					Binding="{Binding IsAutoTesting}">
+																					<Setter
+																						Property="TextBlock.Foreground"
+																						Value="{x:Static ui:ThemeColors.mainColor}" />
+																					<Setter
+																						Property="TextBlock.FontWeight"
+																						Value="SemiBold" />
+																				</DataTrigger>
+																			</Style.Triggers>
+																		</Style>
+																	</FrameworkElement.Style>
+																</TextBlock>
+																<TextBlock
+																	FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+																	Grid.Column="1"
+																	TextBlock.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+																	TextBlock.Foreground="#FFFFFFFF"
+																	TextBlock.Text="{Binding AutoAppliedCoText}" />
+																<TextBlock
+																	FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+																	Grid.Column="2"
+																	TextBlock.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+																	TextBlock.Foreground="#FFFFFFFF"
+																	TextBlock.Text="{Binding AutoTemperature}" />
+																<TextBlock
+																	FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+																	Grid.Column="3"
+																	TextBlock.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+																	TextBlock.Foreground="#FFFFFFFF"
+																	TextBlock.Text="{Binding AutoEffectiveClock}" />
+																<TextBlock
+																	FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+																	Grid.Column="4"
+																	TextBlock.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+																	TextBlock.Foreground="#FFFFFFFF"
+																	TextBlock.Text="{Binding AutoCoreClock}" />
+																<TextBlock
+																	FrameworkElement.Style="{StaticResource AutoCoreTelemetryTextStyle}"
+																	Grid.Column="5"
+																	TextBlock.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+																	TextBlock.Foreground="#FFFFFFFF"
+																	TextBlock.TextTrimming="CharacterEllipsis"
+																	TextBlock.Text="{Binding AutoStatus}" />
+															</Grid>
+														</Border>
+													</DataTemplate>
+												</ItemsControl.ItemTemplate>
+											</ItemsControl>
+										</StackPanel>
+									</ScrollViewer>
+								</StackPanel>
+							</StackPanel>
+						</Border>
+						<Border
+							FrameworkElement.Margin="0,14,0,0"
+							FrameworkElement.Style="{DynamicResource AmdPboCardStyle}">
+							<StackPanel>
+								<TextBlock
+									TextBlock.FontSize="18"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource AmdPboPersistTitle}" />
+								<WrapPanel
+									FrameworkElement.Margin="0,14,0,0">
+									<Button
+										FrameworkElement.Margin="0,0,8,8"
+										FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+										UIElement.IsEnabled="{Binding Product.CanPersistSettings, ElementName=RootPage}"
+										Click="OnClick_17">
+										<TextBlock
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{Binding Product.PersistenceStartupAction, ElementName=RootPage}" />
+									</Button>
+									<Button
+										FrameworkElement.Margin="0,0,0,8"
+										FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+										UIElement.IsEnabled="{Binding Product.CanPersistSettings, ElementName=RootPage}"
+										Click="OnClick_15">
+										<TextBlock
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource AmdPboProductSaveBios}" />
+									</Button>
+								</WrapPanel>
+								<TextBlock
+									FrameworkElement.Margin="0,2,0,0"
+									TextBlock.FontSize="15"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Text="{Binding Product.PersistenceStartupStatus, ElementName=RootPage}">
+									<FrameworkElement.Style>
+										<Style
+											TargetType="{x:Type TextBlock}">
+											<Setter
+												Property="TextBlock.Foreground"
+												Value="#FFFFFFFF" />
+											<Setter
+												Property="UIElement.Opacity"
+												Value="0.6" />
+											<Style.Triggers>
+												<DataTrigger
+													Value="True"
+													Binding="{Binding Product.IsStartupRegistered, ElementName=RootPage}">
+													<Setter
+														Property="TextBlock.Foreground"
+														Value="{x:Static ui:ThemeColors.mainColor}" />
+													<Setter
+														Property="UIElement.Opacity"
+														Value="1" />
+													<Setter
+														Property="TextBlock.FontWeight"
+														Value="SemiBold" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</FrameworkElement.Style>
+								</TextBlock>
+								<TextBlock
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.FontSize="15"
+									TextBlock.TextWrapping="Wrap"
+									FrameworkElement.Margin="0,6,0,0"
+									TextBlock.Text="{Binding Product.PersistenceStatus, ElementName=RootPage}" />
+								<ProgressBar
+									IsIndeterminate="True"
+									FrameworkElement.Height="3"
+									FrameworkElement.Margin="0,8,0,0"
+									FrameworkElement.Style="{DynamicResource ThinProgressBarStyle}"
+									UIElement.Visibility="{Binding Product.IsPersisting, ElementName=RootPage, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+								<TextBlock
+									TextBlock.Text="{DynamicResource AmdPboPersistHistory}"
+									TextBlock.FontSize="18"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									FrameworkElement.Margin="0,16,0,6" />
+								<Grid
+									FrameworkElement.HorizontalAlignment="Left">
+									<ComboBox
+										Name="SavedSettingsComboBox"
+										DisplayMemberPath="Label"
+										FrameworkElement.Width="Auto"
+										FrameworkElement.MinWidth="0"
+										FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+										ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+										FrameworkElement.MinHeight="32"
+										ItemsControl.ItemsSource="{Binding Product.SavedSettings, ElementName=RootPage}"
+										UIElement.IsEnabled="{Binding Product.CanPersistSettings, ElementName=RootPage}"
+										SelectionChanged="SavedSettingsComboBox_SelectionChanged" />
+									<TextBlock
+										FrameworkElement.Margin="10,0,30,0"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="14"
+										TextBlock.Foreground="#FFFFFFFF"
+										Opacity="0.6"
+										IsHitTestVisible="False">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type TextBlock}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource AmdPboPersistHistorySelect}" />
+												<Style.Triggers>
+													<DataTrigger
+														Binding="{Binding SelectedItem, ElementName=SavedSettingsComboBox}"
+														Value="{x:Null}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Visible" />
+													</DataTrigger>
+													<DataTrigger
+														Value="0"
+														Binding="{Binding Product.SavedSettings.Count, ElementName=RootPage}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Visible" />
+														<Setter
+															Property="TextBlock.Text"
+															Value="{DynamicResource AmdPboPersistHistoryEmpty}" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</TextBlock>
+								</Grid>
+								<Button
+									FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.Margin="0,14,0,0"
+									UIElement.IsEnabled="{Binding Product.CanRestoreSettings, ElementName=RootPage}"
+									Click="OnClick_16">
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AmdPboPersistRestore}" />
+								</Button>
+							</StackPanel>
+						</Border>
+						<Expander
+							FrameworkElement.Margin="0,14,0,0"
+							Control.Foreground="#FFFFFFFF"
+							HeaderedContentControl.Header="{DynamicResource AmdPboOwnerQualificationTitle}"
+							UIElement.Visibility="Collapsed">
+							<Border
+								FrameworkElement.Margin="0,10,0,0"
+								FrameworkElement.Style="{DynamicResource AmdPboCardStyle}">
+								<StackPanel>
+									<TextBlock
+										FrameworkElement.Style="{DynamicResource PboDescriptionStyle}"
+										TextBlock.Text="{DynamicResource AmdPboDirectLimitQualificationHelp}" />
+									<WrapPanel
+										FrameworkElement.Margin="0,12,0,0">
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											Tag="Edc"
+											UIElement.IsEnabled="{Binding CanRunEdcQualification}"
+											Click="OnClick_28">
+											<TextBlock
+												TextBlock.Text="{DynamicResource AmdPboQualifyEdc}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											Tag="ThermalLimit"
+											UIElement.IsEnabled="{Binding CanRunThermalQualification}"
+											Click="OnClick_28">
+											<TextBlock
+												TextBlock.Text="{DynamicResource AmdPboQualifyThermal}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanRunAllCoreQualification, ElementName=RootPage}"
+											Click="OnClick_18">
+											<TextBlock
+												TextBlock.Text="{DynamicResource AmdPboQualifyAllCore}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding CanRunAodDiscovery, Mode=OneWay}"
+											Click="OnClick_21">
+											<TextBlock
+												TextBlock.Text="{DynamicResource AmdPboAodDiscoveryStart}" />
+										</Button>
+									</WrapPanel>
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding OwnerQualificationAvailability}" />
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding ScalarBlockReason, StringFormat='Scalar: {0}'}" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding BoostBlockReason, StringFormat='Boost Override: {0}'}" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding CurveShaperStatus}" />
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding QualificationResult}" />
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.AllCoreQualificationResult, ElementName=RootPage}" />
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding AodAvailabilityText}" />
+									<TextBlock
+										FrameworkElement.Margin="0,4,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding AodDiscoveryResult, Mode=OneWay}"
+										UIElement.Visibility="{Binding HasAodDiscoveryResult, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+								</StackPanel>
+							</Border>
+						</Expander>
+						<Expander
+							FrameworkElement.Margin="0,14,0,0"
+							Control.Foreground="#FFFFFFFF"
+							HeaderedContentControl.Header="{DynamicResource AmdPboDeveloperDiagnostics}"
+							UIElement.Visibility="Collapsed">
+							<Border
+								FrameworkElement.Margin="0,10,0,0"
+								FrameworkElement.Style="{DynamicResource AmdPboCardStyle}">
+								<StackPanel>
+									<TextBlock
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AmdPboProductCapabilityMatrix}" />
+									<ItemsControl
+										FrameworkElement.Margin="0,8,0,0"
+										ItemsControl.ItemsSource="{Binding Product.DeveloperCapabilities, ElementName=RootPage}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate>
+												<TextBlock
+													FrameworkElement.Margin="0,3,0,0"
+													TextBlock.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+													TextBlock.FontSize="15"
+													TextBlock.Foreground="#FFFFFFFF"
+													Opacity="0.75"
+													TextBlock.TextWrapping="Wrap"
+													TextBlock.Text="{Binding}" />
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.CoPreparationText, ElementName=RootPage}" />
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.FontFamily="{StaticResource AmdPboNumericFontFamily}"
+										TextBlock.FontSize="15"
+										TextBlock.Foreground="#FFFFFFFF"
+										Opacity="0.75"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.CoQualificationPreview, ElementName=RootPage}" />
+									<WrapPanel
+										FrameworkElement.Margin="0,8,0,0">
+										<ComboBox
+											FrameworkElement.Width="170"
+											FrameworkElement.Height="40"
+											DisplayMemberPath="CoreLabel"
+											Control.FontSize="16"
+											FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+											ItemsControl.ItemsSource="{Binding Product.Cores, ElementName=RootPage}"
+											SelectedItem="{Binding Product.QualificationCore, ElementName=RootPage}" />
+										<TextBox
+											ui:DependencyObjectHelper.Enabled="True"
+											FrameworkElement.Width="70"
+											FrameworkElement.Height="40"
+											FrameworkElement.Margin="8,0"
+											Control.HorizontalContentAlignment="Center"
+											Control.VerticalContentAlignment="Center"
+											Control.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+											Control.FontSize="16"
+											FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+											TextBox.Text="{Binding Product.QualificationMargin, ElementName=RootPage, UpdateSourceTrigger=PropertyChanged}" />
+										<Button
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanRunCoQualification, ElementName=RootPage}"
+											Click="OnClick_13">
+											<TextBlock
+												TextBlock.Text="{DynamicResource AmdPboCoFirstWrite}" />
+										</Button>
+									</WrapPanel>
+									<Button
+										FrameworkElement.Margin="0,8,0,0"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+										UIElement.IsEnabled="{Binding Product.CanRunCoDiagnostic, ElementName=RootPage}"
+										Click="OnClick_14">
+										<TextBlock
+											TextBlock.Text="{DynamicResource AmdPboCoTelemetryDiagnostic}" />
+									</Button>
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.CoAvailabilityText, ElementName=RootPage}" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.FirstWriteResult, ElementName=RootPage}" />
+									<Separator
+										FrameworkElement.Margin="0,12"
+										Opacity="0.2" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AmdCoSessionTitle}" />
+									<WrapPanel
+										FrameworkElement.Margin="0,8,0,0">
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanOpenManualCoSession, ElementName=RootPage}"
+											Click="OnClick_8">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdCoOpenManualSession}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanApplyManualCoVector, ElementName=RootPage}"
+											Click="OnClick_9">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdCoApplySelectedSession}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											Tag="Vector"
+											UIElement.IsEnabled="{Binding Product.CanApplyManualCoVector, ElementName=RootPage}"
+											Click="OnClick_9">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdCoApplyVectorSession}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding Product.CanCloseCoSession, ElementName=RootPage}"
+											Click="OnClick_10">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdCoCloseSession}" />
+										</Button>
+									</WrapPanel>
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.ManualCoSessionAvailability, ElementName=RootPage}" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.CoSessionResult, ElementName=RootPage}" />
+									<Button
+										FrameworkElement.Margin="0,8,0,0"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+										Tag="Smoke"
+										UIElement.IsEnabled="{Binding Product.CanStartAutoOptimize, ElementName=RootPage}"
+										Click="OnClick_6">
+										<TextBlock
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource AmdCoAutoFunctionalSmoke}" />
+									</Button>
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.AutoProgressText, ElementName=RootPage}">
+										<FrameworkElement.Style>
+											<Style
+												BasedOn="{StaticResource {x:Type TextBlock}}"
+												TargetType="{x:Type TextBlock}">
+												<Style.Triggers>
+													<DataTrigger
+														Value=""
+														Binding="{Binding Product.AutoProgressText, ElementName=RootPage}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+													<DataTrigger
+														Binding="{Binding Product.AutoProgressText, ElementName=RootPage}"
+														Value="{x:Null}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</TextBlock>
+									<TextBlock
+										TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{Binding Product.AutoElapsedText, ElementName=RootPage}" />
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.AutoResultText, ElementName=RootPage}" />
+									<TextBlock
+										FrameworkElement.Margin="0,4,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.ProfileStatus, ElementName=RootPage}" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.RecoveryStatus, ElementName=RootPage}" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Product.ExperimentalAutoAvailability, ElementName=RootPage}" />
+									<Button
+										FrameworkElement.Margin="0,8,0,0"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+										UIElement.IsEnabled="{Binding Product.CanArchiveCoRecovery, ElementName=RootPage}"
+										Click="OnClick_11">
+										<TextBlock
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource AmdCoAutoAbandon}" />
+									</Button>
+									<Separator
+										FrameworkElement.Margin="0,14,0,14"
+										Opacity="0.2" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										Opacity="0.75"
+										TextBlock.Text="{DynamicResource AmdPboPmDiagnosticDescription}"
+										TextBlock.TextWrapping="Wrap" />
+									<Button
+										FrameworkElement.MinWidth="230"
+										FrameworkElement.Margin="0,14,0,0"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+										UIElement.IsEnabled="{Binding CanRunTelemetryValidation, Mode=OneWay}"
+										Click="OnClick_19">
+										<TextBlock
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource AmdPboPmDiagnosticStart}" />
+									</Button>
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding TelemetryAvailabilityText}" />
+									<TextBlock
+										FrameworkElement.Margin="0,10,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding TelemetryValidationResult, Mode=OneWay}"
+										UIElement.Visibility="{Binding HasTelemetryValidationResult, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+									<WrapPanel
+										FrameworkElement.Margin="0,12,0,0">
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding CanRunD5Readback, Mode=OneWay}"
+											Click="OnClick_20">
+											<StackPanel
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="18"
+													FrameworkElement.Height="18"
+													Control.Foreground="#FFFFFFFF"
+													Kind="Chip" />
+												<TextBlock
+													FrameworkElement.Margin="8,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource AmdPboD5ReadbackStart}" />
+											</StackPanel>
+										</Button>
+									</WrapPanel>
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding D5AvailabilityText}" />
+									<TextBlock
+										FrameworkElement.Margin="0,4,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding D5ReadbackResult, Mode=OneWay}"
+										UIElement.Visibility="{Binding HasD5ReadbackResult, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+									<Separator
+										FrameworkElement.Margin="0,14,0,14"
+										Opacity="0.2" />
+									<TextBlock
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AmdCpuStabilityDiagnosticsTitle}" />
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										Opacity="0.75"
+										TextBlock.Text="{DynamicResource AmdCpuStabilityDiagnosticsDescription}"
+										TextBlock.TextWrapping="Wrap" />
+									<WrapPanel
+										FrameworkElement.Margin="0,12,0,0">
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding StabilityDiagnostics.CanCheckTopology, Mode=OneWay}"
+											Click="OnClick_22">
+											<StackPanel
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="18"
+													FrameworkElement.Height="18"
+													Control.Foreground="#FFFFFFFF"
+													Kind="Chip" />
+												<TextBlock
+													FrameworkElement.Margin="8,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource AmdCpuStabilityTopologyStart}" />
+											</StackPanel>
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											Control.Background="{x:Static ui:ThemeColors.mainColor}"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding StabilityDiagnostics.CanRunSmoke, Mode=OneWay}"
+											ToolTip="{Binding StabilityDiagnostics.SmokeAvailabilityText, Mode=OneWay}"
+											Click="OnClick_23">
+											<StackPanel
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="18"
+													FrameworkElement.Height="18"
+													Control.Foreground="#FFFFFFFF"
+													Kind="ChartBoxPlusOutline" />
+												<TextBlock
+													FrameworkElement.Margin="8,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource AmdCpuStabilitySmokeStart}" />
+											</StackPanel>
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding StabilityDiagnostics.CanRunAllCore, Mode=OneWay}"
+											ToolTip="{Binding StabilityDiagnostics.SmokeAvailabilityText, Mode=OneWay}"
+											Click="OnClick_24">
+											<StackPanel
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="18"
+													FrameworkElement.Height="18"
+													Control.Foreground="#FFFFFFFF"
+													Kind="Cpu64Bit" />
+												<TextBlock
+													FrameworkElement.Margin="8,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource AmdCpuStabilityAllCoreStart}" />
+											</StackPanel>
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.IsEnabled="{Binding StabilityDiagnostics.CanRunStresserX}"
+											Click="OnClick_5">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdStresserXStart}" />
+										</Button>
+										<Button
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											UIElement.Visibility="{Binding StabilityDiagnostics.CanCancel, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}"
+											Click="OnClick_25">
+											<StackPanel
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="18"
+													FrameworkElement.Height="18"
+													Control.Foreground="#FFFFFFFF"
+													Kind="Cancel" />
+												<TextBlock
+													FrameworkElement.Margin="8,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource AmdCpuStabilityCancel}" />
+											</StackPanel>
+										</Button>
+									</WrapPanel>
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding StabilityDiagnostics.StresserXAvailabilityText}" />
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding StabilityDiagnostics.TopologyAvailabilityText}" />
+									<TextBlock
+										FrameworkElement.Margin="0,2,0,0"
+										TextBlock.FontSize="15"
+										TextBlock.Foreground="#FFFFFFFF"
+										Opacity="0.75"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding StabilityDiagnostics.SmokeAvailabilityText, Mode=OneWay}" />
+									<TextBlock
+										FrameworkElement.Margin="0,8,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding StabilityDiagnostics.ResultText, Mode=OneWay}"
+										UIElement.Visibility="{Binding StabilityDiagnostics.HasResult, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+									<Separator
+										FrameworkElement.Margin="0,14,0,14"
+										Opacity="0.2" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										Opacity="0.75"
+										TextBlock.Text="{DynamicResource AmdPboQualificationDescription}"
+										TextBlock.TextWrapping="Wrap" />
+									<Button
+										FrameworkElement.MinWidth="230"
+										FrameworkElement.Margin="0,14,0,0"
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+										UIElement.IsEnabled="{Binding CanRunQualification, Mode=OneWay}"
+										Click="OnClick_27">
+										<TextBlock
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource AmdPboQualificationStart}" />
+									</Button>
+									<WrapPanel
+										FrameworkElement.Margin="0,8,0,0">
+										<Button
+											FrameworkElement.MinWidth="150"
+											FrameworkElement.Margin="0,0,8,8"
+											FrameworkElement.Style="{DynamicResource PboButtonStyle}"
+											Tag="Tdc"
+											UIElement.IsEnabled="{Binding CanRunTdcQualification, Mode=OneWay}"
+											ToolTip="{Binding TdcQualificationAvailabilityText, Mode=OneWay}"
+											Click="OnClick_28">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdPboQualifyTdc}" />
+										</Button>
+									</WrapPanel>
+									<TextBlock
+										FrameworkElement.Margin="0,6,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding QualificationAvailabilityText}" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding TdcQualificationAvailabilityText}" />
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AmdPboDirectLimitQualificationHelp}"
+										TextBlock.TextWrapping="Wrap" />
+									<TextBlock
+										FrameworkElement.Margin="0,12,0,0"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding QualificationResult, Mode=OneWay}"
+										UIElement.Visibility="{Binding HasQualificationResult, Mode=OneWay, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+								</StackPanel>
+							</Border>
+						</Expander>
+					</StackPanel>
+				</StackPanel>
+			</ScrollViewer>
+			<Grid
+				Name="MonitorHost"
+				Row="1"
+				Column="1"
+				FrameworkElement.Width="0"
+				Opacity="0"
+				UIElement.Visibility="Collapsed"
+				IsHitTestVisible="False"
+				UIElement.ClipToBounds="True"
+				DataContext="{Binding Monitor}">
+				<ScrollViewer
+					ScrollViewer.VerticalScrollBarVisibility="Auto"
+					ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+					<Grid
+						FrameworkElement.Margin="16,0,0,0"
+						FrameworkElement.MinHeight="640"
+						FrameworkElement.Height="{Binding ActualHeight, ElementName=MonitorHost}">
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="*" />
+							<RowDefinition
+								RowDefinition.Height="12" />
+							<RowDefinition
+								RowDefinition.Height="*" />
+						</Grid.RowDefinitions>
+						<Border
+							Border.Background="#99000000"
+							CornerRadius="20"
+							Padding="18,16">
+							<Grid>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="*" />
+								</Grid.RowDefinitions>
+								<Grid
+									FrameworkElement.Margin="0,0,0,12">
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AmdPboMonitorTitle}"
+										TextBlock.FontSize="18"
+										TextBlock.FontWeight="SemiBold" />
+								</Grid>
+								<ScrollViewer
+									Grid.Row="1"
+									ScrollViewer.VerticalScrollBarVisibility="Auto"
+									ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+									<StackPanel>
+										<ItemsControl
+											ItemsControl.ItemsSource="{Binding Metrics}">
+											<ItemsControl.ItemTemplate>
+												<DataTemplate>
+													<Border
+														Border.BorderBrush="#18FFFFFF"
+														Padding="0,7">
+														<FrameworkElement.Style>
+															<Style
+																TargetType="{x:Type Border}">
+																<Setter
+																	Property="Border.BorderThickness"
+																	Value="0,0,0,1" />
+																<Style.Triggers>
+																	<DataTrigger
+																		Value="False"
+																		Binding="{Binding HasSeparator}">
+																		<Setter
+																			Property="Border.BorderThickness"
+																			Value="0" />
+																	</DataTrigger>
+																</Style.Triggers>
+															</Style>
+														</FrameworkElement.Style>
+														<Grid>
+															<Grid.ColumnDefinitions>
+																<ColumnDefinition
+																	ColumnDefinition.Width="*" />
+																<ColumnDefinition
+																	ColumnDefinition.Width="Auto" />
+															</Grid.ColumnDefinitions>
+															<TextBlock
+																TextBlock.Foreground="#FFFFFFFF"
+																TextBlock.FontSize="12"
+																Opacity="0.6"
+																FrameworkElement.Margin="0,0,8,0"
+																FrameworkElement.VerticalAlignment="Center"
+																TextBlock.Text="{Binding Label}" />
+															<TextBlock
+																TextBlock.Foreground="#FFFFFFFF"
+																Grid.Column="1"
+																TextBlock.FontSize="12"
+																TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+																FrameworkElement.VerticalAlignment="Center"
+																TextBlock.Text="{Binding Value}" />
+														</Grid>
+													</Border>
+												</DataTemplate>
+											</ItemsControl.ItemTemplate>
+										</ItemsControl>
+										<CheckBox
+											Name="CoreTemperaturesExpander"
+											FrameworkElement.Margin="0,10,0,0"
+											Control.Foreground="#FFFFFFFF"
+											FrameworkElement.HorizontalAlignment="Left"
+											IsChecked="False"
+											FrameworkElement.Style="{DynamicResource TweakOptionToggleStyle}"
+											ContentControl.Content="{DynamicResource AmdPboMonitorCoreTemperatures}"
+											AutomationProperties.Name="{DynamicResource AmdPboMonitorCoreTemperatures}"
+											Checked="CoreTemperaturesExpander_Checked" />
+										<StackPanel
+											FrameworkElement.Margin="0,6,0,0"
+											TextElement.FontSize="12"
+											FrameworkElement.Height="0"
+											Opacity="0"
+											UIElement.Visibility="Collapsed"
+											UIElement.ClipToBounds="True"
+											ui:CurrentAnimationHelper.IsExpanded="{Binding IsChecked, ElementName=CoreTemperaturesExpander}">
+											<TextBlock
+												TextBlock.Text="{DynamicResource AmdPboUnavailable}"
+												TextBlock.Foreground="#FFFFFFFF"
+												Opacity="0.6">
+												<FrameworkElement.Style>
+													<Style
+														TargetType="{x:Type TextBlock}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+														<Style.Triggers>
+															<DataTrigger
+																Value="0"
+																Binding="{Binding Product.Cores.Count, ElementName=RootPage}">
+																<Setter
+																	Property="UIElement.Visibility"
+																	Value="Visible" />
+															</DataTrigger>
+														</Style.Triggers>
+													</Style>
+												</FrameworkElement.Style>
+											</TextBlock>
+											<ItemsControl
+												ItemsControl.ItemsSource="{Binding Product.Cores, ElementName=RootPage}">
+												<ItemsControl.ItemTemplate>
+													<DataTemplate>
+														<Grid
+															FrameworkElement.Margin="0,5">
+															<Grid.RowDefinitions>
+																<RowDefinition
+																	RowDefinition.Height="Auto" />
+																<RowDefinition
+																	RowDefinition.Height="Auto" />
+															</Grid.RowDefinitions>
+															<Grid.ColumnDefinitions>
+																<ColumnDefinition
+																	ColumnDefinition.Width="*" />
+																<ColumnDefinition
+																	ColumnDefinition.Width="Auto" />
+															</Grid.ColumnDefinitions>
+															<TextBlock
+																TextBlock.Foreground="#FFFFFFFF"
+																Opacity="0.6"
+																FrameworkElement.Margin="0,0,8,0"
+																FrameworkElement.VerticalAlignment="Center"
+																TextBlock.Text="{Binding TopologyLabel}" />
+															<TextBlock
+																Grid.Column="1"
+																TextBlock.Foreground="#FFFFFFFF"
+																TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+																FrameworkElement.VerticalAlignment="Center"
+																TextBlock.Text="{Binding MonitorTemperature}" />
+															<StackPanel
+																Grid.Row="1"
+																Grid.ColumnSpan="2"
+																Orientation="Horizontal"
+																FrameworkElement.HorizontalAlignment="Right"
+																FrameworkElement.Margin="0,3,0,0">
+																<TextBlock
+																	TextBlock.Foreground="#FFFFFFFF"
+																	Opacity="0.7"
+																	TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+																	ToolTip="{DynamicResource AmdPboEffectiveClock}"
+																	TextBlock.Text="{Binding MonitorEffectiveClock}" />
+																<TextBlock
+																	TextBlock.Text=" / "
+																	TextBlock.Foreground="#FFFFFFFF"
+																	Opacity="0.4" />
+																<TextBlock
+																	TextBlock.Foreground="#FFFFFFFF"
+																	Opacity="0.7"
+																	TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+																	ToolTip="{DynamicResource AmdPboMonitorClock}"
+																	TextBlock.Text="{Binding MonitorCoreClock}" />
+															</StackPanel>
+														</Grid>
+													</DataTemplate>
+												</ItemsControl.ItemTemplate>
+											</ItemsControl>
+										</StackPanel>
+									</StackPanel>
+								</ScrollViewer>
+							</Grid>
+						</Border>
+						<Border
+							Grid.Row="2"
+							Border.Background="#99000000"
+							CornerRadius="20"
+							Padding="18,16"
+							UIElement.IsEnabled="{Binding Product.IsAutoIdle, ElementName=RootPage}">
+							<Grid>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="*" />
+								</Grid.RowDefinitions>
+								<TextBlock
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource AmdPboManualTitle}"
+									TextBlock.FontSize="18"
+									TextBlock.FontWeight="SemiBold"
+									FrameworkElement.Margin="0,0,0,12" />
+								<ScrollViewer
+									Grid.Row="1"
+									ScrollViewer.VerticalScrollBarVisibility="Auto"
+									ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+									<StackPanel>
+										<TextBlock
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.FontSize="12"
+											Opacity="0.7"
+											FrameworkElement.Margin="0,0,0,10"
+											TextBlock.Text="{DynamicResource AmdPboManualScopeHint}"
+											TextBlock.TextWrapping="Wrap" />
+										<StackPanel
+											UIElement.IsEnabled="{Binding CanEdit}">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdPboManualTarget}"
+												TextBlock.FontSize="12"
+												Opacity="0.6"
+												FrameworkElement.Margin="0,0,0,5" />
+											<ComboBox
+												FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+												AutomationProperties.Name="{DynamicResource AmdPboManualTarget}"
+												ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+												FrameworkElement.MinHeight="30"
+												Control.FontSize="13"
+												SelectedIndex="{Binding TargetMode}">
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualWholeCpu}" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualSingleCore}" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualCycle}" />
+											</ComboBox>
+											<ComboBox
+												DisplayMemberPath="Label"
+												AutomationProperties.Name="{DynamicResource AmdPboManualSingleCore}"
+												FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+												ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+												FrameworkElement.MinHeight="30"
+												Control.FontSize="13"
+												FrameworkElement.Margin="0,7,0,0"
+												ItemsControl.ItemsSource="{Binding Cores}"
+												SelectedItem="{Binding SelectedCore}"
+												UIElement.Visibility="{Binding IsCoreSelectionVisible, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource AmdPboManualWorkload}"
+												TextBlock.FontSize="12"
+												Opacity="0.6"
+												FrameworkElement.Margin="0,10,0,5" />
+											<ComboBox
+												FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+												AutomationProperties.Name="{DynamicResource AmdPboManualWorkload}"
+												ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+												FrameworkElement.MinHeight="30"
+												Control.FontSize="13"
+												SelectedIndex="{Binding WorkloadIndex}">
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualMixed}" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualHeavy}" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualBoost}" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualBurst}" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualIdle}" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualCalculationA}" />
+												<ComboBoxItem
+													ContentControl.Content="{DynamicResource AmdPboManualCalculationB}" />
+											</ComboBox>
+											<Grid
+												FrameworkElement.Margin="0,10,0,0">
+												<Grid.ColumnDefinitions>
+													<ColumnDefinition
+														ColumnDefinition.Width="*" />
+													<ColumnDefinition
+														ColumnDefinition.Width="60" />
+												</Grid.ColumnDefinitions>
+												<TextBlock
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource AmdPboManualDuration}"
+													TextBlock.FontSize="12"
+													Opacity="0.6"
+													FrameworkElement.VerticalAlignment="Center"
+													FrameworkElement.Margin="0,0,8,0" />
+												<TextBox
+													ui:DependencyObjectHelper.Enabled="True"
+													Grid.Column="1"
+													MaxLength="2"
+													FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+													FrameworkElement.Height="28"
+													Control.FontSize="13"
+													TextAlignment="Center"
+													AutomationProperties.Name="{DynamicResource AmdPboManualDuration}"
+													TextBox.Text="{Binding DurationMinutes, UpdateSourceTrigger=PropertyChanged}" />
+											</Grid>
+											<Grid
+												FrameworkElement.Margin="0,10,0,0"
+												ToolTip="{DynamicResource AmdPboManualSmt}">
+												<CheckBox
+													Name="ManualSmt"
+													AutomationProperties.Name="{DynamicResource AmdPboManualSmt}"
+													Control.Foreground="#FFFFFFFF"
+													FrameworkElement.Style="{DynamicResource StandardCheckBoxStyle}"
+													IsChecked="{Binding UseSmt}"
+													UIElement.IsEnabled="{Binding CanSelectSmt}" />
+												<TextBlock
+													FrameworkElement.Margin="21,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource AmdPboManualSmt}"
+													TextBlock.TextTrimming="CharacterEllipsis"
+													TextBlock.TextWrapping="NoWrap"
+													IsHitTestVisible="False" />
+											</Grid>
+										</StackPanel>
+										<TextBlock
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.FontSize="12"
+											TextBlock.Foreground="#FFFFFFFF"
+											Opacity="0.7"
+											FrameworkElement.Margin="0,10,0,0"
+											TextBlock.Text="{Binding PlannedDurationText}" />
+										<TextBlock
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.FontSize="12"
+											TextBlock.Foreground="#FFFFCA5A"
+											FrameworkElement.Margin="0,8,0,0"
+											TextBlock.Text="{Binding InputError}"
+											UIElement.Visibility="{Binding HasInputError, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+										<StackPanel
+											FrameworkElement.Margin="0,8,0,0">
+											<TextBlock
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.FontSize="12"
+												FrameworkElement.Margin="0,12,0,0"
+												Opacity="0.8"
+												TextBlock.Text="{Binding Status}">
+												<FrameworkElement.Style>
+													<Style
+														TargetType="{x:Type TextBlock}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+														<Style.Triggers>
+															<DataTrigger
+																Value="True"
+																Binding="{Binding IsActive}">
+																<Setter
+																	Property="UIElement.Visibility"
+																	Value="Visible" />
+															</DataTrigger>
+															<DataTrigger
+																Value="True"
+																Binding="{Binding HasResult}">
+																<Setter
+																	Property="UIElement.Visibility"
+																	Value="Visible" />
+															</DataTrigger>
+														</Style.Triggers>
+													</Style>
+												</FrameworkElement.Style>
+											</TextBlock>
+											<Grid
+												FrameworkElement.Margin="0,8,0,10"
+												UIElement.Visibility="{Binding HasResult, Converter='{StaticResource BoolToVisibilityConverter}'}">
+												<Grid.ColumnDefinitions>
+													<ColumnDefinition
+														ColumnDefinition.Width="*" />
+													<ColumnDefinition
+														ColumnDefinition.Width="Auto" />
+												</Grid.ColumnDefinitions>
+												<TextBlock
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.FontSize="11"
+													Opacity="0.6">
+													<Run
+														Run.Text="{DynamicResource AmdPboManualErrors}" />
+													<Run
+														Run.Text="{Binding Errors, Mode=OneWay}" />
+													<Run
+														Run.Text="  WHEA: " />
+													<Run
+														Run.Text="{Binding Whea, Mode=OneWay}" />
+												</TextBlock>
+												<TextBlock
+													TextBlock.Foreground="#FFFFFFFF"
+													Grid.Column="1"
+													TextBlock.FontSize="11"
+													TextBlock.FontFamily="{DynamicResource AmdPboNumericFontFamily}"
+													TextBlock.Text="{Binding ElapsedText}" />
+											</Grid>
+											<ProgressBar
+												Maximum="100"
+												FrameworkElement.Height="3"
+												FrameworkElement.Style="{DynamicResource ThinProgressBarStyle}"
+												FrameworkElement.Margin="0,0,0,10"
+												UIElement.Visibility="{Binding IsActive, Converter='{StaticResource BoolToVisibilityConverter}'}"
+												Value="{Binding Progress, Mode=OneWay}" />
+											<Grid>
+												<Grid.ColumnDefinitions>
+													<ColumnDefinition
+														ColumnDefinition.Width="*" />
+													<ColumnDefinition
+														ColumnDefinition.Width="8" />
+													<ColumnDefinition
+														ColumnDefinition.Width="*" />
+												</Grid.ColumnDefinitions>
+												<Button
+													FrameworkElement.Style="{StaticResource PboButtonStyle}"
+													Control.Background="{x:Static ui:ThemeColors.mainColor}"
+													FrameworkElement.MinHeight="38"
+													Control.Padding="8,5"
+													UIElement.IsEnabled="{Binding CanInvokePrimary}"
+													Click="OnClick_2">
+													<TextBlock
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.FontSize="16"
+														FrameworkElement.HorizontalAlignment="Center"
+														FrameworkElement.VerticalAlignment="Center">
+														<FrameworkElement.Style>
+															<Style
+																TargetType="{x:Type TextBlock}">
+																<Setter
+																	Property="TextBlock.Text"
+																	Value="{DynamicResource AmdPboManualStart}" />
+																<Style.Triggers>
+																	<DataTrigger
+																		Value="True"
+																		Binding="{Binding IsActive}">
+																		<Setter
+																			Property="TextBlock.Text"
+																			Value="{DynamicResource AmdPboManualStop}" />
+																	</DataTrigger>
+																</Style.Triggers>
+															</Style>
+														</FrameworkElement.Style>
+													</TextBlock>
+												</Button>
+												<Button
+													Grid.Column="2"
+													FrameworkElement.Style="{StaticResource PboButtonStyle}"
+													FrameworkElement.MinHeight="38"
+													Control.Padding="8,5"
+													UIElement.IsEnabled="{Binding CanClear}"
+													Click="OnClick_3">
+													<TextBlock
+														TextBlock.Text="{DynamicResource AmdPboManualClear}"
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.FontSize="16"
+														FrameworkElement.HorizontalAlignment="Center"
+														FrameworkElement.VerticalAlignment="Center" />
+												</Button>
+											</Grid>
+										</StackPanel>
+									</StackPanel>
+								</ScrollViewer>
+							</Grid>
+						</Border>
+					</Grid>
+				</ScrollViewer>
+			</Grid>
+			<Border
+				Name="LoadingOverlay"
+				Grid.RowSpan="2"
+				FrameworkElement.MaxWidth="600"
+				Padding="24"
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center">
+				<FrameworkElement.Style>
+					<Style
+						BasedOn="{StaticResource AmdPboCardStyle}"
+						TargetType="{x:Type Border}">
+						<Setter
+							Property="UIElement.Visibility"
+							Value="Collapsed" />
+						<Style.Triggers>
+							<DataTrigger
+								Value="True"
+								Binding="{Binding IsInitialLoading}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Visible" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+				<StackPanel>
+					<TextBlock
+						FrameworkElement.HorizontalAlignment="Center"
+						TextBlock.FontSize="17"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource AmdPboUpdating}" />
+					<ProgressBar
+						FrameworkElement.Width="220"
+						FrameworkElement.Height="6"
+						FrameworkElement.Margin="0,16,0,0"
+						IsIndeterminate="True"
+						FrameworkElement.Style="{DynamicResource ThinProgressBarStyle}" />
+				</StackPanel>
+			</Border>
+			<Border
+				Name="ErrorOverlay"
+				Grid.RowSpan="2"
+				FrameworkElement.MaxWidth="620"
+				FrameworkElement.Margin="30"
+				Padding="18"
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center"
+				Border.Background="#992A1115"
+				CornerRadius="14">
+				<FrameworkElement.Style>
+					<Style
+						TargetType="{x:Type Border}">
+						<Setter
+							Property="UIElement.Visibility"
+							Value="Collapsed" />
+						<Style.Triggers>
+							<DataTrigger
+								Value="True"
+								Binding="{Binding HasError}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Visible" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+				<TextBlock
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.TextWrapping="Wrap"
+					TextBlock.Text="{Binding ErrorMessage, Mode=OneWay}" />
+			</Border>
+		</Grid>
+	</Grid>
+</Page>

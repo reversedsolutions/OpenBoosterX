@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:ui="clr-namespace:BoosterX.UI">
+	<Style
+		x:Key="SmoothCollapsibleStackPanelBaseStyle"
+		TargetType="{x:Type StackPanel}">
+		<Setter
+			Property="UIElement.ClipToBounds"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Height"
+			Value="0" />
+		<Setter
+			Property="UIElement.Opacity"
+			Value="0" />
+		<Setter
+			Property="UIElement.Visibility"
+			Value="Collapsed" />
+		<Setter
+			Property="ui:CurrentAnimationHelper.IsExpanded"
+			Value="False" />
+	</Style>
+</ResourceDictionary>

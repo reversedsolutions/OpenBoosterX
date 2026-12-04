@@ -1,0 +1,264 @@
+[
+  {
+    "Id": "9004d3f5-fd51-5409-9288-c9a85ad6d550",
+    "Name": "NetworkThrottlingIndex",
+    "IconPath": "AccessPointNetwork",
+    "Description": "networdthrottledescnew2",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "CUSTOM_VALUE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "Key": "NetworkThrottlingIndex",
+        "ValueFormat": "HEX",
+        "Values": [
+          {
+            "ValueName": "default",
+            "ValueTypes": [
+              "DEFAULT",
+              "BEST"
+            ],
+            "Value": "a"
+          }
+        ]
+      }
+    ],
+    "Level": 1
+  },
+  {
+    "Id": "f115e1b8-5fb6-53f5-97f9-4f0452b8c611",
+    "Name": "TSX",
+    "Description": "TSXnewDesc",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+        "Key": "DisableTsx",
+        "Values": [
+          {
+            "ValueTypes": [
+              "OFF",
+              "DEFAULT",
+              "BEST"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "ON"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ],
+    "IconPath": "CreditCardChipOutline"
+  },
+  {
+    "Id": "7de4a39e-21cc-55c1-b1da-886eeac84445",
+    "Name": "LargeSystemCache",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\System\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+        "Key": "LargeSystemCache",
+        "Values": [
+          {
+            "ValueTypes": [
+              "OFF",
+              "DEFAULT",
+              "BEST"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ],
+    "IconPath": "DatabaseAlertOutline"
+  },
+  {
+    "Id": "9d6754e4-d28d-529e-8106-575012506ead",
+    "Name": "SystemResponsiveness",
+    "Description": "SystemResponsivenessDesc2",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "CUSTOM_VALUE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+        "ValueFormat": "HEX",
+        "Key": "SystemResponsiveness",
+        "Values": [
+          {
+            "ValueName": "DEFAULT20",
+            "ValueTypes": [
+              "DEFAULT",
+              "OPTIMAL"
+            ],
+            "Value": "14"
+          },
+          {
+            "ValueName": "10%",
+            "ValueTypes": [
+              "BEST"
+            ],
+            "Value": "a"
+          }
+        ]
+      }
+    ],
+    "IconPath": "Chip",
+    "Level": 1
+  },
+  {
+    "Id": "02877446-eaaa-5c62-b0e2-334545a4fd87",
+    "Name": "powerthrottling",
+    "Description": "powerthrottlingdesc",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [
+      "LAPTOP"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling",
+        "Key": "PowerThrottlingOff",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "BEST",
+              "OPTIMAL",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "OFF"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ],
+    "IconPath": "WindPower",
+    "Level": 2
+  },
+  {
+    "Id": "a09df462-cc10-54bb-aa19-5d934fdfa33a",
+    "Name": "MouseDataQueueSize",
+    "ControlledServices": [
+      "mouclass"
+    ],
+    "IconPath": "MouseRightClickOutline",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "CUSTOM_VALUE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\mouclass\\Parameters",
+        "Key": "MouseDataQueueSize",
+        "ValueFormat": "HEX",
+        "Values": [
+          {
+            "ValueName": "default",
+            "ValueTypes": [
+              "DEFAULT",
+              "BEST"
+            ],
+            "Value": "64"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "cf6c2875-e64d-5a0b-b943-93f61a8f5bba",
+    "Name": "KeyboardDataQueueSize",
+    "ControlledServices": [
+      "kbdclass"
+    ],
+    "IconPath": "KeyboardOutline",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "CUSTOM_VALUE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
+        "Key": "KeyboardDataQueueSize",
+        "ValueFormat": "HEX",
+        "Values": [
+          {
+            "ValueName": "default",
+            "ValueTypes": [
+              "DEFAULT",
+              "BEST"
+            ],
+            "Value": "64"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "101334cf-b646-56b7-9348-875728df9c59",
+    "Name": "WPBT2",
+    "Level": 1,
+    "Arguments": [ "LEVEL", "VISIBLETWEAKS" ],
+    "WillBrake": [],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager",
+        "Key": "DisableWpbtExecution",
+        "Values": [
+          {
+            "ValueTypes": [ "DEFAULT", "ON", "BEST" ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [ "OFF" ],
+            "Value": "1"
+          }
+        ]
+      }
+    ],
+    "IconPath": "RefreshAuto"
+  }
+]

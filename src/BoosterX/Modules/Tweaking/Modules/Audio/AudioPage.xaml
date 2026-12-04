@@ -1,0 +1,935 @@
+<Page
+	x:Class="BoosterX.Modules.Tweaking.Modules.Audio.AudioPage" xmlns:loading="clr-namespace:BoosterX.Modules.Common.UserControls.Loading" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="AudioPage">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="AudioSectionHeaderStyle"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="4,5,0,10" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="18" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Bold" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFFFFFFF" />
+			</Style>
+			<Style
+				x:Key="AudioDetailLabelStyle"
+				BasedOn="{StaticResource AccentFieldLabelTextStyle}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,0,12,6" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="Wrap" />
+				<Setter
+					Property="ToolTipService.InitialShowDelay"
+					Value="50" />
+				<Setter
+					Property="ToolTipService.BetweenShowDelay"
+					Value="50" />
+				<Setter
+					Property="ToolTipService.ShowDuration"
+					Value="30000" />
+			</Style>
+			<Style
+				x:Key="AudioDetailValueStyle"
+				BasedOn="{StaticResource WhiteTextBlockStyle}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,0,0,6" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="Wrap" />
+				<Setter
+					Property="ToolTipService.InitialShowDelay"
+					Value="50" />
+				<Setter
+					Property="ToolTipService.BetweenShowDelay"
+					Value="50" />
+				<Setter
+					Property="ToolTipService.ShowDuration"
+					Value="30000" />
+			</Style>
+			<Style
+				x:Key="AudioStatusTextStyle"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.VerticalAlignment"
+					Value="Center" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="14" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Medium" />
+				<Setter
+					Property="TextBlock.TextAlignment"
+					Value="Right" />
+			</Style>
+			<DataTemplate
+				x:Key="AudioEndpointTemplate">
+				<Grid
+					FrameworkElement.Margin="0,0,0,5">
+					<Border
+						Border.Background="#FF000000"
+						CornerRadius="20"
+						Opacity="0.6" />
+					<StackPanel
+						FrameworkElement.Margin="15">
+						<Grid
+							FrameworkElement.VerticalAlignment="Center">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="23"
+									FrameworkElement.Height="23"
+									FrameworkElement.Margin="0,0,6,0"
+									Control.Foreground="#FFFFFFFF"
+									Kind="{Binding Icon}" />
+								<CheckBox
+									Name="NameCheckBox"
+									FrameworkElement.MaxWidth="390"
+									Control.Foreground="#FFFFFFFF"
+									FrameworkElement.Style="{DynamicResource TweakOptionToggleStyle}"
+									ContentControl.Content="{Binding FriendlyName}" />
+							</StackPanel>
+							<TextBlock
+								Grid.Column="1"
+								FrameworkElement.Margin="10,0,0,0"
+								FrameworkElement.Style="{StaticResource AudioStatusTextStyle}"
+								Tag="{Binding Status, NotifyOnTargetUpdated=True}"
+								TargetUpdated="OnTargetUpdated"
+								Loaded="OnLoaded" />
+							<CheckBox
+								Grid.Column="2"
+								FrameworkElement.Margin="10,0,0,0"
+								IsChecked="{Binding ActivityState, Mode=TwoWay}"
+								FrameworkElement.Style="{Binding ActivityCheckBoxStyle, Mode=OneTime}" />
+						</Grid>
+						<Grid
+							FrameworkElement.Margin="0,12,0,0"
+							FrameworkElement.HorizontalAlignment="Left">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="250" />
+								<ColumnDefinition
+									ColumnDefinition.Width="24" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<StackPanel
+								FrameworkElement.Margin="0,0,8,0"
+								FrameworkElement.VerticalAlignment="Center"
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource AudioFrequency}"
+									ToolTip="{DynamicResource AudioFormatInfoTooltip}" />
+								<Image
+									FrameworkElement.Width="16"
+									FrameworkElement.Height="16"
+									FrameworkElement.Margin="5,0,0,0"
+									Image.Source="{DynamicResource iSvg}"
+									ToolTip="{DynamicResource AudioFormatInfoTooltip}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+							</StackPanel>
+							<ComboBox
+								Grid.Column="1"
+								FrameworkElement.Height="30"
+								DisplayMemberPath="DisplayName"
+								FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+								UIElement.IsEnabled="{Binding CanBrowseFormats}"
+								ItemsControl.ItemsSource="{Binding Formats}"
+								SelectedItem="{Binding SelectedFormat, Mode=TwoWay}"
+								ToolTip="{Binding SelectedFormat.TooltipText}">
+								<ItemsControl.ItemContainerStyle>
+									<Style
+										BasedOn="{StaticResource DefaultComboBoxItemStyle}"
+										TargetType="{x:Type ComboBoxItem}">
+										<Setter
+											Property="UIElement.IsEnabled"
+											Value="{Binding DataContext.CanChangeFormat, RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}}" />
+										<Setter
+											Property="FrameworkElement.ToolTip"
+											Value="{Binding TooltipText}" />
+										<Setter
+											Property="ToolTipService.ShowOnDisabled"
+											Value="True" />
+									</Style>
+								</ItemsControl.ItemContainerStyle>
+							</ComboBox>
+							<TextBlock
+								Grid.Column="3"
+								FrameworkElement.Margin="0,0,8,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AudioEffects}"
+								ToolTip="{DynamicResource AudioEffectsTooltip}"
+								UIElement.Visibility="{Binding EffectsSelectorVisibility}" />
+							<ComboBox
+								Grid.Column="4"
+								FrameworkElement.Width="145"
+								FrameworkElement.Height="30"
+								DisplayMemberPath="DisplayName"
+								ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+								ToolTip="{DynamicResource AudioEffectsTooltip}"
+								FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+								UIElement.IsEnabled="{Binding CanChangeSystemEffects}"
+								ItemsControl.ItemsSource="{Binding EffectsOptions}"
+								SelectedItem="{Binding SelectedEffectsOption, Mode=TwoWay}"
+								UIElement.Visibility="{Binding EffectsSelectorVisibility}" />
+							<Button
+								Grid.Column="5"
+								FrameworkElement.Height="30"
+								FrameworkElement.Margin="10,0,0,0"
+								ContentControl.Content="{DynamicResource AudioSetDefault}"
+								FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+								ButtonBase.Command="{Binding MakeCurrentCommand}"
+								UIElement.Visibility="{Binding MakeCurrentVisibility}" />
+						</Grid>
+						<TextBlock
+							FrameworkElement.Margin="0,7,0,0"
+							TextBlock.FontSize="13"
+							TextBlock.Foreground="#FFDDDDDD"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding FormatSelectionHint}"
+							UIElement.Visibility="{Binding FormatSelectionHintVisibility}" />
+						<StackPanel
+							FrameworkElement.Margin="0,10,0,0"
+							Opacity="0"
+							UIElement.Visibility="Collapsed">
+							<TextBlock
+								TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFDDDDDD"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding DeviceDescription}"
+								UIElement.Visibility="{Binding DeviceDescriptionVisibility}" />
+							<Grid
+								FrameworkElement.Margin="0,7,0,0">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="200" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+								</Grid.RowDefinitions>
+								<TextBlock
+									TextBlock.Text="{DynamicResource AudioEndpointId}"
+									ToolTip="{DynamicResource AudioEndpointIdTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}" />
+								<TextBlock
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioEndpointIdTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding Id}" />
+								<TextBlock
+									Grid.Row="1"
+									TextBlock.Text="{DynamicResource AudioDefaultRoles}"
+									ToolTip="{DynamicResource AudioDefaultRolesTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}" />
+								<TextBlock
+									Grid.Row="1"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioDefaultRolesTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding DefaultRolesText}" />
+								<TextBlock
+									Grid.Row="2"
+									TextBlock.Text="{DynamicResource AudioDeviceFormat}"
+									ToolTip="{DynamicResource AudioDeviceFormatTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding DeviceFormatVisibility}" />
+								<TextBlock
+									Grid.Row="2"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioDeviceFormatTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding DeviceFormatText}"
+									UIElement.Visibility="{Binding DeviceFormatVisibility}" />
+								<TextBlock
+									Grid.Row="3"
+									TextBlock.Text="{DynamicResource AudioMixFormat}"
+									ToolTip="{DynamicResource AudioMixFormatTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding MixFormatVisibility}" />
+								<TextBlock
+									Grid.Row="3"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioMixFormatTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding MixFormatText}"
+									UIElement.Visibility="{Binding MixFormatVisibility}" />
+								<TextBlock
+									Grid.Row="4"
+									TextBlock.Text="{DynamicResource AudioFormFactor}"
+									ToolTip="{DynamicResource AudioFormFactorTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding FormFactorVisibility}" />
+								<TextBlock
+									Grid.Row="4"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioFormFactorTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding FormFactorText}"
+									UIElement.Visibility="{Binding FormFactorVisibility}" />
+								<TextBlock
+									Grid.Row="5"
+									TextBlock.Text="{DynamicResource AudioInterfaceName}"
+									ToolTip="{DynamicResource AudioInterfaceNameTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding InterfaceNameVisibility}" />
+								<TextBlock
+									Grid.Row="5"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioInterfaceNameTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding InterfaceFriendlyName}"
+									UIElement.Visibility="{Binding InterfaceNameVisibility}" />
+								<TextBlock
+									Grid.Row="6"
+									TextBlock.Text="{DynamicResource AudioInstanceId}"
+									ToolTip="{DynamicResource AudioInstanceIdTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding InstanceIdVisibility}" />
+								<TextBlock
+									Grid.Row="6"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioInstanceIdTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding InstanceId}"
+									UIElement.Visibility="{Binding InstanceIdVisibility}" />
+								<TextBlock
+									Grid.Row="7"
+									TextBlock.Text="{DynamicResource AudioContainerId}"
+									ToolTip="{DynamicResource AudioContainerIdTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding ContainerIdVisibility}" />
+								<TextBlock
+									Grid.Row="7"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioContainerIdTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding ContainerId}"
+									UIElement.Visibility="{Binding ContainerIdVisibility}" />
+								<TextBlock
+									Grid.Row="8"
+									TextBlock.Text="{DynamicResource AudioEndpointGuid}"
+									ToolTip="{DynamicResource AudioEndpointGuidTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding EndpointGuidVisibility}" />
+								<TextBlock
+									Grid.Row="8"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioEndpointGuidTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding EndpointGuid}"
+									UIElement.Visibility="{Binding EndpointGuidVisibility}" />
+								<TextBlock
+									Grid.Row="9"
+									TextBlock.Text="{DynamicResource AudioPhysicalSpeakers}"
+									ToolTip="{DynamicResource AudioPhysicalSpeakersTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding PhysicalSpeakerMaskVisibility}" />
+								<TextBlock
+									Grid.Row="9"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioPhysicalSpeakersTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding PhysicalSpeakerMaskText}"
+									UIElement.Visibility="{Binding PhysicalSpeakerMaskVisibility}" />
+								<TextBlock
+									Grid.Row="10"
+									TextBlock.Text="{DynamicResource AudioFullRangeSpeakers}"
+									ToolTip="{DynamicResource AudioFullRangeSpeakersTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding FullRangeSpeakerMaskVisibility}" />
+								<TextBlock
+									Grid.Row="10"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioFullRangeSpeakersTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding FullRangeSpeakerMaskText}"
+									UIElement.Visibility="{Binding FullRangeSpeakerMaskVisibility}" />
+								<TextBlock
+									Grid.Row="11"
+									TextBlock.Text="{DynamicResource AudioJackSubType}"
+									ToolTip="{DynamicResource AudioJackSubTypeTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding JackSubTypeVisibility}" />
+								<TextBlock
+									Grid.Row="11"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioJackSubTypeTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding JackSubTypeText}"
+									UIElement.Visibility="{Binding JackSubTypeVisibility}" />
+								<TextBlock
+									Grid.Row="12"
+									TextBlock.Text="{DynamicResource AudioEventDriven}"
+									ToolTip="{DynamicResource AudioEventDrivenTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding EventDrivenModeVisibility}" />
+								<TextBlock
+									Grid.Row="12"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioEventDrivenTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding EventDrivenModeText}"
+									UIElement.Visibility="{Binding EventDrivenModeVisibility}" />
+							</Grid>
+							<TextBlock
+								FrameworkElement.Margin="0,8,0,7"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AudioEngineDiagnostics}"
+								ToolTip="{DynamicResource AudioEngineDiagnosticsTooltip}"
+								UIElement.Visibility="{Binding EngineDiagnosticsVisibility}" />
+							<Grid
+								UIElement.Visibility="{Binding EngineDiagnosticsVisibility}">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="200" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+								</Grid.RowDefinitions>
+								<TextBlock
+									TextBlock.Text="{DynamicResource AudioOemFormat}"
+									ToolTip="{DynamicResource AudioOemFormatTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding OemFormatVisibility}" />
+								<TextBlock
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioOemFormatTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding OemFormatText}"
+									UIElement.Visibility="{Binding OemFormatVisibility}" />
+								<TextBlock
+									Grid.Row="1"
+									TextBlock.Text="{DynamicResource AudioCurrentEngineFormat}"
+									ToolTip="{DynamicResource AudioCurrentEngineFormatTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding CurrentEngineFormatVisibility}" />
+								<TextBlock
+									Grid.Row="1"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioCurrentEngineFormatTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding CurrentEngineFormatText}"
+									UIElement.Visibility="{Binding CurrentEngineFormatVisibility}" />
+								<TextBlock
+									Grid.Row="2"
+									TextBlock.Text="{DynamicResource AudioCurrentPeriod}"
+									ToolTip="{DynamicResource AudioCurrentPeriodTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding CurrentEnginePeriodVisibility}" />
+								<TextBlock
+									Grid.Row="2"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioCurrentPeriodTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding CurrentEnginePeriodText}"
+									UIElement.Visibility="{Binding CurrentEnginePeriodVisibility}" />
+								<TextBlock
+									Grid.Row="3"
+									TextBlock.Text="{DynamicResource AudioSelectedMinimumPeriod}"
+									ToolTip="{DynamicResource AudioMinimumPeriodTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding SelectedMinimumPeriodVisibility}" />
+								<TextBlock
+									Grid.Row="3"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioMinimumPeriodTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding SelectedMinimumPeriodText}"
+									UIElement.Visibility="{Binding SelectedMinimumPeriodVisibility}" />
+								<TextBlock
+									Grid.Row="4"
+									TextBlock.Text="{DynamicResource AudioWakeups}"
+									ToolTip="{DynamicResource AudioWakeupsTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding CurrentEnginePeriodVisibility}" />
+								<TextBlock
+									Grid.Row="4"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioWakeupsTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding CurrentEngineWakeupsText}"
+									UIElement.Visibility="{Binding CurrentEnginePeriodVisibility}" />
+								<TextBlock
+									Grid.Row="5"
+									TextBlock.Text="{DynamicResource AudioSelectedDefaultPeriod}"
+									ToolTip="{DynamicResource AudioSelectedDefaultPeriodTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding SelectedDefaultPeriodVisibility}" />
+								<TextBlock
+									Grid.Row="5"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioSelectedDefaultPeriodTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding SelectedDefaultPeriodText}"
+									UIElement.Visibility="{Binding SelectedDefaultPeriodVisibility}" />
+								<TextBlock
+									Grid.Row="6"
+									TextBlock.Text="{DynamicResource AudioPendingPreview}"
+									ToolTip="{DynamicResource AudioPendingPreviewTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailLabelStyle}"
+									UIElement.Visibility="{Binding PeriodPreviewVisibility}" />
+								<TextBlock
+									Grid.Row="6"
+									Grid.Column="1"
+									ToolTip="{DynamicResource AudioPendingPreviewTooltip}"
+									FrameworkElement.Style="{StaticResource AudioDetailValueStyle}"
+									TextBlock.Text="{Binding PeriodPreviewText}"
+									UIElement.Visibility="{Binding PeriodPreviewVisibility}" />
+							</Grid>
+							<StackPanel
+								FrameworkElement.Margin="0,5,0,0"
+								UIElement.Visibility="{Binding EffectsVisibility}">
+								<TextBlock
+									FrameworkElement.Margin="0,0,0,7"
+									TextBlock.Text="{DynamicResource AudioIndividualEffects}"
+									ToolTip="{DynamicResource AudioIndividualEffectsTooltip}"
+									FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}" />
+								<ItemsControl
+									ItemsControl.ItemsSource="{Binding Effects}">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate>
+											<TextBlock
+												FrameworkElement.Margin="0,0,0,5"
+												TextBlock.TextWrapping="Wrap"
+												FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+												TextBlock.Text="{Binding Name}" />
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ItemsControl>
+							</StackPanel>
+							<Border
+								FrameworkElement.Margin="0,10,0,0"
+								Padding="10"
+								Border.Background="#25D93B3B"
+								Border.BorderBrush="{x:Static ui:ThemeColors.redColor}"
+								Border.BorderThickness="1"
+								CornerRadius="10"
+								UIElement.Visibility="{Binding DiagnosticsVisibility}">
+								<TextBlock
+									TextBlock.TextWrapping="Wrap"
+									FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+									TextBlock.Text="{Binding DiagnosticsText}" />
+							</Border>
+							<FrameworkElement.Style>
+								<Style
+									BasedOn="{StaticResource SmoothCollapsibleStackPanelBaseStyle}"
+									TargetType="{x:Type StackPanel}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+											<Setter
+												Property="ui:CurrentAnimationHelper.IsExpanded"
+												Value="True" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</StackPanel>
+					</StackPanel>
+				</Grid>
+			</DataTemplate>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="Auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0"
+			FrameworkElement.Width="625"
+			FrameworkElement.HorizontalAlignment="Left">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.Margin="0,6.5,0,6.5"
+				FrameworkElement.VerticalAlignment="Center">
+				<StackPanel
+					FrameworkElement.HorizontalAlignment="Stretch"
+					FrameworkElement.VerticalAlignment="Center"
+					Orientation="Horizontal">
+					<Button
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="6.5,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						ToolTip="{DynamicResource AudioDefaultPresetTooltip}"
+						ButtonBase.Command="{Binding DefaultCommand}">
+						<StackPanel
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource SpeedometerLow}" />
+							<TextBlock
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource default}" />
+						</StackPanel>
+					</Button>
+					<Button
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.mainColor2}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						ToolTip="{DynamicResource AudioOptimalPresetTooltip}"
+						ButtonBase.Command="{Binding OptimalCommand}">
+						<StackPanel
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource SpeedometerMiddle}" />
+							<TextBlock
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource optimal}" />
+						</StackPanel>
+					</Button>
+					<Button
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.mainColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						ToolTip="{DynamicResource AudioMaximumPresetTooltip}"
+						ButtonBase.Command="{Binding MaximumCommand}">
+						<StackPanel
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource SpeedometerMax}" />
+							<TextBlock
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AudioMaximum}" />
+						</StackPanel>
+					</Button>
+					<Button
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						ToolTip="{DynamicResource AudioRefreshTooltip}"
+						ButtonBase.Command="{Binding RefreshCommand}">
+						<StackPanel
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource RefreshIcon}" />
+							<TextBlock
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource update}" />
+						</StackPanel>
+					</Button>
+				</StackPanel>
+				<Grid
+					FrameworkElement.Margin="10,6.5,6.5,0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="Auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="Auto" />
+					</Grid.ColumnDefinitions>
+					<StackPanel
+						Orientation="Horizontal">
+						<TextBlock
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource AudioHideUnavailableEndpoints}"
+							TextBlock.TextTrimming="CharacterEllipsis" />
+						<Image
+							FrameworkElement.Margin="5,0,0,0"
+							Image.Source="{DynamicResource iSvg}"
+							ToolTip="{DynamicResource AudioHideUnavailableEndpointsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+					</StackPanel>
+					<TextBlock
+						Grid.Column="1"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.Style="{StaticResource AudioStatusTextStyle}"
+						Tag="{Binding HideUnavailableStatusText, NotifyOnTargetUpdated=True}"
+						TargetUpdated="OnTargetUpdated"
+						Loaded="OnLoaded" />
+					<CheckBox
+						Grid.Column="2"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						IsChecked="{Binding HideUnavailableEndpoints, Mode=TwoWay}"
+						FrameworkElement.Style="{Binding HideUnavailableCheckBoxStyle, Mode=OneTime}" />
+				</Grid>
+			</StackPanel>
+		</Grid>
+		<Grid
+			Row="1"
+			FrameworkElement.Margin="0,10,0,0">
+			<loading:Loadingelements
+				FrameworkElement.VerticalAlignment="Top"
+				UIElement.Visibility="{Binding LoadingVisibility}" />
+			<ScrollViewer
+				Control.HorizontalContentAlignment="Stretch"
+				ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+				ScrollViewer.VerticalScrollBarVisibility="Auto"
+				UIElement.Visibility="{Binding EndpointListsVisibility}">
+				<StackPanel
+					FrameworkElement.HorizontalAlignment="Stretch">
+					<Grid
+						FrameworkElement.Margin="0,0,0,10">
+						<Border
+							Border.Background="{x:Static ui:ThemeColors.inactiveColor}"
+							CornerRadius="15"
+							Opacity="0.2"
+							RenderOptions.BitmapScalingMode="Fant"
+							ui:IsEnabledHelper.CornerRadius="15"
+							ui:IsEnabledHelper.InvertedRadius="10"
+							ui:IsEnabledHelper.IsEnabled="True"
+							ui:IsEnabledHelper.MainPadding="10,5,10,5"
+							ui:IsEnabledHelper.TopPadding="10,5,10,5"
+							ui:IsEnabledHelper.IsConnected="{Binding ElementName=AudioPresetTipCheckBox, Path=IsChecked}"
+							ui:IsEnabledHelper.MainElement="{Binding ElementName=AudioPresetTipBody}"
+							ui:IsEnabledHelper.TopElement="{Binding ElementName=AudioPresetTipBadge}" />
+						<Grid
+							FrameworkElement.Margin="10,5,10,5">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<Grid
+								Name="AudioPresetTipBadge"
+								FrameworkElement.HorizontalAlignment="Left">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="Auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="Auto" />
+								</Grid.ColumnDefinitions>
+								<mi:MaterialIcon
+									FrameworkElement.Height="20"
+									Control.Foreground="#FFFFFFFF"
+									Kind="Idea" />
+								<Grid
+									Column="1">
+									<StackPanel
+										FrameworkElement.Margin="5,0,15,0"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="SemiBold"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource RecommendedToClick}" />
+										<TextBlock
+											FrameworkElement.Margin="5,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="SemiBold"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+											TextBlock.Text="{DynamicResource optimal}" />
+									</StackPanel>
+									<CheckBox
+										Name="AudioPresetTipCheckBox"
+										IsHitTestVisible="True"
+										FrameworkElement.Style="{DynamicResource EmptyTweaksToggleStyle}" />
+								</Grid>
+							</Grid>
+							<StackPanel
+								Name="AudioPresetTipBody"
+								Grid.Row="1"
+								FrameworkElement.Margin="0,10,0,0"
+								Opacity="0"
+								UIElement.Visibility="Collapsed">
+								<TextBlock
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="Bold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource AudioPresetRecommendationLead}"
+									TextBlock.TextWrapping="Wrap" />
+								<TextBlock
+									FrameworkElement.Margin="0,6,0,0"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									Opacity="0.9"
+									TextBlock.Text="{DynamicResource AudioPresetRecommendationBody}"
+									TextBlock.TextWrapping="Wrap" />
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource SmoothCollapsibleStackPanelBaseStyle}"
+										TargetType="{x:Type StackPanel}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=AudioPresetTipCheckBox, Path=IsChecked}">
+												<Setter
+													Property="ui:CurrentAnimationHelper.IsExpanded"
+													Value="True" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</StackPanel>
+						</Grid>
+					</Grid>
+					<TextBlock
+						FrameworkElement.Style="{StaticResource AudioSectionHeaderStyle}"
+						TextBlock.Text="{DynamicResource AudioOutputDevices}" />
+					<Border
+						FrameworkElement.Margin="0,0,0,5"
+						Padding="15"
+						Border.Background="#FF000000"
+						CornerRadius="20"
+						Opacity="0.6"
+						UIElement.Visibility="{Binding OutputEmptyVisibility}">
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Center"
+							TextBlock.Foreground="#FFA9A9A9"
+							TextBlock.Text="{DynamicResource AudioNoOutputDevices}" />
+					</Border>
+					<ItemsControl
+						Control.HorizontalContentAlignment="Stretch"
+						ItemsControl.ItemTemplate="{StaticResource AudioEndpointTemplate}"
+						ItemsControl.ItemsSource="{Binding VisibleOutputEndpoints}" />
+					<TextBlock
+						FrameworkElement.Margin="4,14,0,10"
+						FrameworkElement.Style="{StaticResource AudioSectionHeaderStyle}"
+						TextBlock.Text="{DynamicResource AudioInputDevices}" />
+					<Border
+						FrameworkElement.Margin="0,0,0,5"
+						Padding="15"
+						Border.Background="#FF000000"
+						CornerRadius="20"
+						Opacity="0.6"
+						UIElement.Visibility="{Binding InputEmptyVisibility}">
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Center"
+							TextBlock.Foreground="#FFA9A9A9"
+							TextBlock.Text="{DynamicResource AudioNoInputDevices}" />
+					</Border>
+					<ItemsControl
+						Control.HorizontalContentAlignment="Stretch"
+						ItemsControl.ItemTemplate="{StaticResource AudioEndpointTemplate}"
+						ItemsControl.ItemsSource="{Binding VisibleInputEndpoints}" />
+					<Border
+						FrameworkElement.Margin="0,10,0,15"
+						Padding="12"
+						Border.Background="#25D93B3B"
+						Border.BorderBrush="{x:Static ui:ThemeColors.redColor}"
+						Border.BorderThickness="1"
+						CornerRadius="12"
+						UIElement.Visibility="{Binding ErrorVisibility}">
+						<TextBlock
+							TextBlock.Foreground="#FFDDDDDD"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding ErrorText}" />
+					</Border>
+				</StackPanel>
+			</ScrollViewer>
+		</Grid>
+	</Grid>
+</Page>

@@ -1,0 +1,244 @@
+<Page
+	x:Class="BoosterX.Modules.Tweaking.Modules.WinServices.WinServices" xmlns:loading="clr-namespace:BoosterX.Modules.Common.UserControls.Loading" xmlns:views="clr-namespace:BoosterX.Modules.Tweaking.Modules.WinServices.Views" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="ServicesNew">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<Grid
+			Row="0"
+			Column="0"
+			FrameworkElement.Width="625"
+			FrameworkElement.HorizontalAlignment="Left">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.Margin="0,6.5,6.5,6.5"
+				FrameworkElement.VerticalAlignment="Center"
+				Orientation="Vertical">
+				<Grid
+					FrameworkElement.HorizontalAlignment="Stretch"
+					FrameworkElement.VerticalAlignment="Center">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<Button
+						Name="RevertButton"
+						Grid.Column="0"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="7,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						Click="RevertButton_Click">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource SpeedometerLow}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource default}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+					<Button
+						Name="OptimalButton"
+						Grid.Column="1"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.mainColor2}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						Click="OptimalButton_Click">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource SpeedometerMiddle}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource optimal}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+					<Button
+						Name="MaximumButton"
+						Grid.Column="2"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.mainColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						UIElement.Visibility="Collapsed"
+						Click="MaximumButton_Click">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource SpeedometerMax}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource maximum}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+					<Button
+						Name="RefreshButton"
+						Grid.Column="4"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						Click="RefreshButton_Click">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource RefreshIcon}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource update}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+				</Grid>
+				<Grid
+					FrameworkElement.Margin="10,6.5,0,0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<StackPanel
+						Grid.Row="0"
+						Grid.Column="0"
+						Orientation="Horizontal">
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource HideManualServices}"
+							TextBlock.TextTrimming="CharacterEllipsis" />
+						<Image
+							FrameworkElement.Margin="5,0,0,0"
+							Image.Source="{DynamicResource iSvg}"
+							ToolTip="{DynamicResource HideManualServicesDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+					</StackPanel>
+					<TextBlock
+						Grid.Row="0"
+						Grid.Column="1"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="15"
+						TextBlock.FontWeight="Medium"
+						TextAlignment="Right"
+						TextBlock.Foreground="{Binding HideManualServicesStatusColor}"
+						Opacity="{Binding HideManualServicesStatusOpacity}"
+						TextBlock.Text="{Binding HideManualServicesStatusText}" />
+					<CheckBox
+						Name="CleanPaths"
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						FrameworkElement.Style="{DynamicResource InitialRightONSwitchStyle}"
+						IsChecked="{Binding HideManualServicesIsChecked}" />
+				</Grid>
+			</StackPanel>
+		</Grid>
+		<Grid
+			Row="1"
+			Column="0"
+			FrameworkElement.Margin="0,5,0,0">
+			<loading:Loadingelements
+				x:Name="AnimationGif"
+				Grid.Row="1"
+				FrameworkElement.VerticalAlignment="Top"
+				Opacity="0"
+				UIElement.Visibility="Collapsed" />
+			<ItemsControl
+				Name="ServicesItemForHiding"
+				Grid.Row="1"
+				Opacity="0"
+				ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+				VirtualizingPanel.ScrollUnit="Pixel"
+				VirtualizingPanel.VirtualizationMode="Standard"
+				UIElement.Visibility="Visible"
+				FrameworkElement.MaxHeight="{Binding ElementName=ListGridForHeight, Path=ActualHeight}"
+				ItemsControl.ItemsSource="{Binding GroupServices}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<VirtualizingStackPanel />
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+				<Control.Template>
+					<ControlTemplate>
+						<ScrollViewer>
+							<ItemsPresenter />
+						</ScrollViewer>
+					</ControlTemplate>
+				</Control.Template>
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<views:WinServiceGroupListView
+							DataContext="{Binding}" />
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</Grid>
+	</Grid>
+</Page>

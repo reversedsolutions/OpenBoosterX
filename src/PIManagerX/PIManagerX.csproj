@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34148}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PIManagerX</RootNamespace>
+    <AssemblyName>PIManagerX</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>11.0</LangVersion>
+    <FileAlignment>512</FileAlignment>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>CS8632;CS0162;CS0168;CS0169;CS0219;CS0414;CS0618;CS0649</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.ServiceProcess" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DevicesHelper\DEVICE_INFO.cs" />
+    <Compile Include="DevicesHelper\DeviceStatus.cs" />
+    <Compile Include="DevicesHelper\HH_Lib.cs" />
+    <Compile Include="DevicesHelper\Native.cs" />
+    <Compile Include="DiskDetector\Detector.cs" />
+    <Compile Include="DiskDetector\Exceptions\DetectionFailedException.cs" />
+    <Compile Include="DiskDetector\Models\DriveInfoExtended.cs" />
+    <Compile Include="DiskDetector\Models\HardwareType.cs" />
+    <Compile Include="DiskDetector\Models\QueryType.cs" />
+    <Compile Include="DiskDetector\NativeMethods.cs" />
+    <Compile Include="DiskDetector\Tools\Pathing.cs" />
+    <Compile Include="ElevRightsX\TrustedBypass.cs" />
+    <Compile Include="PIManagerX\AllocMethod.cs" />
+    <Compile Include="PIManagerX\Audio\AudioCurrentEnginePeriodInfo.cs" />
+    <Compile Include="PIManagerX\Audio\AudioDataFlow.cs" />
+    <Compile Include="PIManagerX\Audio\AudioDefaultRole.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEffectInfo.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEffectNames.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEffectState.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEndpointCapabilities.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEndpointChangeSet.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEndpointChangedEventArgs.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEndpointFormFactor.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEndpointInfo.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEndpointManager.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEndpointState.cs" />
+    <Compile Include="PIManagerX\Audio\AudioEnginePeriodInfo.cs" />
+    <Compile Include="PIManagerX\Audio\AudioFormatCodec.cs" />
+    <Compile Include="PIManagerX\Audio\AudioFormatConstants.cs" />
+    <Compile Include="PIManagerX\Audio\AudioFormatInfo.cs" />
+    <Compile Include="PIManagerX\Audio\AudioOperationResult.cs" />
+    <Compile Include="PIManagerX\Audio\AudioPeriodMath.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\AudioClientProperties.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\AudioClientShareMode.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\AudioClientStreamOptions.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\AudioEffectNative.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\AudioStreamCategory.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\ClsContext.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\CoreAudioInterop.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\CoreAudioNativeMethods.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\EDataFlow.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\ERole.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IAudioClient.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IAudioClient3.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IAudioEffectsManager.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IAudioEndpointVolume.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IMMDevice.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IMMDeviceCollection.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IMMDeviceEnumerator.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IMMEndpoint.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IMMNotificationClient.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IPolicyConfig.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\IPropertyStore.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\MMDeviceEnumeratorComObject.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\NativeConstants.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\PolicyConfigClientComObject.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\PolicyConfigCompatibility.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\PropVariant.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\PropVariantBlob.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\PropertyKey.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\PropertyKeys.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\WaveFormatEx.cs" />
+    <Compile Include="PIManagerX\Audio\Interop\WaveFormatExtensible.cs" />
+    <Compile Include="PIManagerX\AuthenticodeVerifier.cs" />
+    <Compile Include="PIManagerX\BoosterXAssemblyResolver.cs" />
+    <Compile Include="PIManagerX\BoosterXWin32.cs" />
+    <Compile Include="PIManagerX\CpuIdExecutor.cs" />
+    <Compile Include="PIManagerX\DeviceStateManager.cs" />
+    <Compile Include="PIManagerX\DeviceStateOutcome.cs" />
+    <Compile Include="PIManagerX\DeviceStateResult.cs" />
+    <Compile Include="PIManagerX\EfficiencyModeHelper.cs" />
+    <Compile Include="PIManagerX\JobObjectGuard.cs" />
+    <Compile Include="PIManagerX\LLCpuHelpers.cs" />
+    <Compile Include="PIManagerX\NetAdapManager.cs" />
+    <Compile Include="PIManagerX\PManagerX.cs" />
+    <Compile Include="PIManagerX\PPowerManager.cs" />
+    <Compile Include="PIManagerX\PowerShellNativeSources.cs" />
+    <Compile Include="PIManagerX\PriorityManager.cs" />
+    <Compile Include="PIManagerX\RevocationCheckFlags.cs" />
+    <Compile Include="PIManagerX\SigTools.cs" />
+    <Compile Include="PIManagerX\StateAction.cs" />
+    <Compile Include="PIManagerX\TrustProviderFlags.cs" />
+    <Compile Include="PIManagerX\UIContext.cs" />
+    <Compile Include="PIManagerX\UiChoice.cs" />
+    <Compile Include="PIManagerX\UnionChoice.cs" />
+    <Compile Include="PIManagerX\UnmanagedPointer.cs" />
+    <Compile Include="PIManagerX\WINTRUST_DATA.cs" />
+    <Compile Include="PIManagerX\WINTRUST_FILE_INFO.cs" />
+    <Compile Include="PIManagerX\WfpManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="WinABFeature\Exceptions\FeaturePropertyOverflowException.cs" />
+    <Compile Include="WinABFeature\ExportResult.cs" />
+    <Compile Include="WinABFeature\FeatureOperationResult.cs" />
+    <Compile Include="WinABFeature\FeatureResetOptions.cs" />
+    <Compile Include="WinABFeature\FeatureSetOptions.cs" />
+    <Compile Include="WinABFeature\FeatureStoreScope.cs" />
+    <Compile Include="WinABFeature\ImportResult.cs" />
+    <Compile Include="WinABFeature\NativeEnums\BSD_FEATURE_CONFIGURATION_STATE.cs" />
+    <Compile Include="WinABFeature\NativeEnums\RTL_FEATURE_CONFIGURATION_OPERATION.cs" />
+    <Compile Include="WinABFeature\NativeEnums\RTL_FEATURE_CONFIGURATION_PRIORITY.cs" />
+    <Compile Include="WinABFeature\NativeEnums\RTL_FEATURE_CONFIGURATION_TYPE.cs" />
+    <Compile Include="WinABFeature\NativeEnums\RTL_FEATURE_ENABLED_STATE.cs" />
+    <Compile Include="WinABFeature\NativeEnums\RTL_FEATURE_ENABLED_STATE_OPTIONS.cs" />
+    <Compile Include="WinABFeature\NativeEnums\RTL_FEATURE_VARIANT_PAYLOAD_KIND.cs" />
+    <Compile Include="WinABFeature\NativeMethods\FeatureConfigurationChangeCallback.cs" />
+    <Compile Include="WinABFeature\NativeMethods\WinABFeatNatives.cs" />
+    <Compile Include="WinABFeature\NativeStructs\RTL_FEATURE_CONFIGURATION.cs" />
+    <Compile Include="WinABFeature\NativeStructs\RTL_FEATURE_CONFIGURATION_UPDATE.cs" />
+    <Compile Include="WinABFeature\NativeStructs\RTL_FEATURE_USAGE_REPORT.cs" />
+    <Compile Include="WinABFeature\NativeStructs\RTL_FEATURE_USAGE_SUBSCRIPTION_DETAILS.cs" />
+    <Compile Include="WinABFeature\ObfuscationHelpers.cs" />
+    <Compile Include="WinABFeature\SubscriptionOperationResult.cs" />
+    <Compile Include="WinABFeature\SubscriptionRequest.cs" />
+    <Compile Include="WinABFeature\WinABFeatureCommands.cs" />
+    <Compile Include="WinABFeature\WinABFeatureManager.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

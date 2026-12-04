@@ -1,0 +1,5 @@
+<Page
+	x:Class="BoosterX.Modules.MainPage.Modules.Login.LoginPage" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	Title="LoginPage">
+	<Grid />
+</Page>

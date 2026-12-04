@@ -1,0 +1,9 @@
+namespace NvidiaX.NVIDIA.Native.NVAPI;
+
+public enum EValues_ANSEL_ENABLE : uint
+{
+	ANSEL_ENABLE_OFF = 0u,
+	ANSEL_ENABLE_ON = 1u,
+	ANSEL_ENABLE_NUM_VALUES = 2u,
+	ANSEL_ENABLE_DEFAULT = 1u
+}

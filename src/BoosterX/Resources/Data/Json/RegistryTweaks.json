@@ -1,0 +1,683 @@
+[
+  {
+    "Id": "65d21c65-721e-5a11-92b8-cd72f4bc58dc",
+    "Name": "CrossDeviceResume",
+    "IconPath": "CellphoneLinkOff",
+    "Level": 1,
+    "Arguments": [
+      "PRO",
+      "LEVEL",
+      "ADVANCED",
+      "NOINSTANTAPPLY"
+    ],
+    "NoSupport": [
+      "WINBUILD_26100"
+    ],
+    "WillBrake": [
+      "WBCrossDeviceResume"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "MDM",
+        "Path": "./User/Vendor/MSFT/Policy/Config/Connectivity",
+        "Key": "DisableCrossDeviceResume",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ],
+    "Category": "REGISTRY_SYSTEM_POLICY_INTEGRATION"
+  },
+  {
+    "Id": "38cf9bbf-0430-5efc-9a09-0d3810e8f81f",
+    "Name": "Win32PrioritySeparation",
+    "Description": "Win32PrioritySeparationFixedDesc",
+    "Category": "REGISTRY_SCHEDULER_MEMORY",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "CUSTOM_VALUE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+        "ValueFormat": "HEX",
+        "Key": "Win32PrioritySeparation",
+        "Values": [
+          {
+            "ValueName": "default",
+            "ValueTypes": [
+              "DEFAULT",
+              "BEST",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          },
+          {
+            "ValueName": "0x1A",
+            "ValueTypes": [
+              "OCOLORED"
+            ],
+            "Value": "1a"
+          }
+        ]
+      }
+    ],
+    "IconPath": "ScaleBalance"
+  },
+  {
+    "Id": "927b3926-0d79-5382-9887-5330a7ffff53",
+    "Name": "svccombine",
+    "Description": "svccombinedesc",
+    "Category": "REGISTRY_SCHEDULER_MEMORY",
+    "Arguments": [
+      "LEVEL"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "CHECK",
+        "Path": "SVCHOST",
+        "Key": "",
+        "Values": []
+      },
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "SVCHOSTTWEAK",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      }
+    ],
+    "IconPath": "VectorCombine",
+    "Level": 3
+  },
+  {
+    "Id": "d6fa5188-2182-512c-ba30-a49aee1c54f0",
+    "Name": "RawMouseBackgroundThrottle",
+    "Description": "RawMouseBackgroundThrottleDesc",
+    "Category": "REGISTRY_INPUT",
+    "IconPath": "MouseMoveVertical",
+    "Level": 1,
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "ADVANCED"
+    ],
+    "NoSupport": [
+      "W10",
+      "WINBUILD_22621"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Control Panel\\Mouse",
+        "Key": "RawMouseThrottleEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": 1
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Control Panel\\Mouse",
+        "Key": "RawMouseThrottleDuration",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": 20
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "28a57515-88f5-5542-974f-d459d90be000",
+    "Name": "WindowsUpdatesReservedStorage",
+    "Description": "WindowsUpdatesReservedStorageDesc2",
+    "Category": "REGISTRY_STORAGE_FILESYSTEM",
+    "IconPath": "ContentSave",
+    "Arguments": [
+      "PRO",
+      "LEVEL",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ReserveManager",
+        "Key": "MiscPolicyInfo",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "2"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ReserveManager",
+        "Key": "PassedPolicy",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ReserveManager",
+        "Key": "ShippedWithReserves",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ],
+    "Level": 1
+  },
+  {
+    "Id": "e4e6cb5a-f929-504f-83ca-ddd9d7214e34",
+    "Name": "LastAccess",
+    "Description": "LastAccessDesc",
+    "Category": "REGISTRY_STORAGE_FILESYSTEM",
+    "IconPath": "FileDocumentRefreshOutline",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "TRUSTED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "Key": "NtfsDisableLastAccessUpdate",
+        "ValueFormat": "HEX",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "80000001"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "80000002"
+          }
+        ]
+      }
+    ],
+    "Level": 1
+  },
+  {
+    "Id": "a216cadb-ffb6-5b6c-9514-c6739267878c",
+    "Name": "8dot3NameCreation",
+    "Description": "8dot3NameCreationDesc",
+    "Category": "REGISTRY_STORAGE_FILESYSTEM",
+    "IconPath": "FileQuestionOutline",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+        "Key": "NtfsDisable8dot3NameCreation",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ],
+    "Level": 1
+  },
+  {
+    "Id": "f7fcd67a-b294-58fa-a024-62d7747534e3",
+    "Name": "DiagWevt",
+    "Description": "DiagWevtDesc",
+    "Category": "REGISTRY_MAINTENANCE_DIAGNOSTICS",
+    "IconPath": "FileDocumentAlertOutline",
+    "Level": 2,
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "WEVTUTIL",
+        "Path": "Microsoft-Windows-SleepStudy/Diagnostic",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "Disable"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          }
+        ]
+      },
+      {
+        "TweakType": "WEVTUTIL",
+        "Path": "Microsoft-Windows-Kernel-Processor-Power/Diagnostic",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "Disable"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          }
+        ]
+      },
+      {
+        "TweakType": "WEVTUTIL",
+        "Path": "Microsoft-Windows-UserModePowerService/Diagnostic",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "Disable"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "76e00701-6402-5189-891b-351c5dc2b271",
+    "Name": "ApplicationCompatibility",
+    "IconPath": "ApplicationVariableOutline",
+    "Description": "ApplicationCompatibilityDesc",
+    "Category": "REGISTRY_MAINTENANCE_DIAGNOSTICS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "PcaSvc",
+        "AeLookupSvc"
+      ],
+      "Processes": [
+        "pcalua",
+        "CompatTelRunner"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "WillBrake": [
+      "WBEAGamesLaunch"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "Key": "DisableEngine",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "Key": "SbEnable",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "Key": "DisablePCA",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "75b564d6-5e50-57b3-a09d-a33026cea520",
+    "Name": "AutoMaintenance",
+    "IconPath": "WrenchClock",
+    "Description": "AutoMaintenanceDesc",
+    "Category": "REGISTRY_MAINTENANCE_DIAGNOSTICS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\Maintenance",
+        "Key": "MaintenanceDisabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "be4c5779-07bc-5aae-bfac-f83d0ed92e7e",
+    "Name": "ScheduledMaintenance",
+    "IconPath": "WrenchClockOutline",
+    "Description": "ScheduledMaintenanceDesc",
+    "Category": "REGISTRY_MAINTENANCE_DIAGNOSTICS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\ScheduledDiagnostics",
+        "Key": "EnabledExecution",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "5f965a61-f768-534e-9b3d-49ae345eae65",
+    "Name": "UCPD",
+    "ControlledServices": [
+      "UCPD"
+    ],
+    "IconPath": "FileDocumentAlertOutline",
+    "Description": "UCPDDesc",
+    "Category": "REGISTRY_SYSTEM_POLICY_INTEGRATION",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "UCPD"
+      ],
+      "Processes": []
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "TRUSTED",
+      "FUTUREPROOF",
+      "ADVANCED"
+    ],
+    "NoSupport": [
+      "UCPD"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\AppxDeploymentClient\\UCPD velocity",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\UCPD",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": 1
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 4
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.InternetTest.Pages.InternetTestMethods" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	Title="InternetTestMethods">
+	<Grid />
+</Page>

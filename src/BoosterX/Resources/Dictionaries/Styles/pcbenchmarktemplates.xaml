@@ -1,0 +1,162 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:BoosterX.UI">
+	<Style
+		x:Key="PcBenchmarkTextBox"
+		TargetType="{x:Type TextBox}">
+		<Setter
+			Property="Control.Padding"
+			Value="10,6" />
+		<Setter
+			Property="Control.Background"
+			Value="{x:Static ui:ThemeColors.darkComboColor}" />
+		<Setter
+			Property="Control.BorderThickness"
+			Value="0" />
+		<Setter
+			Property="TextBoxBase.CaretBrush"
+			Value="#FFFFFFFF" />
+		<Setter
+			Property="Control.Foreground"
+			Value="#FFFFFFFF" />
+		<Setter
+			Property="Control.Template"
+			Value="{StaticResource TextBoxBaseControlTemplateForLauchOptions}" />
+	</Style>
+	<FontFamily
+		x:Key="PcBenchmarkMetricFontFamily">Consolas, Courier New, /BoosterX;component/Resources/Assets/Fonts/#Jost</FontFamily>
+	<Style
+		x:Key="PcBenchmarkDetailCardBorderStyle"
+		TargetType="{x:Type Border}">
+		<Setter
+			Property="FrameworkElement.Margin"
+			Value="12,0,12,28" />
+		<Setter
+			Property="Border.Padding"
+			Value="0" />
+		<Setter
+			Property="Border.Background"
+			Value="#00FFFFFF" />
+		<Setter
+			Property="Border.BorderThickness"
+			Value="0" />
+	</Style>
+	<DataTemplate
+		x:Key="PcBenchmarkPerformanceCardTemplate">
+		<Border
+			FrameworkElement.Style="{StaticResource PcBenchmarkDetailCardBorderStyle}">
+			<StackPanel>
+				<TextBlock
+					TextBlock.FontSize="14"
+					TextBlock.FontWeight="SemiBold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{Binding Title}" />
+				<TextBlock
+					FrameworkElement.Margin="0,5,0,8"
+					TextBlock.FontSize="12"
+					TextBlock.Foreground="#FFB8C3DC"
+					TextBlock.TextWrapping="Wrap"
+					TextBlock.Text="{Binding Summary}" />
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="1.3*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+					</Grid.ColumnDefinitions>
+					<TextBlock
+						Grid.Column="1"
+						TextBlock.FontSize="11"
+						TextBlock.Foreground="#FF91A8FF"
+						TextBlock.Text="Frame time" />
+					<TextBlock
+						Grid.Column="2"
+						TextBlock.FontSize="11"
+						TextBlock.Foreground="#FF91A8FF"
+						TextBlock.Text="CPU" />
+					<TextBlock
+						Grid.Column="3"
+						TextBlock.FontSize="11"
+						TextBlock.Foreground="#FF91A8FF"
+						TextBlock.Text="GPU" />
+				</Grid>
+				<ItemsControl
+					FrameworkElement.Margin="0,3,0,0"
+					ItemsControl.ItemsSource="{Binding Rows}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<Border
+								Padding="0,5"
+								Border.BorderBrush="#263D496B"
+								Border.BorderThickness="0,0,0,1">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="1.3*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+									</Grid.ColumnDefinitions>
+									<TextBlock
+										FrameworkElement.Margin="0,0,8,0"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FFB8C3DC"
+										TextBlock.TextWrapping="Wrap"
+										TextBlock.Text="{Binding Name}" />
+									<TextBlock
+										Grid.Column="1"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+										TextBlock.Text="{Binding Frame}" />
+									<TextBlock
+										Grid.Column="2"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+										TextBlock.Text="{Binding Cpu}" />
+									<TextBlock
+										Grid.Column="3"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+										TextBlock.Text="{Binding Gpu}" />
+								</Grid>
+							</Border>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</StackPanel>
+		</Border>
+	</DataTemplate>
+	<Style
+		x:Key="PcBenchmarkGameReadyActionButton"
+		BasedOn="{StaticResource SimpleRoundedBlueButtonStyle}"
+		TargetType="{x:Type Button}">
+		<Setter
+			Property="FrameworkElement.Height"
+			Value="30" />
+		<Style.Triggers>
+			<Trigger
+				Property="UIElement.IsEnabled"
+				Value="False">
+				<Setter
+					Property="UIElement.Opacity"
+					Value="0.45" />
+			</Trigger>
+		</Style.Triggers>
+	</Style>
+	<Style
+		x:Key="PcBenchmarkGameReadySecondaryActionButton"
+		BasedOn="{StaticResource PcBenchmarkGameReadyActionButton}"
+		TargetType="{x:Type Button}">
+		<Setter
+			Property="Control.Background"
+			Value="{x:Static ui:ThemeColors.darkComboColor}" />
+	</Style>
+</ResourceDictionary>

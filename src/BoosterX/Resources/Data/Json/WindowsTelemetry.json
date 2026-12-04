@@ -1,0 +1,4752 @@
+[
+  {
+    "Id": "e61b23ff-ca12-4fb0-93c9-d648d036455e",
+    "Name": "AutologgerSessionsOff",
+    "ControlledServices": ["DiagTrack"],
+    "WillBrake": [
+      "WBNetwork usage in Task Manager",
+      "WBInternetUsage"
+    ],
+    "IconPath": "Poll",
+    "Description": "AutologgerSessionsOffDesc",
+    "Category": "TELEMETRY_WINDOWS_DIAGNOSTICS",
+    "Level": 2,
+    "Arguments": [
+      "ADVANCED",
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF",
+      "TRUSTED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "BAT",
+        "Path": "",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "exit /b 0"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "@echo off\r\n\"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoLogo -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; try { $service=Get-Service | Where-Object { $_.Name -eq 'DiagTrack' }; if ($null -ne $service) { Set-Service -Name DiagTrack -StartupType Disabled; if ($service.Status -ne 'Stopped') { $service.Stop(); $service.WaitForStatus([System.ServiceProcess.ServiceControllerStatus]::Stopped, [TimeSpan]::FromSeconds(30)) } }; exit 0 } catch { Write-Error $_ -ErrorAction Continue; exit 1 }\"\r\nexit /b %errorlevel%"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\DiagTrack",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "2"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "4"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\DiagLog",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\Diagtrack-Listener",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\LwtNetLog",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\NetCore",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\RadioMgr",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\ReFSLog",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\UBPM",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\WdiContextLog",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\WiFiSession",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "93624ce3-3a24-5527-a009-7d5b2d504dfd",
+    "Name": "OptOutNet",
+    "IconPath": "DotNet",
+    "Description": "OptOutNetDesc",
+    "Category": "TELEMETRY_DEVTOOLS",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\Environment",
+        "Key": "DOTNET_CLI_TELEMETRY_OPTOUT",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "9d00bd63-89ff-5e7e-90de-7955a8c12893",
+    "Name": "OptOutPowerShell",
+    "IconPath": "Powershell",
+    "Description": "OptOutPowerShellDesc",
+    "Category": "TELEMETRY_DEVTOOLS",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\Environment",
+        "Key": "POWERSHELL_TELEMETRY_OPTOUT",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "2bff958e-5399-5d38-b09a-3a85a309b006",
+    "Name": "DevTelemetryOptOut",
+    "IconPath": "MicrosoftVisualStudioCode",
+    "Arguments": [
+      "LEVEL"
+    ],
+    "Level": 1,
+    "NoSupport": [ "CHECKVSCODE" ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "DEVTELEMETRYOPTOUT",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      },
+      {
+        "TweakType": "CHECK",
+        "Path": "DEVTELEMETRYOPTOUT",
+        "Key": "",
+        "Values": []
+      }
+    ],
+    "Category": "TELEMETRY_DEVTOOLS"
+  },
+  {
+    "Id": "a6f57986-dd0f-5296-9ac0-e625a423a9cf",
+    "Name": "VisualStudioTelemetry",
+    "IconPath": "MicrosoftVisualStudio",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "Level": 1,
+    "NoSupport": [
+      "CHECKVISUALSTUDIO"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\VisualStudio\\Telemetry",
+        "Key": "TurnOffOptIn",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ],
+    "Category": "TELEMETRY_DEVTOOLS"
+  },
+  {
+    "Id": "1af48ddd-d6a4-5ca5-8290-67d621e98b03",
+    "Name": "TelemetryServices",
+    "ControlledServices": [
+      "DiagTrack",
+      "diagsvc",
+      "dmwappushservice",
+      "diagnosticshub.standardcollector.service"
+    ],
+    "IconPath": "Cog",
+    "Description": "TelemetryServicesDesc",
+    "Category": "TELEMETRY_WINDOWS_DIAGNOSTICS",
+    "Level": 5,
+    "RamInMB": 10,
+    "RamUsageSources": {
+      "Services": [
+        "DiagTrack",
+        "diagsvc",
+        "dmwappushservice",
+        "diagnosticshub.standardcollector.service"
+      ],
+      "Processes": [
+        "CompatTelRunner",
+        "DeviceCensus",
+        "AggregatorHost",
+        "DiagnosticHub.StandardCollector.Service"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\DiagTrack",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "2"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "4"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\diagsvc",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "3"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "4"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\dmwappushservice",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "3"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "4"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\diagnosticshub.standardcollector.service",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "2"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "0fd90dc7-09fd-5d2a-bc54-aa6fd6c5a28b",
+    "Name": "WebCamTelemetry",
+    "IconPath": "Webcam",
+    "Description": "WebCamTelemetryDesc",
+    "Category": "TELEMETRY_SCHEDULED_TASKS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Device Information\\Device",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "8277dee5-3038-5c3f-8117-511f5d1b0e33",
+    "Name": "MicrosoftCompatibilityAppraiser",
+    "IconPath": "SemanticWeb",
+    "Description": "MicrosoftCompatibilityAppraiserDesc",
+    "Category": "TELEMETRY_SCHEDULED_TASKS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "CompatTelRunner",
+        "DeviceCensus"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser Exp",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\CompatTelRunner.exe",
+        "Key": "Debugger",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "C:\\Windows\\System32\\taskkill.exe /F /IM CompatTelRunner.exe"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "99e416f6-a894-560e-a190-03b9d882bc93",
+    "Name": "CEIPDataUpdater",
+    "IconPath": "ProgressUpload",
+    "Description": "CEIPDataUpdaterDesc",
+    "Category": "TELEMETRY_SCHEDULED_TASKS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "CompatTelRunner",
+        "wsqmcons"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Application Experience\\ProgramDataUpdater",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "5c587a42-a819-5fd2-8732-26e272769321",
+    "Name": "ApplicationImpactTelemetryAgent",
+    "IconPath": "IncognitoCircle",
+    "Description": "ApplicationImpactTelemetryAgentDesc",
+    "Category": "TELEMETRY_SCHEDULED_TASKS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "AITAgent",
+        "CompatTelRunner"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Application Experience\\AitAgent",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "74b4d278-5486-570f-a2b9-30e02a2057e7",
+    "Name": "AppsToImprovePerfReminder",
+    "IconPath": "Security",
+    "Description": "AppsToImprovePerfReminderDesc",
+    "Category": "TELEMETRY_SCHEDULED_TASKS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Application Experience\\StartupAppTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "308255a5-8617-53a6-8d54-b261f12e5dbe",
+    "Name": "CEIPTasks",
+    "IconPath": "HumanGreeting",
+    "Description": "CEIPTasksDesc",
+    "Category": "TELEMETRY_SCHEDULED_TASKS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "CompatTelRunner",
+        "wsqmcons"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "\\Microsoft\\Windows\\Autochk\\Proxy",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\BthSQM",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\KernelCeipTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "d1319c3a-8e63-514d-8af0-82d43997a33e",
+    "Name": "CEIPSQM",
+    "IconPath": "HumanGreeting",
+    "Description": "CEIPSQMDesc",
+    "Category": "TELEMETRY_WINDOWS_DIAGNOSTICS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Policies\\Microsoft\\SQMClient\\Windows",
+        "Key": "CEIPEnable",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\UnattendSettings\\SQMClient",
+        "Key": "CEIPEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "039c0d39-266d-5474-a43b-ad07abfaa213",
+    "Name": "ApplicationImpactTelemetry",
+    "IconPath": "ApplicationCogOutline",
+    "Description": "ApplicationImpactTelemetryDesc",
+    "Category": "TELEMETRY_WINDOWS_DIAGNOSTICS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "AITAgent",
+        "CompatTelRunner"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Policies\\Microsoft\\Windows\\AppCompat",
+        "Key": "AITEnable",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "7eebf902-fa5f-5829-97e9-a52be2644f34",
+    "Name": "DataCollectionPolicyTelemetry",
+    "IconPath": "FolderInformationOutline",
+    "Description": "DataCollectionPolicyTelemetryDesc",
+    "Category": "TELEMETRY_WINDOWS_DIAGNOSTICS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Diagnostics\\DiagTrack\\TestHooks",
+        "Key": "DisableAllUploads",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+        "Key": "AllowTelemetry",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+        "Key": "AllowTelemetry",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "Key": "AllowTelemetry",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+        "Key": "LimitEnhancedDiagnosticDataWindowsAnalytics",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "85f3ecb2-7969-5fb6-a78b-6718c1dbebeb",
+    "Name": "LicenseTelemetry",
+    "IconPath": "CardAccountDetailsOutline",
+    "Description": "LicenseTelemetryDesc",
+    "Category": "TELEMETRY_WINDOWS_DIAGNOSTICS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "LicenseManager",
+        "sppsvc"
+      ],
+      "Processes": [
+        "sppsvc"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "TRUSTED",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\CurrentVersion\\Software Protection Platform",
+        "Key": "NoGenTicket",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "9dc56c11-6873-5e60-81d4-63d73766d9b2",
+    "Name": "ErrorReporting",
+    "ControlledServices": [
+      "wersvc",
+      "wercplsupport"
+    ],
+    "IconPath": "FileDocumentAlert",
+    "Description": "ErrorReportingDesc",
+    "Category": "TELEMETRY_WINDOWS_DIAGNOSTICS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "wersvc",
+        "wercplsupport"
+      ],
+      "Processes": [
+        "WerFault",
+        "wermgr"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+        "Key": "Disabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+        "Key": "AutoApproveOSDumps",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+        "Key": "AutoApproveOSDumps",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Microsoft\\Windows\\Windows Error Reporting\\Consent",
+        "Key": "DefaultConsent",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "4"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Microsoft\\Windows\\Windows Error Reporting\\Consent",
+        "Key": "DefaultOverrideBehavior",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting\\Consent",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Microsoft\\Windows\\Windows Error Reporting",
+        "Key": "DontSendAdditionalData",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Microsoft\\Windows\\Windows Error Reporting",
+        "Key": "LoggingDisabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+        "Key": "LoggingDisabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\ErrorDetails\\EnableErrorDetailsUpdate",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Windows Error Reporting\\QueueReporting",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\wersvc",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "3"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "4"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\wercplsupport",
+        "Key": "Start",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "3"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "78224d8d-a104-53ee-80c8-741dfdc9f8e6",
+    "Name": "LocationAccess",
+    "IconPath": "MapMarkerOff",
+    "Description": "LocationAccessDesc",
+    "Category": "TELEMETRY_SYSTEM_PRIVACY",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "Key": "DisableWindowsLocationProvider",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "Key": "DisableLocationScripting",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "Key": "DisableLocation",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+        "Key": "SensorPermissionState",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+        "Key": "SensorPermissionState",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "2c2e1441-7984-5aa6-8344-1d7059ab30cf",
+    "Name": "TargetedAdsAndMarketing",
+    "IconPath": "AdvertisementsOff",
+    "Description": "TargetedAdsAndMarketingDesc",
+    "Category": "TELEMETRY_SYSTEM_PRIVACY",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "WillBrake": [
+      "WBYour Phone",
+      "WBPhoneLink"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+        "Key": "TailoredExperiencesWithDiagnosticDataEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "ContentDeliveryAllowed",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContentEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SilentInstalledAppsEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-310093Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-314559Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-280815Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-314563Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-280810Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-280811Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-338387Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-202914Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-338388Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SoftLandingEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-338389Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-338393Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-353694Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SubscribedContent-353696Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "RemediationRequired",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "Key": "DisableSoftLanding",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "Key": "DisableWindowsConsumerFeatures",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "3755236f-8b18-5bea-aa94-49bd34e3ae71",
+    "Name": "CloudSync",
+    "IconPath": "CloudSync",
+    "Description": "CloudSyncDesc",
+    "Category": "TELEMETRY_SYSTEM_PRIVACY",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableSyncOnPaidNetwork",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SettingSync",
+        "Key": "SyncPolicy",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 5
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableApplicationSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableApplicationSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableAppSyncSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableAppSyncSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableCredentialsSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableCredentialsSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Credentials",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableDesktopThemeSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableDesktopThemeSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisablePersonalizationSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisablePersonalizationSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableStartLayoutSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableStartLayoutSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableWebBrowserSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableWebBrowserSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableWindowsSettingSync",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 2
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\SettingSync",
+        "Key": "DisableWindowsSettingSyncUserOverride",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Language",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "72eab959-ee43-55a8-9bd5-63b528acc1fa",
+    "Name": "OptOutWindowsPrivacyConsent",
+    "IconPath": "AlphaXBoxOutline",
+    "Description": "OptOutWindowsPrivacyConsentDesc",
+    "Category": "TELEMETRY_SYSTEM_PRIVACY",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Personalization\\Settings",
+        "Key": "AcceptedPrivacyPolicy",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": 1
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      }
+    ]
+  },
+  //{
+  //  "Name": "GamingCopilot",
+  //  "IconPath": "RobotDeadOutline",
+  //  "Description": "GamingCopilotDesc",
+  //  "Category": "TELEMETRY_SYSTEM_PRIVACY",
+  //  "Level": 1,
+  //  "Arguments": [
+  //    "LEVEL",
+  //    "VISIBLETWEAKS"
+  //  ],
+  //  "NoSupport": [
+  //    "W10"
+  //  ],
+  //  "Type": "DOUBLE",
+  //  "Tweaks": [
+  //    {
+  //      "TweakType": "REG",
+  //      "Path": "HKLM\\SOFTWARE\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Microsoft.Xbox.GamingAI.Companion.Host.GamingCompanionHostOptions",
+  //      "ValueFormat": "HEX",
+  //      "Key": "ActivationType",
+  //      "Values": [
+  //        {
+  //          "ValueTypes": [
+  //            "BEST",
+  //            "OFF"
+  //          ],
+  //          "Value": "ffffffff"
+  //        },
+  //        {
+  //          "ValueTypes": [
+  //            "DEFAULT",
+  //            "ON"
+  //          ],
+  //          "Value": "Null"
+  //        }
+  //      ]
+  //    },
+  //    {
+  //      "TweakType": "REG_SZ",
+  //      "Path": "HKLM\\SOFTWARE\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Microsoft.Xbox.GamingAI.Companion.Host.GamingCompanionHostOptions",
+  //      "Key": "Server",
+  //      "Values": [
+  //        {
+  //          "ValueTypes": [
+  //            "BEST",
+  //            "OFF"
+  //          ],
+  //          "Value": ""
+  //        },
+  //        {
+  //          "ValueTypes": [
+  //            "DEFAULT",
+  //            "ON"
+  //          ],
+  //          "Value": "Null"
+  //        }
+  //      ]
+  //    }
+  //  ]
+  //},
+  {
+    "Id": "63d3913c-6223-5418-8dce-8fb6c7f419d2",
+    "Name": "WindowsFeedback",
+    "IconPath": "CommentQuote",
+    "Description": "WindowsFeedbackDesc",
+    "Category": "TELEMETRY_SCHEDULED_TASKS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Feedback\\Siuf\\DmClient",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Siuf\\Rules",
+        "Key": "NumberOfSIUFInPeriod",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 0
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Siuf\\Rules",
+        "Key": "PeriodInNanoSeconds",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection",
+        "Key": "DoNotShowFeedbackNotifications",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+        "Key": "DoNotShowFeedbackNotifications",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "5af41516-6615-5a72-9194-6eb4af6c3392",
+    "Name": "Sensors",
+    "IconPath": "Leak",
+    "Description": "SensorsDesc",
+    "Category": "TELEMETRY_SYSTEM_PRIVACY",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "SensorService",
+        "SensrSvc",
+        "SensorDataService"
+      ],
+      "Processes": []
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors",
+        "Key": "DisableSensors",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "20703217-c7b9-5d36-834e-218cc2b07764",
+    "Name": "InventoryCollector",
+    "IconPath": "Memory",
+    "Description": "InventoryCollectorDesc",
+    "Category": "TELEMETRY_WINDOWS_DIAGNOSTICS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "CompatTelRunner",
+        "DeviceCensus",
+        "InventoryAgent"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "Key": "DisableInventory",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": 1
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "\\Microsoft\\Windows\\Device Information\\Device",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "\\Microsoft\\Windows\\Device Information\\Device User",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "3a9620ef-a077-586f-8b41-65065ee2cc98",
+    "Name": "DenyAppAccessToLocation",
+    "ControlledServices": [
+      "lfsvc"
+    ],
+    "IconPath": "CrosshairsGps",
+    "Description": "DenyAppAccessToLocationDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "lfsvc"
+      ],
+      "Processes": [
+        "LocationNotificationWindows"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\lfsvc\\Service\\Configuration",
+        "Key": "Status",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessLocation",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "1af0bb3c-9f03-5cfb-b9ce-fb4d3db6e828",
+    "Name": "DenyAppAccessToLocation",
+    "ControlledServices": [
+      "lfsvc"
+    ],
+    "IconPath": "CrosshairsGps",
+    "Description": "DenyAppAccessToLocationDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "lfsvc"
+      ],
+      "Processes": [
+        "LocationNotificationWindows"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\lfsvc\\Service\\Configuration",
+        "Key": "Status",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessLocation",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{E6AD100E-5F4E-44CD-BE0F-2265D88D14F5}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "e32a58d0-549b-5df6-b776-36e1901f1c31",
+    "Name": "DenyAppAccessToAccountInfoNameAndPicture",
+    "IconPath": "CardAccountDetailsOutline",
+    "Description": "DenyAppAccessToAccountInfoNameAndPictureDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userAccountInformation",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessAccountInfo",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "e5191a0d-dc76-586d-b486-bbe313cdd87e",
+    "Name": "DenyAppAccessToAccountInfoNameAndPicture",
+    "IconPath": "CardAccountDetailsOutline",
+    "Description": "DenyAppAccessToAccountInfoNameAndPictureDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{C1D23ACC-752B-43E5-8448-8D0E519CD6D6}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessAccountInfo",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "ee4fb0db-4b62-5658-8866-1745f6352cde",
+    "Name": "DenyAppAccessToMotionData",
+    "IconPath": "Transition",
+    "Description": "DenyAppAccessToMotionDataDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\activity",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessMotion",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "e2ebe5e5-df85-55da-b3c5-9f570a69177f",
+    "Name": "DenyAppAccessToPhone",
+    "IconPath": "CellphoneCog",
+    "Description": "DenyAppAccessToPhoneDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessPhone",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "ceaefa49-8561-5f89-bf0b-300027e88178",
+    "Name": "DenyAppAccessToTrustedDevices",
+    "IconPath": "Deskphone",
+    "Description": "DenyAppAccessToTrustedDevicesDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessTrustedDevices",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "e41a213c-ffe2-5818-a92a-0ac40dddb81c",
+    "Name": "DenyAppSyncWithDevices",
+    "IconPath": "CellphoneNfc",
+    "Description": "DenyAppSyncWithDevicesDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsSyncWithDevices",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "82681b85-0e3c-5d63-ad6a-03c6262414e3",
+    "Name": "AppsShareAndSyncNonExplicitlyPairedWirelessDevicesOveruPnP",
+    "IconPath": "KeyWireless",
+    "Description": "AppsShareAndSyncNonExplicitlyPairedWirelessDevicesOveruPnPDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\LooselyCoupled",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "7324acb2-01ea-5a9c-a786-76ae22b20e5c",
+    "Name": "DenyAppAccessToDiagnosticsInfoAboutYourOtherApps",
+    "IconPath": "OpenInApp",
+    "Description": "DenyAppAccessToDiagnosticsInfoAboutYourOtherAppsDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appDiagnostics",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsGetDiagnosticInfo",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "06de2496-54dd-56b1-82c8-f26eb4214472",
+    "Name": "DenyAppAccessToDiagnosticsInfoAboutYourOtherApps",
+    "IconPath": "OpenInApp",
+    "Description": "DenyAppAccessToDiagnosticsInfoAboutYourOtherAppsDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsGetDiagnosticInfo",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{2297E4E2-5DBE-466D-A12B-0F8286F0D9CA}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "33d61237-23bf-5465-b51d-dc9f4109757c",
+    "Name": "DenyAppAccessToContacts",
+    "IconPath": "CardAccountPhoneOutline",
+    "Description": "DenyAppAccessToContactsDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\contacts",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessContacts",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "33a92cd7-6058-5bae-8f7f-cb88998d2120",
+    "Name": "DenyAppAccessToContacts",
+    "IconPath": "CardAccountPhoneOutline",
+    "Description": "DenyAppAccessToContactsDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessContacts",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{7D7E8402-7C54-4821-A34E-AEEFD62DED93}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "106de710-4b39-5e95-8d92-ae8a8d07a73e",
+    "Name": "DenyAppAccessToCalendar",
+    "IconPath": "CalendarMonth",
+    "Description": "DenyAppAccessToCalendarDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\appointments",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessCalendar",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "cc528c5e-8bdd-5b0f-9a8d-2eef4990b683",
+    "Name": "DenyAppAccessToCalendar",
+    "IconPath": "CalendarMonth",
+    "Description": "DenyAppAccessToCalendarDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{D89823BA-7180-4B81-B50C-7E471E6121A3}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessCalendar",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "5f02e223-fb4e-57b1-b08a-f82dbe4de214",
+    "Name": "DenyAppAccessToCallHistory",
+    "IconPath": "PhoneHangup",
+    "Description": "DenyAppAccessToCallHistoryDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\phoneCallHistory",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessCallHistory",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "b3acfc3e-de83-54d7-8803-6987f7a49d08",
+    "Name": "DenyAppAccessToCallHistory",
+    "IconPath": "PhoneHangup",
+    "Description": "DenyAppAccessToCallHistoryDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{8BC668CF-7728-45BD-93F8-CF2B3B41D7AB}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessCallHistory",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "482655b9-5776-5568-8657-b24682c247dc",
+    "Name": "DenyAppAccessToEmail",
+    "IconPath": "EmailMultipleOutline",
+    "Description": "DenyAppAccessToEmailDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\email",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessEmail",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "87ff3f92-e023-5f0e-ab4c-b3e3c26f3d11",
+    "Name": "DenyAppAccessToEmail",
+    "IconPath": "EmailMultipleOutline",
+    "Description": "DenyAppAccessToEmailDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{9231CB4C-BF57-4AF3-8C55-FDA7BFCC04C5}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessEmail",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "4b71492d-eaab-5871-8d96-264609e50223",
+    "Name": "DenyAppAccessToTasks",
+    "IconPath": "CalendarCheck",
+    "Description": "DenyAppAccessToTasksDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userDataTasks",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessTasks",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "183e6e46-054c-5965-b683-3d4090343e4b",
+    "Name": "DenyAppAccessToTasks",
+    "IconPath": "CalendarCheck",
+    "Description": "DenyAppAccessToTasksDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessTasks",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{E390DF20-07DF-446D-B962-F5C953062741}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "8f4a42da-1e4a-5be9-81cc-0b0e4c02dd87",
+    "Name": "DenyAppAccessToMessaging",
+    "IconPath": "MessageBulleted",
+    "Description": "DenyAppAccessToMessagingDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\chat",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessMessaging",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "831a4a9e-878c-5663-97cf-9d07b9874ac6",
+    "Name": "DenyAppAccessToMessaging",
+    "IconPath": "MessageBulleted",
+    "Description": "DenyAppAccessToMessagingDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{992AFA70-6F47-4148-B3E9-3003349C1548}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{21157C1F-2651-4CC1-90CA-1F28B02263F6}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessMessaging",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "021bff48-b6c0-509b-a2de-aff805f9d995",
+    "Name": "DenyAppAccessToRadios",
+    "IconPath": "Radio",
+    "Description": "DenyAppAccessToRadiosDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILD_18362"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\radios",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessRadios",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "2a60c3cb-f372-5c53-b5c8-e0a361eb9807",
+    "Name": "DenyAppAccessToRadios",
+    "IconPath": "Radio",
+    "Description": "DenyAppAccessToRadiosDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_18361"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeviceAccess\\Global\\{A8804298-2D5F-42E3-9531-9C8C39EB29CE}",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsAccessRadios",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "5daf969a-0f55-546e-9c9c-cdfeae5ca44f",
+    "Name": "DenyAppAccessToBluetoothDevices",
+    "IconPath": "MouseBluetooth",
+    "Description": "DenyAppAccessToBluetoothDevicesDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\bluetoothSync",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "ee7bd18a-9cfd-5b6b-a871-f842cc828786",
+    "Name": "DenyAppAccessToDocumentFolder",
+    "IconPath": "FileDocumentOutline",
+    "Description": "DenyAppAccessToDocumentFolderDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\documentsLibrary",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "6257a417-780d-55ee-a49c-b633f5812096",
+    "Name": "DenyAppAccessToPicturesFolder",
+    "IconPath": "ImageArea",
+    "Description": "DenyAppAccessToPicturesFolderDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\picturesLibrary",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "5d0ca760-ed52-5a04-b8f1-28743ab79018",
+    "Name": "DenyAppAccessToVideosFolder",
+    "IconPath": "Multimedia",
+    "Description": "DenyAppAccessToVideosFolderDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\videosLibrary",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "79ba78c2-d1ca-56dd-9823-a129626d3f55",
+    "Name": "DenyAppAccessToOtherFilesystem",
+    "IconPath": "FileTableBoxMultipleOutline",
+    "Description": "DenyAppAccessToOtherFilesystemDesc",
+    "Category": "TELEMETRY_APP_PERMISSIONS",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\broadFileSystemAccess",
+        "Key": "Value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Allow"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "Deny"
+          }
+        ]
+      }
+    ]
+  }
+]

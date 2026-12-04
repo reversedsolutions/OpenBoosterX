@@ -1,0 +1,262 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="clr-namespace:Markdig.Wpf;assembly=Markdig.Wpf">
+	<system:Double
+		x:Key="TweaXChatMessageMaxWidth" xmlns:system="clr-namespace:System;assembly=mscorlib">680</system:Double>
+	<sys:Double
+		x:Key="TweaXUserMessageMaxWidth">560</sys:Double>
+	<Thickness
+		x:Key="TweaXChatMessageMargin">0,10,0,10</Thickness>
+	<Thickness
+		x:Key="TweaXChatMessagePadding">18,13,18,13</Thickness>
+	<CornerRadius
+		x:Key="TweaXChatMessageCornerRadius">16</CornerRadius>
+	<Style
+		x:Key="{x:Static md:Styles.DocumentStyleKey}"
+		TargetType="{x:Type FlowDocument}">
+		<Setter
+			Property="FlowDocument.FontFamily"
+			Value="{DynamicResource GlobalFontFamily}" />
+		<Setter
+			Property="FlowDocument.PagePadding"
+			Value="0" />
+		<Setter
+			Property="FlowDocument.ColumnWidth"
+			Value="Auto" />
+		<Setter
+			Property="FlowDocument.TextAlignment"
+			Value="Left" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.ParagraphStyleKey}"
+		TargetType="{x:Type Paragraph}">
+		<Setter
+			Property="Block.Margin"
+			Value="0,0,0,8" />
+		<Setter
+			Property="Block.LineHeight"
+			Value="24" />
+	</Style>
+	<Style
+		x:Key="{x:Type List}"
+		TargetType="{x:Type List}">
+		<Setter
+			Property="Block.Margin"
+			Value="25,0,0,0" />
+		<Setter
+			Property="Block.Padding"
+			Value="0,0,0,0" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.CodeBlockStyleKey}"
+		TargetType="{x:Type Paragraph}">
+		<Setter
+			Property="TextElement.Background"
+			Value="#FF050814" />
+		<Setter
+			Property="Block.Margin"
+			Value="0,6,0,8" />
+		<Setter
+			Property="Block.Padding"
+			Value="10,8" />
+		<Setter
+			Property="TextElement.FontFamily"
+			Value="{DynamicResource GlobalFontFamily}" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.CodeStyleKey}"
+		TargetType="{x:Type Run}">
+		<Setter
+			Property="TextElement.Background"
+			Value="#FF050814" />
+		<Setter
+			Property="TextElement.FontFamily"
+			Value="{DynamicResource GlobalFontFamily}" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.Heading1StyleKey}"
+		TargetType="{x:Type Paragraph}">
+		<Setter
+			Property="TextElement.FontSize"
+			Value="26" />
+		<Setter
+			Property="Block.Margin"
+			Value="0,8,0,6" />
+		<Setter
+			Property="TextElement.Foreground"
+			Value="#FFFFFFFF" />
+		<Setter
+			Property="TextElement.FontWeight"
+			Value="Bold" />
+		<Setter
+			Property="TextElement.FontFamily"
+			Value="{DynamicResource GlobalFontFamily}" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.Heading2StyleKey}"
+		BasedOn="{StaticResource {x:Static md:Styles.Heading1StyleKey}}"
+		TargetType="{x:Type Paragraph}">
+		<Setter
+			Property="TextElement.FontSize"
+			Value="22" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.Heading3StyleKey}"
+		BasedOn="{StaticResource {x:Static md:Styles.Heading2StyleKey}}"
+		TargetType="{x:Type Paragraph}">
+		<Setter
+			Property="TextElement.FontSize"
+			Value="18" />
+		<Setter
+			Property="Block.Margin"
+			Value="0,8,0,4" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.Heading4StyleKey}"
+		BasedOn="{StaticResource {x:Static md:Styles.Heading3StyleKey}}"
+		TargetType="{x:Type Paragraph}">
+		<Setter
+			Property="TextElement.FontSize"
+			Value="16" />
+		<Setter
+			Property="TextElement.FontWeight"
+			Value="Light" />
+		<Setter
+			Property="Paragraph.TextDecorations"
+			Value="Underline" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.Heading5StyleKey}"
+		TargetType="{x:Type Paragraph}" />
+	<Style
+		x:Key="{x:Static md:Styles.Heading6StyleKey}"
+		TargetType="{x:Type Paragraph}" />
+	<Style
+		x:Key="{x:Static md:Styles.HyperlinkStyleKey}"
+		TargetType="{x:Type Hyperlink}" />
+	<Style
+		x:Key="{x:Static md:Styles.ImageStyleKey}"
+		TargetType="{x:Type Image}">
+		<Setter
+			Property="FrameworkElement.MaxHeight"
+			Value="{Binding Path=Source.(BitmapSource.PixelHeight), RelativeSource={RelativeSource Self}}" />
+		<Setter
+			Property="FrameworkElement.MaxWidth"
+			Value="{Binding Path=Source.(BitmapSource.PixelWidth), RelativeSource={RelativeSource Self}}" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.QuoteBlockStyleKey}"
+		TargetType="{x:Type Section}">
+		<Setter
+			Property="Block.BorderBrush"
+			Value="#FFD3D3D3" />
+		<Setter
+			Property="Block.BorderThickness"
+			Value="2,0,0,0" />
+		<Setter
+			Property="TextElement.Foreground"
+			Value="#FF808080" />
+		<Setter
+			Property="Block.Padding"
+			Value="16,0,0,0" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.TableStyleKey}"
+		TargetType="{x:Type Table}">
+		<Setter
+			Property="Block.BorderBrush"
+			Value="#FF000000" />
+		<Setter
+			Property="Block.BorderThickness"
+			Value="0,0,1,1" />
+		<Setter
+			Property="Table.CellSpacing"
+			Value="0" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.TableCellStyleKey}"
+		TargetType="{x:Type TableCell}">
+		<Setter
+			Property="TableCell.BorderBrush"
+			Value="#FF000000" />
+		<Setter
+			Property="TableCell.BorderThickness"
+			Value="1,1,0,0" />
+		<Setter
+			Property="TableCell.Padding"
+			Value="6,4" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.TableHeaderStyleKey}"
+		TargetType="{x:Type TableRow}">
+		<Setter
+			Property="TextElement.FontWeight"
+			Value="Bold" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.TaskListStyleKey}"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="FrameworkElement.Margin"
+			Value="0,0,0,-2" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.ThematicBreakStyleKey}"
+		TargetType="{x:Type Line}">
+		<Setter
+			Property="Shape.Stretch"
+			Value="Fill" />
+		<Setter
+			Property="Shape.Stroke"
+			Value="#FF000000" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.SubscriptStyleKey}"
+		TargetType="{x:Type Span}">
+		<Setter
+			Property="Typography.Variants"
+			Value="Subscript" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.SuperscriptStyleKey}"
+		TargetType="{x:Type Span}">
+		<Setter
+			Property="Typography.Variants"
+			Value="Superscript" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.StrikeThroughStyleKey}"
+		TargetType="{x:Type Span}">
+		<Setter
+			Property="TextBlock.TextDecorations"
+			Value="Strikethrough" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.InsertedStyleKey}"
+		TargetType="{x:Type Span}">
+		<Setter
+			Property="TextBlock.TextDecorations"
+			Value="Underline" />
+	</Style>
+	<Style
+		x:Key="{x:Static md:Styles.MarkedStyleKey}"
+		TargetType="{x:Type Span}">
+		<Setter
+			Property="TextElement.Background"
+			Value="#FFFFFF00" />
+	</Style>
+	<Style
+		x:Key="{x:Type md:MarkdownViewer}"
+		TargetType="{x:Type md:MarkdownViewer}">
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type md:MarkdownViewer}">
+					<FlowDocumentScrollViewer
+						FlowDocumentScrollViewer.Document="{TemplateBinding md:MarkdownViewer.Document}"
+						HorizontalScrollBarVisibility="Disabled"
+						VerticalScrollBarVisibility="Disabled" />
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+</ResourceDictionary>

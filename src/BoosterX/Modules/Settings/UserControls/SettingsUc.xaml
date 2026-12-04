@@ -1,0 +1,184 @@
+<UserControl
+	x:Class="BoosterX.Modules.Settings.UserControls.SettingsUc" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid
+		FrameworkElement.Margin="0,0,0,5">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="auto" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0">
+			<Border
+				Tag="BoosterXLinkHighlight"
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.Margin="15">
+				<Grid
+					FrameworkElement.VerticalAlignment="Center">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid
+						Row="0"
+						Column="0"
+						FrameworkElement.HorizontalAlignment="Left">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+						</Grid.ColumnDefinitions>
+						<mi:MaterialIcon
+							Grid.Column="0"
+							FrameworkElement.Width="23"
+							FrameworkElement.Height="23"
+							FrameworkElement.Margin="0,0,5,0"
+							Control.Foreground="#FFFFFFFF"
+							RenderOptions.BitmapScalingMode="Fant"
+							Kind="{Binding Icon}" />
+						<CheckBox
+							Name="NameCheckBox"
+							Grid.Column="1"
+							RenderOptions.BitmapScalingMode="Fant"
+							FrameworkElement.Style="{DynamicResource EmptyTweaksToggleStyle}" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="5,0,15,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							IsHitTestVisible="False"
+							TextBlock.TextTrimming="CharacterEllipsis"
+							TextBlock.Text="{Binding Name}" />
+						<Image
+							Grid.Column="2"
+							FrameworkElement.Height="20"
+							FrameworkElement.Margin="10,0,0,0"
+							Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images\ProLabel.png"
+							UIElement.Visibility="{Binding ProVisibility}" />
+					</Grid>
+					<TextBlock
+						Grid.Row="0"
+						Grid.Column="1"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="15"
+						TextBlock.FontWeight="Medium"
+						TextAlignment="Right"
+						TextBlock.Foreground="{Binding StatusForeground}"
+						Opacity="{Binding StatusOpacity}"
+						TextBlock.Text="{Binding StatusText}" />
+					<CheckBox
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						ContentControl.Content="{Binding ToggleText}"
+						UIElement.IsEnabled="{Binding IsPolicyEnabled}"
+						IsChecked="{Binding IsToggleChecked, Mode=TwoWay}"
+						FrameworkElement.Style="{Binding CheckBoxStyle}"
+						UIElement.Visibility="{Binding ToggleVisibility}" />
+					<ComboBox
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.MinWidth="180"
+						FrameworkElement.Margin="10,0,0,0"
+						DisplayMemberPath="Name"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+						UIElement.IsEnabled="{Binding IsPolicyEnabled}"
+						ItemsControl.ItemsSource="{Binding Options}"
+						SelectedItem="{Binding SelectedOption, Mode=TwoWay}"
+						UIElement.Visibility="{Binding SelectionVisibility, FallbackValue=Collapsed}" />
+					<Button
+						Name="ActionButton"
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Style="{DynamicResource RoundedBlueOutlineButtonStyle}"
+						ButtonBase.Command="{Binding ActionCommand}"
+						UIElement.IsEnabled="{Binding IsActionEnabled}"
+						UIElement.Visibility="{Binding ActionVisibility}">
+						<StackPanel
+							FrameworkElement.Margin="10,0,10,0"
+							Orientation="Horizontal">
+							<mi:MaterialIcon
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.Margin="0,0,8,0"
+								Control.Foreground="#FFFFFFFF"
+								RenderOptions.BitmapScalingMode="Fant"
+								Kind="{Binding ActionIcon}" />
+							<TextBlock
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="Medium"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{Binding ActionText}" />
+						</StackPanel>
+					</Button>
+					<StackPanel
+						Grid.Row="2"
+						Grid.Column="0"
+						Grid.ColumnSpan="3"
+						FrameworkElement.Margin="0,5,0,0"
+						Opacity="0"
+						UIElement.Visibility="Collapsed">
+						<TextBlock
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFDDDDDD"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding Description}" />
+						<FrameworkElement.Style>
+							<Style
+								BasedOn="{StaticResource SmoothCollapsibleStackPanelBaseStyle}"
+								TargetType="{x:Type StackPanel}">
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+										<Setter
+											Property="ui:CurrentAnimationHelper.IsExpanded"
+											Value="True" />
+									</DataTrigger>
+									<DataTrigger
+										Value="Visible"
+										Binding="{Binding ElementName=ActionButton, Path=Visibility}">
+										<Setter
+											Property="UIElement.Opacity"
+											Value="1" />
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Visible" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</StackPanel>
+				</Grid>
+			</StackPanel>
+		</Grid>
+	</Grid>
+</UserControl>

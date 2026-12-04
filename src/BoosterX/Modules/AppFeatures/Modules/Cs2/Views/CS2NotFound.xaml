@@ -1,0 +1,25 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.Cs2.Views.CS2NotFound" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="CS2NotFound">
+	<StackPanel
+		Orientation="Horizontal">
+		<mi:MaterialIcon
+			FrameworkElement.Width="40"
+			FrameworkElement.Height="40"
+			FrameworkElement.Margin="0,0,10,0"
+			Control.Foreground="#FFFFFFFF"
+			Kind="AlertCircleOutline"
+			RenderOptions.BitmapScalingMode="Fant" />
+		<TextBlock
+			Grid.Row="0"
+			Grid.Column="0"
+			FrameworkElement.Margin="10,5,0,0"
+			FrameworkElement.HorizontalAlignment="Center"
+			FrameworkElement.VerticalAlignment="Center"
+			TextBlock.FontSize="30"
+			TextBlock.FontWeight="SemiBold"
+			TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+			TextBlock.Text="{DynamicResource CS2NotFound}"
+			TextAlignment="Left" />
+	</StackPanel>
+</Page>

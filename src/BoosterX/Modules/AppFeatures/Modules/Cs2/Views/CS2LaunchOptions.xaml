@@ -1,0 +1,91 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.Cs2.Views.CS2LaunchOptions" xmlns:usercontrols="clr-namespace:BoosterX.Modules.AppFeatures.Modules.Cs2.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="CS2LaunchOptions">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<StackPanel
+			Grid.Row="0"
+			Orientation="Horizontal">
+			<TextBlock
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.Style="{DynamicResource SectionTitleTextStyle}"
+				TextBlock.Text="{DynamicResource LaunchOptions}" />
+			<TextBlock
+				FrameworkElement.Margin="10,0,5,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="18"
+				TextBlock.FontWeight="Regular"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource Profile}"
+				TextBlock.TextTrimming="CharacterEllipsis" />
+			<ComboBox
+				FrameworkElement.Height="26"
+				ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+				FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+				ItemsControl.ItemsSource="{Binding Profiles}"
+				SelectedValue="{Binding SelectedProfile, Mode=TwoWay}"
+				SelectionChanged="OnSelectionChanged">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<TextBlock
+							FrameworkElement.Margin="0,0,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.TextTrimming="CharacterEllipsis"
+							TextBlock.Text="{Binding FullName}" />
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ComboBox>
+		</StackPanel>
+		<TextBox
+			Name="LaunchOptionsText"
+			Grid.Row="1"
+			Grid.Column="0"
+			FrameworkElement.Margin="5"
+			Control.Padding="8,5,8,5"
+			FrameworkElement.VerticalAlignment="Center"
+			Control.HorizontalContentAlignment="Center"
+			Control.VerticalContentAlignment="Center"
+			Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+			CaretBrush="#FFFFFFFF"
+			Control.FontSize="16"
+			Control.FontWeight="Medium"
+			Control.Foreground="#FFFFFFFF"
+			Control.Template="{StaticResource TextBoxBaseControlTemplateForLauchOptions}"
+			TextAlignment="Left"
+			TextWrapping="Wrap"
+			TextBox.Text="{Binding CSGOLaunchOptions, Mode=TwoWay}" />
+		<ScrollViewer
+			Name="ScrollViewerMain"
+			Grid.Row="2"
+			FrameworkElement.Margin="0,10,0,0"
+			FrameworkElement.VerticalAlignment="Top"
+			Control.VerticalContentAlignment="Top"
+			ScrollViewer.VerticalScrollBarVisibility="Auto">
+			<ItemsControl
+				Name="CSGOLaunchOptions">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<usercontrols:CsgoLaunchOptsUc
+							DataContext="{Binding}" />
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+	</Grid>
+</Page>

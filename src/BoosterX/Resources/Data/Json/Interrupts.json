@@ -1,0 +1,37 @@
+[
+  {
+    "Id": "a762c801-54fc-5310-8e0d-91e9e3185a0c",
+    "Name": "LockInterruptRouting",
+    "IconPath": "FormatLineStyle",
+    "Arguments": [
+      "PRO"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+        "Key": "InterruptSteeringFlags",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "NoSupport": [
+      "W10"
+    ]
+  }
+]

@@ -1,0 +1,3005 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.InternetTest.UserControls.InternetTestUc" xmlns:usercontrols="clr-namespace:BoosterX.Modules.AppFeatures.Modules.InternetTest.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0"
+			Column="0"
+			FrameworkElement.Margin="0,0,0,10">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<Grid
+				FrameworkElement.Margin="6.5"
+				FrameworkElement.HorizontalAlignment="Stretch"
+				FrameworkElement.VerticalAlignment="Center">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+				</Grid.ColumnDefinitions>
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+				</Grid.RowDefinitions>
+				<Grid
+					Column="0"
+					FrameworkElement.Margin="0,0,5,0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<Border
+						Grid.Column="0"
+						Grid.ColumnSpan="3"
+						Border.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						CornerRadius="14"
+						Opacity="1" />
+					<mi:MaterialIcon
+						Grid.Column="0"
+						FrameworkElement.Width="20"
+						FrameworkElement.Margin="10,0,5,0"
+						Control.Foreground="#FFFFFFFF"
+						Kind="Rename" />
+					<TextBox
+						Name="NameTB"
+						Grid.Column="1"
+						FrameworkElement.Margin="5,0,5,0"
+						FrameworkElement.VerticalAlignment="Center"
+						ui:DependencyObjectHelper.Enabled="True"
+						Control.Background="#00FFFFFF"
+						CaretBrush="#FFFFFFFF"
+						Cursor="IBeam"
+						Control.FontSize="16"
+						Control.FontWeight="Regular"
+						Control.Foreground="#FFFFFFFF"
+						Control.Template="{StaticResource TextBoxTranparentControlTemplate}"
+						TextAlignment="Left"
+						TextBox.Text="{Binding Name, Mode=TwoWay}"
+						PreviewTextInput="NameTB_PreviewTextInput" />
+					<StackPanel
+						Grid.Column="2"
+						FrameworkElement.Margin="5,0,10,0"
+						FrameworkElement.VerticalAlignment="Center">
+						<Button
+							Name="OKButton"
+							FrameworkElement.Height="0"
+							UIElement.ClipToBounds="True"
+							ContentControl.Content="OK"
+							Cursor="IBeam"
+							Opacity="0"
+							FrameworkElement.Style="{StaticResource MediumRoundedButtonBlue}"
+							UIElement.Visibility="Collapsed"
+							ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=NameTB, Path=IsFocused}"
+							ButtonBase.Command="{Binding Rename}" />
+					</StackPanel>
+				</Grid>
+				<ComboBox
+					Grid.Column="1"
+					Control.FontSize="16"
+					ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+					ItemsControl.ItemsSource="{Binding Servers}"
+					SelectedItem="{Binding ChoosenServer}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="20"
+									FrameworkElement.Height="20"
+									FrameworkElement.Margin="0,0,5,0"
+									RenderOptions.BitmapScalingMode="Fant"
+									Image.Source="{Binding Icon}" />
+								<TextBlock
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{Binding City}" />
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FF808080"
+									TextBlock.Text="{Binding Ping}" />
+							</StackPanel>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+					<FrameworkElement.Style>
+						<Style
+							BasedOn="{StaticResource GameComboBoxStyle}"
+							TargetType="{x:Type ComboBox}" />
+					</FrameworkElement.Style>
+				</ComboBox>
+				<ComboBox
+					Grid.Column="2"
+					FrameworkElement.MaxWidth="180"
+					FrameworkElement.Margin="5,0,0,0"
+					Control.FontSize="16"
+					Control.FontWeight="Medium"
+					Control.Foreground="#FFFFFFFF"
+					ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+					ItemsControl.ItemsSource="{Binding TestingTickrates}"
+					SelectedItem="{Binding ChoosenTickrate}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="20"
+									FrameworkElement.Height="20"
+									FrameworkElement.Margin="0,0,5,0"
+									RenderOptions.BitmapScalingMode="Fant"
+									Image.Source="{Binding Icon}" />
+								<TextBlock
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{Binding Name}" />
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FF808080"
+									TextBlock.Text="{Binding TickName}" />
+							</StackPanel>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+					<FrameworkElement.Style>
+						<Style
+							BasedOn="{StaticResource GameComboBoxStyle}"
+							TargetType="{x:Type ComboBox}" />
+					</FrameworkElement.Style>
+				</ComboBox>
+				<Button
+					Grid.Column="3"
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="5,0,0,0"
+					FrameworkElement.HorizontalAlignment="Right"
+					Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					ButtonBase.Command="{Binding Restart}">
+					<ContentControl.Content>
+						<StackPanel
+							FrameworkElement.Margin="10,0,10,0"
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource RefreshIcon}" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource Restart}" />
+						</StackPanel>
+					</ContentControl.Content>
+				</Button>
+				<Grid
+					Row="1"
+					Column="0"
+					ColumnSpan="6"
+					FrameworkElement.Margin="10,5,10,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					UIElement.Visibility="Collapsed">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition />
+						<ColumnDefinition />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition />
+						<RowDefinition />
+						<RowDefinition />
+						<RowDefinition />
+						<RowDefinition />
+					</Grid.RowDefinitions>
+					<StackPanel
+						Grid.Row="0"
+						Grid.Column="0"
+						Orientation="Horizontal">
+						<TextBlock
+							FrameworkElement.Margin="0,0,10,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Medium"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource IT_ATime}" />
+						<TextBox
+							FrameworkElement.Margin="0,0,15,0"
+							Control.Padding="5,2,5,2"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							Control.VerticalContentAlignment="Center"
+							ui:DependencyObjectHelper.Enabled="True"
+							Control.FontSize="16"
+							Control.FontWeight="Medium"
+							Control.Foreground="#FFFFFFFF"
+							IsReadOnly="True"
+							Control.Template="{DynamicResource ComboColoredTextBoxTemplate}"
+							TextAlignment="Left"
+							TextWrapping="Wrap"
+							Control.FontFamily="{Binding MyFontFamily, Mode=OneWay}"
+							TextBox.Text="{Binding ATestTime, Mode=TwoWay}" />
+						<Image
+							FrameworkElement.Height="18"
+							FrameworkElement.HorizontalAlignment="Left"
+							Cursor="Help"
+							Image.Source="{DynamicResource InfoSvgInverted}"
+							ToolTip="{DynamicResource ATestTimeDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+					</StackPanel>
+					<StackPanel
+						Grid.Row="1"
+						Grid.Column="0"
+						FrameworkElement.Margin="0,5,0,0"
+						Orientation="Horizontal">
+						<TextBlock
+							FrameworkElement.Margin="0,0,10,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Medium"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource IT_ATickrate}" />
+						<TextBox
+							FrameworkElement.Margin="0,0,15,0"
+							Control.Padding="5,2,5,2"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							Control.VerticalContentAlignment="Center"
+							ui:DependencyObjectHelper.Enabled="True"
+							Control.FontSize="16"
+							Control.FontWeight="Medium"
+							Control.Foreground="#FFFFFFFF"
+							IsReadOnly="True"
+							Control.Template="{DynamicResource ComboColoredTextBoxTemplate}"
+							TextAlignment="Left"
+							TextWrapping="Wrap"
+							Control.FontFamily="{Binding MyFontFamily, Mode=OneWay}"
+							TextBox.Text="{Binding ATickRate, Mode=TwoWay}" />
+						<Image
+							FrameworkElement.Height="18"
+							FrameworkElement.HorizontalAlignment="Left"
+							Cursor="Help"
+							Image.Source="{DynamicResource InfoSvgInverted}"
+							ToolTip="{DynamicResource ATickRateDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+					</StackPanel>
+				</Grid>
+			</Grid>
+		</Grid>
+		<Grid
+			Name="StartGrid"
+			Row="1"
+			Opacity="0"
+			UIElement.Visibility="Visible">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center">
+				<Button
+					Grid.Row="0"
+					FrameworkElement.Style="{DynamicResource AnimatedCircleButtonStyle}"
+					ButtonBase.Command="{Binding Start}">
+					<TextBlock
+						FrameworkElement.Margin="20,0,20,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="30"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource DoBeginUpper}"
+						TextAlignment="Left" />
+				</Button>
+				<Button
+					FrameworkElement.Margin="0,40,0,0"
+					FrameworkElement.Style="{DynamicResource SuperRoundedGradientButton}"
+					ButtonBase.Command="{Binding ShowAdvancedSettings}">
+					<StackPanel
+						FrameworkElement.Margin="10,8,10,8"
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						Orientation="Horizontal">
+						<TextBlock
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="20"
+							TextBlock.FontWeight="Medium"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource ITAdvancedTestButton}"
+							TextAlignment="Left" />
+						<Image
+							FrameworkElement.Height="20"
+							FrameworkElement.Margin="10,0,0,0"
+							Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/ProLabel.png" />
+					</StackPanel>
+				</Button>
+			</StackPanel>
+		</Grid>
+		<Grid
+			Name="AdvancedGrid"
+			Row="1"
+			Opacity="0"
+			UIElement.Visibility="Visible">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<Grid
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+				</Grid.RowDefinitions>
+				<Grid
+					Row="0"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center">
+					<FrameworkElement.Resources>
+						<ResourceDictionary>
+							<BooleanToVisibilityConverter
+								x:Key="BoolToVis" />
+						</ResourceDictionary>
+					</FrameworkElement.Resources>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="1*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="Auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="Auto" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+					</Grid.RowDefinitions>
+					<TextBlock
+						Grid.Row="0"
+						Grid.Column="0"
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource BufferbloatTest}" />
+					<CheckBox
+						Grid.Row="0"
+						Grid.Column="1"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						FrameworkElement.Style="{StaticResource InitialRightONSwitchStyle}"
+						IsChecked="{Binding ABufferbloat, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+					<Image
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Height="20"
+						FrameworkElement.Margin="5,0,0,0"
+						Cursor="Help"
+						Image.Source="{DynamicResource InfoSvg}"
+						ToolTip="{DynamicResource BufferbloatTestDesc}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50" />
+					<TextBlock
+						Grid.Row="1"
+						Grid.Column="0"
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource TickRate}" />
+					<TextBox
+						Grid.Row="1"
+						Grid.Column="1"
+						FrameworkElement.Height="25"
+						FrameworkElement.MinWidth="50"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						ui:DependencyObjectHelper.Enabled="True"
+						CaretBrush="#FFFFFFFF"
+						Control.FontSize="14"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						MaxLength="8"
+						MaxLines="1"
+						Control.Template="{StaticResource TextBoxBaseControlTemplateForTweaks}"
+						TextAlignment="Center"
+						TextBox.Text="{Binding ATickRate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+					<Image
+						Grid.Row="1"
+						Grid.Column="2"
+						FrameworkElement.Height="20"
+						FrameworkElement.Margin="5,0,0,0"
+						Cursor="Help"
+						Image.Source="{DynamicResource InfoSvg}"
+						ToolTip="{DynamicResource TickRateDesc}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50" />
+					<TextBlock
+						Grid.Row="2"
+						Grid.Column="0"
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource RandomizePacketSize}" />
+					<CheckBox
+						Grid.Row="2"
+						Grid.Column="1"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						FrameworkElement.Style="{StaticResource InitialRightONSwitchStyle}"
+						IsChecked="{Binding IsRandomPacket, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+					<Image
+						Grid.Row="2"
+						Grid.Column="2"
+						FrameworkElement.Height="20"
+						FrameworkElement.Margin="5,0,0,0"
+						Cursor="Help"
+						Image.Source="{DynamicResource InfoSvg}"
+						ToolTip="{DynamicResource RandomizePacketSizeDesc}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50" />
+					<TextBlock
+						Grid.Row="3"
+						Grid.Column="0"
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource PacketSize}">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type TextBlock}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Visible" />
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding IsRandomPacket}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</TextBlock>
+					<TextBox
+						Grid.Row="3"
+						Grid.Column="1"
+						FrameworkElement.Height="25"
+						FrameworkElement.MinWidth="50"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						ui:DependencyObjectHelper.Enabled="True"
+						CaretBrush="#FFFFFFFF"
+						Control.FontSize="14"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						MaxLength="8"
+						MaxLines="1"
+						Control.Template="{StaticResource TextBoxBaseControlTemplateForTweaks}"
+						TextAlignment="Center"
+						TextBox.Text="{Binding APacketSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type TextBox}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Visible" />
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding IsRandomPacket}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</TextBox>
+					<Image
+						Grid.Row="3"
+						Grid.Column="2"
+						FrameworkElement.Height="20"
+						FrameworkElement.Margin="5,0,0,0"
+						Cursor="Help"
+						Image.Source="{DynamicResource InfoSvg}"
+						ToolTip="{DynamicResource PacketSizeDesc}">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type Image}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Visible" />
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding IsRandomPacket}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</Image>
+					<TextBlock
+						Grid.Row="4"
+						Grid.Column="0"
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource MinPacketSize}"
+						UIElement.Visibility="{Binding IsRandomPacket, Converter='{StaticResource BoolToVis}'}" />
+					<TextBox
+						Grid.Row="4"
+						Grid.Column="1"
+						FrameworkElement.Height="25"
+						FrameworkElement.MinWidth="50"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						ui:DependencyObjectHelper.Enabled="True"
+						CaretBrush="#FFFFFFFF"
+						Control.FontSize="14"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						MaxLength="8"
+						MaxLines="1"
+						Control.Template="{StaticResource TextBoxBaseControlTemplateForTweaks}"
+						TextAlignment="Center"
+						TextBox.Text="{Binding AMinPacketSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+						UIElement.Visibility="{Binding IsRandomPacket, Converter='{StaticResource BoolToVis}'}" />
+					<Image
+						Grid.Row="4"
+						Grid.Column="2"
+						FrameworkElement.Height="20"
+						FrameworkElement.Margin="5,0,0,0"
+						Cursor="Help"
+						Image.Source="{DynamicResource InfoSvg}"
+						ToolTip="{DynamicResource MinPacketSizeDesc}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50"
+						UIElement.Visibility="{Binding IsRandomPacket, Converter='{StaticResource BoolToVis}'}" />
+					<TextBlock
+						Grid.Row="5"
+						Grid.Column="0"
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource MaxPacketSize}"
+						UIElement.Visibility="{Binding IsRandomPacket, Converter='{StaticResource BoolToVis}'}" />
+					<TextBox
+						Grid.Row="5"
+						Grid.Column="1"
+						FrameworkElement.Height="25"
+						FrameworkElement.MinWidth="50"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						ui:DependencyObjectHelper.Enabled="True"
+						CaretBrush="#FFFFFFFF"
+						Control.FontSize="14"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						MaxLength="8"
+						MaxLines="1"
+						Control.Template="{StaticResource TextBoxBaseControlTemplateForTweaks}"
+						TextAlignment="Center"
+						TextBox.Text="{Binding AMaxPacketSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+						UIElement.Visibility="{Binding IsRandomPacket, Converter='{StaticResource BoolToVis}'}" />
+					<Image
+						Grid.Row="5"
+						Grid.Column="2"
+						FrameworkElement.Height="20"
+						FrameworkElement.Margin="5,0,0,0"
+						Cursor="Help"
+						Image.Source="{DynamicResource InfoSvg}"
+						ToolTip="{DynamicResource MaxPacketSizeDesc}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50"
+						UIElement.Visibility="{Binding IsRandomPacket, Converter='{StaticResource BoolToVis}'}" />
+					<TextBlock
+						Grid.Row="6"
+						Grid.Column="0"
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource ChunkSize}" />
+					<TextBox
+						Grid.Row="6"
+						Grid.Column="1"
+						FrameworkElement.Height="25"
+						FrameworkElement.MinWidth="50"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						ui:DependencyObjectHelper.Enabled="True"
+						CaretBrush="#FFFFFFFF"
+						Control.FontSize="14"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						MaxLength="8"
+						MaxLines="1"
+						Control.Template="{StaticResource TextBoxBaseControlTemplateForTweaks}"
+						TextAlignment="Center"
+						TextBox.Text="{Binding AChunkSize, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+					<Image
+						Grid.Row="6"
+						Grid.Column="2"
+						FrameworkElement.Height="20"
+						FrameworkElement.Margin="5,0,0,0"
+						Cursor="Help"
+						Image.Source="{DynamicResource InfoSvg}"
+						ToolTip="{DynamicResource ChunkSizeDesc}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50" />
+					<TextBlock
+						Grid.Row="7"
+						Grid.Column="0"
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource TestDurationSec}" />
+					<TextBox
+						Grid.Row="7"
+						Grid.Column="1"
+						FrameworkElement.Height="25"
+						FrameworkElement.MinWidth="50"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						ui:DependencyObjectHelper.Enabled="True"
+						CaretBrush="#FFFFFFFF"
+						Control.FontSize="14"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						MaxLength="8"
+						MaxLines="1"
+						Control.Template="{StaticResource TextBoxBaseControlTemplateForTweaks}"
+						TextAlignment="Center"
+						TextBox.Text="{Binding ATestTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+					<Image
+						Grid.Row="7"
+						Grid.Column="2"
+						FrameworkElement.Height="20"
+						FrameworkElement.Margin="5,0,0,0"
+						Cursor="Help"
+						Image.Source="{DynamicResource InfoSvg}"
+						ToolTip="{DynamicResource TestDurationSecDesc}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50" />
+				</Grid>
+				<Grid
+					Row="1"
+					FrameworkElement.Margin="0,10,0,0">
+					<Button
+						Grid.Row="2"
+						Grid.Column="0"
+						FrameworkElement.Height="30"
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Bottom"
+						FrameworkElement.Style="{DynamicResource GrayApplyButtonStyle}"
+						ButtonBase.Command="{Binding BackToStartCommand}">
+						<ContentControl.Content>
+							<StackPanel
+								FrameworkElement.Margin="10,0,10,0"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									FrameworkElement.Margin="0,0,2,0"
+									Control.Foreground="#FFFFFFFF"
+									Kind="ArrowLeft"
+									RenderOptions.BitmapScalingMode="Fant" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource Back}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+					<Button
+						Grid.Row="2"
+						Grid.Column="0"
+						FrameworkElement.Height="30"
+						FrameworkElement.HorizontalAlignment="Right"
+						FrameworkElement.VerticalAlignment="Bottom"
+						FrameworkElement.Style="{DynamicResource ApplyButtonStyle}"
+						ButtonBase.Command="{Binding StartAdv}">
+						<ContentControl.Content>
+							<StackPanel
+								FrameworkElement.Margin="10,0,10,0"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									FrameworkElement.Margin="0,0,2,0"
+									Control.Foreground="#FFFFFFFF"
+									Kind="TimerStart"
+									RenderOptions.BitmapScalingMode="Fant" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource Start}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+				</Grid>
+			</Grid>
+		</Grid>
+		<Grid
+			Name="TestingGrid"
+			Row="1"
+			Opacity="1"
+			UIElement.Visibility="Collapsed">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="auto" />
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+			</Grid.ColumnDefinitions>
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+			</Grid.RowDefinitions>
+			<usercontrols:SpeedTestUc
+				x:Name="SpeedTestUCOrig"
+				Grid.Row="0"
+				Grid.Column="0"
+				DataContext="{Binding}" />
+			<Grid
+				Row="0"
+				Column="1"
+				FrameworkElement.MinWidth="215"
+				FrameworkElement.Margin="20,0,0,0"
+				FrameworkElement.HorizontalAlignment="Left">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="*" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+				</Grid.RowDefinitions>
+				<Border
+					Grid.RowSpan="3"
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<TextBlock
+					Grid.Row="0"
+					FrameworkElement.Margin="20,20,20,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Top"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Medium"
+					TextBlock.TextTrimming="CharacterEllipsis"
+					TextBlock.TextWrapping="Wrap"
+					TextBlock.Foreground="{Binding StatusColor}"
+					Opacity="{Binding StatusOpacity}"
+					TextBlock.Text="{Binding StatusText}" />
+				<Button
+					Name="CancelButton"
+					Grid.Row="2"
+					FrameworkElement.Margin="20,0,20,20"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.Style="{DynamicResource DarkGrayApplyButtonStyle}"
+					ButtonBase.Command="{Binding ForceStop}">
+					<StackPanel
+						FrameworkElement.Margin="10,7,10,7"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							FrameworkElement.Width="16"
+							FrameworkElement.Margin="0,0,0,2"
+							FrameworkElement.VerticalAlignment="Center"
+							Control.Foreground="#FFFFFFFF"
+							Kind="Cancel" />
+						<TextBlock
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource cancel}"
+							TextAlignment="Center" />
+					</StackPanel>
+				</Button>
+				<Button
+					Name="ResultsButton"
+					Grid.Row="2"
+					FrameworkElement.Margin="20,0,20,20"
+					FrameworkElement.HorizontalAlignment="Left"
+					Opacity="0"
+					FrameworkElement.Style="{DynamicResource ApplyButtonStyle}"
+					UIElement.Visibility="Collapsed"
+					ButtonBase.Command="{Binding ResultsCommand}">
+					<StackPanel
+						FrameworkElement.Margin="10,7,10,7"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							FrameworkElement.Width="16"
+							FrameworkElement.Margin="0,0,0,2"
+							FrameworkElement.VerticalAlignment="Center"
+							Control.Foreground="#FFFFFFFF"
+							Kind="Resume" />
+						<TextBlock
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource InetTestResults}"
+							TextAlignment="Center" />
+					</StackPanel>
+				</Button>
+			</Grid>
+			<Grid
+				Row="1"
+				Column="0"
+				ColumnSpan="2"
+				FrameworkElement.Margin="0,20,0,0">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="*" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="*" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="*" />
+				</Grid.RowDefinitions>
+				<Border
+					Grid.Row="0"
+					Grid.RowSpan="5"
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Grid
+					Row="0"
+					FrameworkElement.Margin="20,20,20,10">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="*" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<StackPanel
+						Grid.Column="0"
+						Grid.ColumnSpan="11"
+						Orientation="Horizontal">
+						<TextBlock
+							FrameworkElement.Margin="0,0,10,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="18"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingWithoutStress}"
+							TextAlignment="Center" />
+						<Image
+							Grid.Column="2"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Left"
+							Cursor="Help"
+							Image.Source="{DynamicResource InfoSvgInverted}"
+							ToolTip="{DynamicResource PingWithoutStressDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+					</StackPanel>
+					<lvc:CartesianChart
+						Grid.Row="1"
+						Grid.Column="0"
+						Grid.ColumnSpan="20"
+						FrameworkElement.Margin="0,5,0,5"
+						Control.Background="#00FFFFFF"
+						LegendPosition="Hidden"
+						Series="{Binding UnloadedSeries}"
+						XAxes="{Binding XAxes}"
+						YAxes="{Binding YAxes}">
+						<UIElement.OpacityMask>
+							<LinearGradientBrush
+								StartPoint="0.5,0"
+								EndPoint="0.5,1">
+								<GradientStop
+									Offset="0.792"
+									Color="Black" />
+								<GradientStop
+									Offset="1"
+									Color="Transparent" />
+							</LinearGradientBrush>
+						</UIElement.OpacityMask>
+					</lvc:CartesianChart>
+					<Grid
+						Row="2"
+						Column="0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMeanIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMeanIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UnloadedMeanPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="2">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMedianIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMedianIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UnloadedMedianPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="6">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMaxIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMaxIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UnloadedMaxPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="4">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMinIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMinIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UnloadedMinPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="8">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingJitterIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingJitterIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UnloadedJitterPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="10">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+							TextBlock.Text="{DynamicResource PingOversyncIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingOversyncIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UnloadedOverSyncCountPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="12">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+							TextBlock.Text="{DynamicResource PingLostIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingLostIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UnloadedLostPing}" />
+					</Grid>
+				</Grid>
+				<Grid
+					Row="2"
+					FrameworkElement.Margin="20,10,20,10">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="*" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<StackPanel
+						Grid.Column="0"
+						Grid.ColumnSpan="11"
+						Orientation="Horizontal">
+						<TextBlock
+							FrameworkElement.Margin="0,0,10,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="18"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingWhileDownloading}"
+							TextAlignment="Center" />
+						<Image
+							Grid.Column="2"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Left"
+							Cursor="Help"
+							Image.Source="{DynamicResource InfoSvgInverted}"
+							ToolTip="{DynamicResource PingWhileDownloadingDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+					</StackPanel>
+					<lvc:CartesianChart
+						Grid.Row="1"
+						Grid.Column="0"
+						Grid.ColumnSpan="20"
+						FrameworkElement.Margin="0,5,0,5"
+						Control.Background="#00FFFFFF"
+						LegendPosition="Hidden"
+						Series="{Binding DownloadSeries}"
+						XAxes="{Binding XAxes}"
+						YAxes="{Binding YAxes}">
+						<UIElement.OpacityMask>
+							<LinearGradientBrush
+								StartPoint="0.5,0"
+								EndPoint="0.5,1">
+								<GradientStop
+									Offset="0.792"
+									Color="Black" />
+								<GradientStop
+									Offset="1"
+									Color="Transparent" />
+							</LinearGradientBrush>
+						</UIElement.OpacityMask>
+					</lvc:CartesianChart>
+					<Grid
+						Row="2"
+						Column="0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMeanIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMeanIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding DownloadMeanPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="2">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMedianIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMedianIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding DownloadMedianPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="6">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMaxIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMaxIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding DownloadMaxPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="4">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMinIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMinIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding DownloadMinPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="8">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingJitterIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingJitterIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding DownloadJitterPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="10">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+							TextBlock.Text="{DynamicResource PingOversyncIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingOversyncIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding DownloadOverSyncCountPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="12">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+							TextBlock.Text="{DynamicResource PingLostIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingLostIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding DownloadLostPing}" />
+					</Grid>
+				</Grid>
+				<Grid
+					Row="4"
+					FrameworkElement.Margin="20,10,20,20">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="*" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<StackPanel
+						Grid.Column="0"
+						Grid.ColumnSpan="11"
+						Orientation="Horizontal">
+						<TextBlock
+							FrameworkElement.Margin="0,0,10,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="18"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingWhileUploading}"
+							TextAlignment="Center" />
+						<Image
+							Grid.Column="2"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Left"
+							Cursor="Help"
+							Image.Source="{DynamicResource InfoSvgInverted}"
+							ToolTip="{DynamicResource PingWhileUploadingDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+					</StackPanel>
+					<lvc:CartesianChart
+						Grid.Row="1"
+						Grid.Column="0"
+						Grid.ColumnSpan="20"
+						FrameworkElement.Margin="0,5,0,5"
+						Control.Background="#00FFFFFF"
+						LegendPosition="Hidden"
+						Series="{Binding UploadSeries}"
+						XAxes="{Binding XAxes}"
+						YAxes="{Binding YAxes}">
+						<UIElement.OpacityMask>
+							<LinearGradientBrush
+								StartPoint="0.5,0"
+								EndPoint="0.5,1">
+								<GradientStop
+									Offset="0.792"
+									Color="Black" />
+								<GradientStop
+									Offset="1"
+									Color="Transparent" />
+							</LinearGradientBrush>
+						</UIElement.OpacityMask>
+					</lvc:CartesianChart>
+					<Grid
+						Row="2"
+						Column="0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMeanIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMeanIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UploadMeanPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="2">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMedianIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMedianIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UploadMedianPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="6">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMaxIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMaxIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UploadMaxPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="4">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingMinIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingMinIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UploadMinPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="8">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource PingJitterIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingJitterIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UploadJitterPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="10">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+							TextBlock.Text="{DynamicResource PingOversyncIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingOversyncIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UploadOverSyncCountPing}" />
+					</Grid>
+					<Grid
+						Row="2"
+						Column="12">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+							TextBlock.Text="{DynamicResource PingLostIs}"
+							TextAlignment="Center"
+							ToolTip="{DynamicResource PingLostIsDesc}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="0,0,5,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="12"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Center"
+							TextBlock.Text="{Binding UploadLostPing}" />
+					</Grid>
+				</Grid>
+			</Grid>
+		</Grid>
+		<Grid
+			Name="ResultsGrid"
+			Row="1"
+			Opacity="0"
+			UIElement.Visibility="Collapsed">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<Grid
+				FrameworkElement.Margin="20">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="*" />
+				</Grid.RowDefinitions>
+				<Grid
+					Row="0"
+					Column="0">
+					<Button
+						Name="BackButton"
+						FrameworkElement.Width="25"
+						FrameworkElement.Height="25"
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+						ToolTip="{DynamicResource Back}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50"
+						ButtonBase.Command="{Binding BackToPageCommand}">
+						<mi:MaterialIcon
+							FrameworkElement.Width="20"
+							FrameworkElement.Height="20"
+							Control.Foreground="#FFFFFFFF"
+							Kind="ArrowLeft"
+							RenderOptions.BitmapScalingMode="Fant" />
+					</Button>
+					<TextBlock
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="22"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource InetTestResults}"
+						TextAlignment="Center" />
+					<CheckBox
+						Name="AlwaysShowTB"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						FrameworkElement.VerticalAlignment="Center"
+						ContentControl.Content="{DynamicResource ShowOnlyResults}"
+						FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+						Checked="AlwaysShowTB_Checked"
+						Unchecked="AlwaysShowTB_Unchecked" />
+				</Grid>
+				<ScrollViewer
+					Grid.Row="1"
+					Grid.Column="0"
+					FrameworkElement.Margin="0,10,0,0"
+					ScrollViewer.VerticalScrollBarVisibility="Auto">
+					<StackPanel>
+						<StackPanel
+							FrameworkElement.Margin="10,0,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource InetQualityUnloaded}"
+								TextAlignment="Left" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextAlignment="Left"
+								TextBlock.Foreground="{Binding MainResColor}"
+								TextBlock.Text="{Binding MainRes}" />
+						</StackPanel>
+						<TextBlock
+							FrameworkElement.Margin="0,5,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding MainResDesc}" />
+						<Grid
+							Row="0"
+							FrameworkElement.Margin="0,5,0,5">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="auto" />
+								<RowDefinition
+									RowDefinition.Height="*" />
+								<RowDefinition
+									RowDefinition.Height="auto" />
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+							</Grid.ColumnDefinitions>
+							<lvc:CartesianChart
+								Name="ResultsChart"
+								Grid.Row="1"
+								Grid.Column="0"
+								Grid.ColumnSpan="20"
+								FrameworkElement.Height="100"
+								FrameworkElement.Margin="0,5,0,5"
+								LegendPosition="Hidden"
+								Series="{Binding UnloadedSeries}"
+								XAxes="{Binding XAxes}"
+								YAxes="{Binding YAxes}">
+								<UIElement.OpacityMask>
+									<LinearGradientBrush
+										StartPoint="0.5,0"
+										EndPoint="0.5,1">
+										<GradientStop
+											Offset="0.792"
+											Color="Black" />
+										<GradientStop
+											Offset="1"
+											Color="Transparent" />
+									</LinearGradientBrush>
+								</UIElement.OpacityMask>
+							</lvc:CartesianChart>
+							<Grid
+								Row="2"
+								Column="0">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMeanIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMeanIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UnloadedMeanPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="2">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMedianIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMedianIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UnloadedMedianPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="6">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMaxIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMaxIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UnloadedMaxPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="4">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMinIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMinIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UnloadedMinPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="8">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingJitterIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingJitterIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UnloadedJitterPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="10">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+									TextBlock.Text="{DynamicResource PingOversyncIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingOversyncIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UnloadedOverSyncCountPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="12">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+									TextBlock.Text="{DynamicResource PingLostIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingLostIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UnloadedLostPing}" />
+							</Grid>
+						</Grid>
+						<TextBlock
+							FrameworkElement.Margin="0,5,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding MainPingDesc}" />
+						<StackPanel
+							FrameworkElement.Margin="10,50,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource Bufferbloat2}"
+								TextAlignment="Left" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextAlignment="Left"
+								TextBlock.Foreground="{Binding BufferBloatMainColor}"
+								TextBlock.Text="{Binding BufferBloatMain}" />
+						</StackPanel>
+						<TextBlock
+							FrameworkElement.Margin="0,5,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding DownloadResDesc}" />
+						<Grid
+							Row="2"
+							FrameworkElement.Margin="0,5,0,0">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="auto" />
+								<RowDefinition
+									RowDefinition.Height="*" />
+								<RowDefinition
+									RowDefinition.Height="auto" />
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+							</Grid.ColumnDefinitions>
+							<lvc:CartesianChart
+								Grid.Row="1"
+								Grid.Column="0"
+								Grid.ColumnSpan="20"
+								FrameworkElement.Height="100"
+								FrameworkElement.Margin="0,5,0,5"
+								Control.Background="#00FFFFFF"
+								LegendPosition="Hidden"
+								Series="{Binding DownloadSeries}"
+								XAxes="{Binding XAxes}"
+								YAxes="{Binding YAxes}">
+								<UIElement.OpacityMask>
+									<LinearGradientBrush
+										StartPoint="0.5,0"
+										EndPoint="0.5,1">
+										<GradientStop
+											Offset="0.792"
+											Color="Black" />
+										<GradientStop
+											Offset="1"
+											Color="Transparent" />
+									</LinearGradientBrush>
+								</UIElement.OpacityMask>
+							</lvc:CartesianChart>
+							<Grid
+								Row="2"
+								Column="0">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMeanIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMeanIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding DownloadMeanPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="2">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMedianIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMedianIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding DownloadMedianPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="6">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMaxIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMaxIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding DownloadMaxPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="4">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMinIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMinIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding DownloadMinPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="8">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingJitterIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingJitterIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding DownloadJitterPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="10">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+									TextBlock.Text="{DynamicResource PingOversyncIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingOversyncIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding DownloadOverSyncCountPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="12">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+									TextBlock.Text="{DynamicResource PingLostIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingLostIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding DownloadLostPing}" />
+							</Grid>
+						</Grid>
+						<StackPanel
+							FrameworkElement.Margin="10,50,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource Bufferbloat1}"
+								TextAlignment="Left" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextAlignment="Left"
+								TextBlock.Foreground="{Binding BufferBloatMain2Color}"
+								TextBlock.Text="{Binding BufferBloatMain2}" />
+						</StackPanel>
+						<TextBlock
+							FrameworkElement.Margin="0,5,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding UploadResDesc}" />
+						<Grid
+							Row="4"
+							FrameworkElement.Margin="0,5,0,0">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="auto" />
+								<RowDefinition
+									RowDefinition.Height="*" />
+								<RowDefinition
+									RowDefinition.Height="auto" />
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+							</Grid.ColumnDefinitions>
+							<lvc:CartesianChart
+								Grid.Row="1"
+								Grid.Column="0"
+								Grid.ColumnSpan="20"
+								FrameworkElement.Height="100"
+								FrameworkElement.Margin="0,5,0,5"
+								LegendPosition="Hidden"
+								Series="{Binding UploadSeries}"
+								XAxes="{Binding XAxes}"
+								YAxes="{Binding YAxes}">
+								<UIElement.OpacityMask>
+									<LinearGradientBrush
+										StartPoint="0.5,0"
+										EndPoint="0.5,1">
+										<GradientStop
+											Offset="0.792"
+											Color="Black" />
+										<GradientStop
+											Offset="1"
+											Color="Transparent" />
+									</LinearGradientBrush>
+								</UIElement.OpacityMask>
+							</lvc:CartesianChart>
+							<Grid
+								Row="2"
+								Column="0">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMeanIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMeanIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UploadMeanPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="2">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMedianIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMedianIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UploadMedianPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="6">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMaxIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMaxIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UploadMaxPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="4">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingMinIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingMinIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UploadMinPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="8">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource PingJitterIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingJitterIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UploadJitterPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="10">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+									TextBlock.Text="{DynamicResource PingOversyncIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingOversyncIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UploadOverSyncCountPing}" />
+							</Grid>
+							<Grid
+								Row="2"
+								Column="12">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<TextBlock
+									Grid.Column="0"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+									TextBlock.Text="{DynamicResource PingLostIs}"
+									TextAlignment="Center"
+									ToolTip="{DynamicResource PingLostIsDesc}"
+									ToolTipService.BetweenShowDelay="50"
+									ToolTipService.InitialShowDelay="50" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="0,0,5,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="12"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.Text="{Binding UploadLostPing}" />
+							</Grid>
+						</Grid>
+					</StackPanel>
+				</ScrollViewer>
+			</Grid>
+		</Grid>
+	</Grid>
+</UserControl>

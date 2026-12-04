@@ -1,0 +1,17 @@
+<Application
+	x:Class="BoosterX.App" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	DispatcherUnhandledException="OnDispatcherUnhandledException"
+	Exit="OnExit"
+	SessionEnding="OnSessionEnding"
+	Startup="Application_Startup">
+	<Application.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ui:DesignTimeResourceDictionary
+					DesignTimeSource="pack://application:,,,/BoosterX;component/Resources/Dictionaries/ApplicationResources.xaml" />
+				<ui:DesignTimeResourceDictionary
+					DesignTimeSource="pack://application:,,,/BoosterX;component/Resources/Dictionaries/Localization/ru-RU.xaml" />
+			</ResourceDictionary.MergedDictionaries>
+		</ResourceDictionary>
+	</Application.Resources>
+</Application>

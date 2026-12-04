@@ -1,0 +1,284 @@
+<Page
+	x:Class="BoosterX.Modules.Tweaking.Modules.TasksPage" xmlns:usercontrols="clr-namespace:BoosterX.Modules.Common.JsonTweak.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	Title="TasksPage">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				Name="GridRow2"
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<Grid
+			Row="0"
+			Column="0"
+			FrameworkElement.Width="625"
+			FrameworkElement.HorizontalAlignment="Left">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.HorizontalAlignment="Stretch"
+				FrameworkElement.VerticalAlignment="Center"
+				Orientation="Horizontal">
+				<Button
+					Name="EnableAllButton"
+					FrameworkElement.Width="150"
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="6.5,0,0,0"
+					Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					Click="EnableAllButton_Click">
+					<ContentControl.Content>
+						<StackPanel
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource SpeedometerLow}" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource default}" />
+						</StackPanel>
+					</ContentControl.Content>
+				</Button>
+				<Button
+					Name="OptimalButton"
+					FrameworkElement.Width="150"
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="4,0,0,0"
+					Control.Background="{x:Static ui:ThemeColors.mainColor2}"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					Click="OptimalButton_Click">
+					<ContentControl.Content>
+						<StackPanel
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource SpeedometerMiddle}" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource optimal}" />
+						</StackPanel>
+					</ContentControl.Content>
+				</Button>
+				<Button
+					Name="DisableAllButton"
+					FrameworkElement.Width="150"
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="4,0,0,0"
+					Control.Background="{x:Static ui:ThemeColors.mainColor}"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					Click="DisableAllButton_Click">
+					<ContentControl.Content>
+						<StackPanel
+							Orientation="Horizontal">
+							<Image
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,8,0"
+								Image.Source="{StaticResource SpeedometerMax}" />
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource maximum}" />
+						</StackPanel>
+					</ContentControl.Content>
+				</Button>
+			</StackPanel>
+			<Button
+				Name="UpdateButton"
+				FrameworkElement.Width="150"
+				FrameworkElement.Height="36"
+				FrameworkElement.Margin="0,0,6,0"
+				FrameworkElement.HorizontalAlignment="Right"
+				Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+				FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+				Click="UpdateButton_Click">
+				<ContentControl.Content>
+					<StackPanel
+						Orientation="Horizontal">
+						<Image
+							FrameworkElement.Width="15"
+							FrameworkElement.Margin="0,0,8,0"
+							Image.Source="{StaticResource RefreshIcon}" />
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource update}" />
+					</StackPanel>
+				</ContentControl.Content>
+			</Button>
+		</Grid>
+		<Grid
+			Row="1"
+			Column="0"
+			FrameworkElement.Margin="0,10,0,0">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+			</Grid.RowDefinitions>
+			<Grid
+				Row="0"
+				FrameworkElement.HorizontalAlignment="Left">
+				<Border
+					Border.Background="{x:Static ui:ThemeColors.inactiveColor}"
+					CornerRadius="15"
+					Opacity="0.2"
+					RenderOptions.BitmapScalingMode="Fant"
+					ui:IsEnabledHelper.CornerRadius="15"
+					ui:IsEnabledHelper.InvertedRadius="10"
+					ui:IsEnabledHelper.IsEnabled="True"
+					ui:IsEnabledHelper.MainPadding="10,5,10,5"
+					ui:IsEnabledHelper.TopPadding="10,5,10,5"
+					ui:IsEnabledHelper.IsConnected="{Binding ElementName=TipCheckBox, Path=IsChecked}"
+					ui:IsEnabledHelper.MainElement="{Binding ElementName=SingleTipBody}"
+					ui:IsEnabledHelper.TopElement="{Binding ElementName=SingleTipBadge}" />
+				<Grid
+					FrameworkElement.Margin="10,5,10,5">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid
+						Name="SingleTipBadge"
+						Row="0"
+						FrameworkElement.HorizontalAlignment="Left">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<mi:MaterialIcon
+							Grid.Column="0"
+							FrameworkElement.Height="20"
+							Control.Foreground="#FFFFFFFF"
+							Kind="Idea" />
+						<Grid
+							Column="1">
+							<StackPanel
+								Orientation="Horizontal"
+								FrameworkElement.Margin="5,0,15,0">
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource RecommendedAll}" />
+								<TextBlock
+									FrameworkElement.Margin="5,0,0,0"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+									TextBlock.Text="{DynamicResource disable}" />
+							</StackPanel>
+							<CheckBox
+								Name="TipCheckBox"
+								Grid.Column="1"
+								IsHitTestVisible="True"
+								FrameworkElement.Style="{DynamicResource EmptyTweaksToggleStyle}" />
+						</Grid>
+					</Grid>
+					<StackPanel
+						Name="SingleTipBody"
+						Grid.Row="1"
+						FrameworkElement.Margin="0,10,0,0"
+						Opacity="0"
+						UIElement.Visibility="Collapsed">
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							Opacity="0.9"
+							TextBlock.Text="{DynamicResource TasksRecommendation}"
+							TextBlock.TextWrapping="Wrap" />
+						<FrameworkElement.Style>
+							<Style
+								BasedOn="{StaticResource SmoothCollapsibleStackPanelBaseStyle}"
+								TargetType="{x:Type StackPanel}">
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding ElementName=TipCheckBox, Path=IsChecked}">
+										<Setter
+											Property="ui:CurrentAnimationHelper.IsExpanded"
+											Value="True" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</StackPanel>
+				</Grid>
+			</Grid>
+			<ItemsControl
+				Grid.Row="1"
+				FrameworkElement.Margin="0,5,0,0"
+				ScrollViewer.CanContentScroll="True"
+				ScrollViewer.VerticalScrollBarVisibility="Auto"
+				VirtualizingPanel.IsContainerVirtualizable="True"
+				VirtualizingPanel.IsVirtualizing="True"
+				VirtualizingPanel.ScrollUnit="Pixel"
+				VirtualizingPanel.VirtualizationMode="Recycling"
+				ItemsControl.ItemsSource="{Binding}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<VirtualizingStackPanel />
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+				<Control.Template>
+					<ControlTemplate>
+						<ScrollViewer
+							ScrollViewer.CanContentScroll="True">
+							<ItemsPresenter />
+						</ScrollViewer>
+					</ControlTemplate>
+				</Control.Template>
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<StackPanel>
+							<TextBlock
+								FrameworkElement.Margin="0,6,0,8"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{Binding CategoryHeader}"
+								UIElement.Visibility="{Binding CategoryHeaderVisibility}" />
+							<usercontrols:MaintweakUc />
+						</StackPanel>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</Grid>
+	</Grid>
+</Page>

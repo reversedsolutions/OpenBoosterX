@@ -1,0 +1,185 @@
+<UserControl
+	x:Class="BoosterX.Modules.PcBenchmark.Views.PcbenchmarkcommunityfiltersView" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary
+					Source="pack://application:,,,/BoosterX;component/Resources/Dictionaries/Styles/PcBenchmarkTemplates.xaml" />
+			</ResourceDictionary.MergedDictionaries>
+			<BooleanToVisibilityConverter
+				x:Key="CommunityBool" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Border
+		FrameworkElement.Margin="0,8,0,0"
+		Padding="18"
+		Border.Background="#99000000"
+		CornerRadius="18"
+		UIElement.Visibility="{Binding FiltersOpen, Converter='{StaticResource CommunityBool}'}">
+		<StackPanel>
+			<WrapPanel>
+				<StackPanel
+					FrameworkElement.Margin="0,0,12,0"
+					FrameworkElement.Width="240">
+					<TextBlock
+						FrameworkElement.Margin="0,8,0,4"
+						TextBlock.Foreground="#FFAFC0FF"
+						TextBlock.Text="{DynamicResource PcBenchmarkResultCpu}" />
+					<ComboBox
+						FrameworkElement.Height="34"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{DynamicResource GameComboBoxStyle}"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						DisplayMemberPath="Name"
+						ItemsControl.ItemsSource="{Binding FilterCpus}"
+						SelectedItem="{Binding FilterCpu}" />
+				</StackPanel>
+				<StackPanel
+					FrameworkElement.Margin="0,0,12,0"
+					FrameworkElement.Width="240">
+					<TextBlock
+						FrameworkElement.Margin="0,8,0,4"
+						TextBlock.Foreground="#FFAFC0FF"
+						TextBlock.Text="{DynamicResource PcBenchmarkGpu}" />
+					<ComboBox
+						FrameworkElement.Height="34"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{DynamicResource GameComboBoxStyle}"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						DisplayMemberPath="Name"
+						ItemsControl.ItemsSource="{Binding FilterGpus}"
+						SelectedItem="{Binding FilterGpu}" />
+				</StackPanel>
+				<StackPanel
+					FrameworkElement.Margin="0,0,12,0"
+					FrameworkElement.Width="240">
+					<TextBlock
+						FrameworkElement.Margin="0,8,0,4"
+						TextBlock.Foreground="#FFAFC0FF"
+						TextBlock.Text="{DynamicResource PcBenchmarkCommunityRam}" />
+					<ComboBox
+						FrameworkElement.Height="34"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{DynamicResource GameComboBoxStyle}"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						DisplayMemberPath="Name"
+						ItemsControl.ItemsSource="{Binding FilterRamTiers}"
+						SelectedItem="{Binding FilterRamTier}" />
+				</StackPanel>
+				<StackPanel
+					FrameworkElement.Margin="0,0,12,0"
+					FrameworkElement.Width="240">
+					<TextBlock
+						FrameworkElement.Margin="0,8,0,4"
+						TextBlock.Foreground="#FFAFC0FF"
+						TextBlock.Text="{DynamicResource PcBenchmarkCommunityNickname}" />
+					<TextBox
+						FrameworkElement.Height="34"
+						MaxLength="32"
+						FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+						TextBox.Text="{Binding FilterNickname, UpdateSourceTrigger=PropertyChanged}" />
+				</StackPanel>
+			</WrapPanel>
+			<WrapPanel>
+				<CheckBox
+					FrameworkElement.Margin="0,6,16,6"
+					FrameworkElement.Style="{DynamicResource StandardCheckBoxStyle}"
+					Control.Foreground="#FFFFFFFF"
+					ContentControl.Content="{DynamicResource PcBenchmarkCommunityExact}"
+					IsChecked="{Binding FilterExactNickname}" />
+				<CheckBox
+					FrameworkElement.Margin="0,6,16,6"
+					FrameworkElement.Style="{DynamicResource StandardCheckBoxStyle}"
+					Control.Foreground="#FFFFFFFF"
+					ContentControl.Content="{DynamicResource PcBenchmarkCommunityTimings}"
+					IsChecked="{Binding FilterRamTimings}" />
+				<CheckBox
+					FrameworkElement.Margin="0,6,16,6"
+					FrameworkElement.Style="{DynamicResource StandardCheckBoxStyle}"
+					Control.Foreground="#FFFFFFFF"
+					ContentControl.Content="{DynamicResource PcBenchmarkCommunityAnyBadge}"
+					UIElement.Visibility="{Binding CommunityBadgeFiltersVisible, Converter='{StaticResource CommunityBool}'}"
+					IsChecked="{Binding FilterAnyBadge}" />
+				<StackPanel
+					UIElement.Visibility="{Binding CommunityContactsVisible, Converter='{StaticResource CommunityBool}'}">
+					<CheckBox
+						FrameworkElement.Margin="0,6,16,6"
+						FrameworkElement.Style="{DynamicResource StandardCheckBoxStyle}"
+						Control.Foreground="#FFFFFFFF"
+						ContentControl.Content="{DynamicResource PcBenchmarkCommunityHasContacts}"
+						IsChecked="{Binding FilterContacts}" />
+				</StackPanel>
+			</WrapPanel>
+			<ItemsControl
+				ItemsControl.ItemsSource="{Binding FilterBadges}"
+				UIElement.Visibility="{Binding CommunityBadgeFiltersVisible, Converter='{StaticResource CommunityBool}'}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<WrapPanel />
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<CheckBox
+							FrameworkElement.Margin="0,6,16,6"
+							Control.Foreground="#FFFFFFFF"
+							FrameworkElement.Style="{DynamicResource StandardCheckBoxStyle}"
+							IsChecked="{Binding Selected}"
+							ContentControl.Content="{Binding Name}"
+							ToolTip="{Binding Description}" />
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+			<WrapPanel>
+				<Button
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="0,8,8,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					Control.Background="#FF212639"
+					ButtonBase.Command="{Binding ApplyCommunityFiltersCommand}">
+					<TextBlock
+						FrameworkElement.Margin="14,0"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.Text="{DynamicResource PcBenchmarkCommunityApply}" />
+				</Button>
+				<Button
+					FrameworkElement.Height="36"
+					FrameworkElement.Margin="0,8,0,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					Control.Background="#FF212639"
+					ButtonBase.Command="{Binding ResetCommunityFiltersCommand}">
+					<TextBlock
+						FrameworkElement.Margin="14,0"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.Text="{DynamicResource PcBenchmarkCommunityReset}" />
+				</Button>
+			</WrapPanel>
+			<TextBlock
+				FrameworkElement.Margin="0,8,0,0"
+				TextBlock.Foreground="#FFFFCC8A"
+				TextBlock.TextWrapping="Wrap"
+				TextBlock.Text="{Binding CommunityStatus}">
+				<FrameworkElement.Style>
+					<Style
+						TargetType="{x:Type TextBlock}">
+						<Style.Triggers>
+							<Trigger
+								Property="TextBlock.Text"
+								Value="">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Collapsed" />
+							</Trigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</TextBlock>
+		</StackPanel>
+	</Border>
+</UserControl>

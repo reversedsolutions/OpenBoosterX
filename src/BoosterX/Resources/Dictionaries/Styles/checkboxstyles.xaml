@@ -1,0 +1,4210 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Style
+		x:Key="{x:Type CheckBox}"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="Control.FontFamily"
+			Value="{DynamicResource GlobalFontFamily}" />
+	</Style>
+	<Style
+		x:Key="InitialRightOFFSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="False" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.mainColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="-21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.redColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="{x:Static ui:ThemeColors.redColor}"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="21,0,0,0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="1"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="0">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialRightONSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="True" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.mainColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.redColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="-21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="{x:Static ui:ThemeColors.mainColor}"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="21,0,0,0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="1"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="0">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialRightONBadSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="True" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.redColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.mainColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="-21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="{x:Static ui:ThemeColors.redColor}"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="21,0,0,0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="1"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="0">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialLeftOFFGoodSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="True" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.redColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.mainColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="-21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="{x:Static ui:ThemeColors.mainColor}"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="-21,0,0,0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="1"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="0">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialLeftONSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="False" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.mainColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="-21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.redColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="{x:Static ui:ThemeColors.mainColor}"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="-21,0,0,0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="1"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="0">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialLeftOFFSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="True" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.mainColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.redColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="-21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="{x:Static ui:ThemeColors.redColor}"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="-21,0,0,0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="1"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="0">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialDashSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="False" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.redColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="-21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.mainColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="#FF808080"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="1">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialDashLeftONSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="False" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.redColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="-21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.mainColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="#FF808080"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="1">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialDashRightONSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="True" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.mainColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.redColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="-21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="#FF808080"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="1">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="InitialDashRightONBadSwitchStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="ui:StoredIsReversedHelper.IsReversed"
+			Value="True" />
+		<Setter
+			Property="ui:StoredIsReversedHelper.Enabled"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Foreground"
+			Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+		<Setter
+			Property="Control.Background"
+			Value="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="OnChecking">
+								<Storyboard>
+									<ColorAnimation
+										Storyboard.TargetName="Border"
+										Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.redColorAsColor}"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconYes"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconNo"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<DoubleAnimation
+										Storyboard.TargetName="IconDash"
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.2" />
+									<ThicknessAnimation
+										Storyboard.TargetName="Icons"
+										Storyboard.TargetProperty="Margin"
+										To="21 0 0 0"
+										Duration="0:0:0.2" />
+								</Storyboard>
+							</Storyboard>
+							<Storyboard
+								x:Key="OnUnchecking">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.mainColorAsColor}"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="-21 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+							<Storyboard
+								x:Key="MiddleCheck_BeginStoryboard">
+								<ColorAnimation
+									Storyboard.TargetName="Border"
+									Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+									To="Gray"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconYes"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconNo"
+									Storyboard.TargetProperty="Opacity"
+									To="0"
+									Duration="0:0:0.2" />
+								<DoubleAnimation
+									Storyboard.TargetName="IconDash"
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.2" />
+								<ThicknessAnimation
+									Storyboard.TargetName="Icons"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2" />
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.FlowDirection="LeftToRight">
+						<Border
+							Name="Border"
+							FrameworkElement.Width="42"
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="#FF808080"
+							CornerRadius="10" />
+						<Grid
+							Name="Icons"
+							FrameworkElement.Margin="0">
+							<Ellipse
+								Name="Ellipse"
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Shape.Fill="#FFFFFFFF" />
+							<Path
+								Name="IconNo"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.mainColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Path
+								Name="IconYes"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Shape.Fill="{x:Static ui:ThemeColors.redColor}"
+								Opacity="0"
+								Stretch="Fill">
+								<Path.Data>
+									<PathGeometry
+										PathGeometry.Figures="M 22.566406 4.730469 L 20.773438 3.511719 C 20.277344 3.175781 19.597656 3.304688 19.265625 3.796875 L 10.476563 16.757813 L 6.4375 12.71875 C 6.015625 12.296875 5.328125 12.296875 4.90625 12.71875 L 3.371094 14.253906 C 2.949219 14.675781 2.949219 15.363281 3.371094 15.789063 L 9.582031 22 C 9.929688 22.347656 10.476563 22.613281 10.96875 22.613281 C 11.460938 22.613281 11.957031 22.304688 12.277344 21.839844 L 22.855469 6.234375 C 23.191406 5.742188 23.0625 5.066406 22.566406 4.730469 Z"
+										FillRule="NonZero" />
+								</Path.Data>
+							</Path>
+							<Image
+								Name="IconDash"
+								FrameworkElement.Width="8"
+								FrameworkElement.Height="8"
+								Opacity="1">
+								<Image.Source>
+									<DrawingImage>
+										<DrawingImage.Drawing>
+											<DrawingGroup
+												ClipGeometry="M0,0 L0,2 L7,2 L7,0 L0,0 Z">
+												<GeometryDrawing
+													Brush="#FF808080">
+													<GeometryDrawing.Geometry>
+														<RectangleGeometry
+															RadiusX="1"
+															RadiusY="1"
+															Rect="0,0,7,2" />
+													</GeometryDrawing.Geometry>
+												</GeometryDrawing>
+											</DrawingGroup>
+										</DrawingImage.Drawing>
+									</DrawingImage>
+								</Image.Source>
+							</Image>
+						</Grid>
+						<VisualStateManager.VisualStateGroups>
+							<VisualStateGroup
+								x:Name="CheckStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Checked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Unchecked">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="-21 0 0 0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Indeterminate">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Rebinding" />
+								<VisualState
+									x:Name="Checked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.redColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Unchecked">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="{x:Static ui:ThemeColors.mainColorAsColor}"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="-21 0 0 0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+								<VisualState
+									x:Name="Indeterminate">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+							<VisualStateGroup
+								x:Name="CommonStates">
+								<VisualStateGroup.Transitions>
+									<VisualTransition
+										GeneratedDuration="0:0:0.2"
+										To="Disabled">
+										<Storyboard>
+											<ThicknessAnimation
+												Storyboard.TargetName="Icons"
+												Storyboard.TargetProperty="Margin"
+												To="0"
+												Duration="0:0:0.2" />
+										</Storyboard>
+									</VisualTransition>
+								</VisualStateGroup.Transitions>
+								<VisualState
+									x:Name="Normal" />
+								<VisualState
+									x:Name="MouseOver" />
+								<VisualState
+									x:Name="Pressed" />
+								<VisualState
+									x:Name="Disabled">
+									<Storyboard>
+										<ColorAnimation
+											Storyboard.TargetName="Border"
+											Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+											To="Gray"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconYes"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconNo"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0" />
+										<DoubleAnimation
+											Storyboard.TargetName="IconDash"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0" />
+										<ThicknessAnimation
+											Storyboard.TargetName="Icons"
+											Storyboard.TargetProperty="Margin"
+											To="0"
+											Duration="0" />
+									</Storyboard>
+								</VisualState>
+							</VisualStateGroup>
+						</VisualStateManager.VisualStateGroups>
+					</Grid>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="StandardCheckBoxStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<Grid>
+						<StackPanel
+							FrameworkElement.Width="auto"
+							Orientation="Horizontal">
+							<Grid
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center">
+								<Border
+									FrameworkElement.Width="16"
+									FrameworkElement.Height="16"
+									Border.Background="{x:Static ui:ThemeColors.inactiveColor}"
+									CornerRadius="6"
+									Opacity="0.5"
+									RenderOptions.BitmapScalingMode="Fant" />
+								<mi:MaterialIcon
+									Name="Check"
+									Grid.Column="1"
+									FrameworkElement.Width="14"
+									FrameworkElement.HorizontalAlignment="Center"
+									Control.Foreground="#FFFFFFFF"
+									Kind="Check"
+									Opacity="0" />
+							</Grid>
+							<TextBlock
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{TemplateBinding ContentControl.Content}"
+								TextBlock.TextTrimming="CharacterEllipsis" />
+						</StackPanel>
+						<Border
+							Border.Background="#00FFFFFF" />
+					</Grid>
+					<ControlTemplate.Triggers>
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition
+									Property="ToggleButton.IsChecked"
+									Value="True" />
+							</MultiTrigger.Conditions>
+							<TriggerBase.EnterActions>
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimation
+											Storyboard.TargetName="Check"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0:0:0.1" />
+									</Storyboard>
+								</BeginStoryboard>
+							</TriggerBase.EnterActions>
+							<TriggerBase.ExitActions>
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimation
+											Storyboard.TargetName="Check"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0:0:0.1" />
+									</Storyboard>
+								</BeginStoryboard>
+							</TriggerBase.ExitActions>
+						</MultiTrigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="SmallCheckBoxStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<Grid>
+						<StackPanel
+							FrameworkElement.Width="auto"
+							FrameworkElement.VerticalAlignment="Center"
+							Orientation="Horizontal">
+							<Grid
+								FrameworkElement.Margin="0,0,0,0"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center">
+								<Border
+									FrameworkElement.Width="15"
+									FrameworkElement.Height="15"
+									FrameworkElement.VerticalAlignment="Center"
+									Border.Background="{x:Static ui:ThemeColors.inactiveColor}"
+									CornerRadius="6"
+									Opacity="0.5"
+									RenderOptions.BitmapScalingMode="Fant" />
+								<mi:MaterialIcon
+									Name="Check"
+									Grid.Column="1"
+									FrameworkElement.Width="13"
+									FrameworkElement.HorizontalAlignment="Center"
+									Control.Foreground="#FFFFFFFF"
+									Kind="Check"
+									Opacity="0" />
+							</Grid>
+							<TextBlock
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{TemplateBinding ContentControl.Content}"
+								TextBlock.TextTrimming="CharacterEllipsis" />
+						</StackPanel>
+						<Border
+							Border.Background="#00FFFFFF" />
+					</Grid>
+					<ControlTemplate.Triggers>
+						<MultiTrigger>
+							<MultiTrigger.Conditions>
+								<Condition
+									Property="ToggleButton.IsChecked"
+									Value="True" />
+							</MultiTrigger.Conditions>
+							<TriggerBase.EnterActions>
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimation
+											Storyboard.TargetName="Check"
+											Storyboard.TargetProperty="Opacity"
+											To="1"
+											Duration="0:0:0.1" />
+									</Storyboard>
+								</BeginStoryboard>
+							</TriggerBase.EnterActions>
+							<TriggerBase.ExitActions>
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimation
+											Storyboard.TargetName="Check"
+											Storyboard.TargetProperty="Opacity"
+											To="0"
+											Duration="0:0:0.1" />
+									</Storyboard>
+								</BeginStoryboard>
+							</TriggerBase.ExitActions>
+						</MultiTrigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="TweaXModeToggleStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="FrameworkElement.Width"
+			Value="300" />
+		<Setter
+			Property="FrameworkElement.Height"
+			Value="30" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="LoginSB">
+								<ThicknessAnimation
+									Storyboard.TargetName="Login"
+									Storyboard.TargetProperty="Margin"
+									To="150 0 0 0"
+									Duration="0:0:0.2">
+									<ThicknessAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ThicknessAnimation.EasingFunction>
+								</ThicknessAnimation>
+								<ColorAnimation
+									Storyboard.TargetName="HelperT"
+									Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.inactiveColorAsColor}"
+									Duration="0:0:0.2">
+									<ColorAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ColorAnimation.EasingFunction>
+								</ColorAnimation>
+								<ColorAnimation
+									Storyboard.TargetName="GenT"
+									Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+									To="White"
+									Duration="0:0:0.2">
+									<ColorAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ColorAnimation.EasingFunction>
+								</ColorAnimation>
+							</Storyboard>
+							<Storyboard
+								x:Key="RegisterSB">
+								<ThicknessAnimation
+									Storyboard.TargetName="Login"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2">
+									<ThicknessAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ThicknessAnimation.EasingFunction>
+								</ThicknessAnimation>
+								<ColorAnimation
+									Storyboard.TargetName="HelperT"
+									Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+									To="White"
+									Duration="0:0:0.2">
+									<ColorAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ColorAnimation.EasingFunction>
+								</ColorAnimation>
+								<ColorAnimation
+									Storyboard.TargetName="GenT"
+									Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.inactiveColorAsColor}"
+									Duration="0:0:0.2">
+									<ColorAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ColorAnimation.EasingFunction>
+								</ColorAnimation>
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.Width="{TemplateBinding FrameworkElement.Width}"
+						FrameworkElement.Height="{TemplateBinding FrameworkElement.Height}">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="*" />
+						</Grid.RowDefinitions>
+						<Border
+							FrameworkElement.Width="{TemplateBinding FrameworkElement.Width}"
+							FrameworkElement.Height="{TemplateBinding FrameworkElement.Height}"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="#FF000000"
+							CornerRadius="15"
+							Opacity="0.6" />
+						<Grid
+							Row="0"
+							Column="0"
+							FrameworkElement.Margin="3">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition />
+								<ColumnDefinition />
+							</Grid.ColumnDefinitions>
+							<Border
+								Name="Login"
+								Grid.Column="0"
+								Grid.ColumnSpan="2"
+								FrameworkElement.Width="144"
+								FrameworkElement.Margin="0,0,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								Border.Background="{x:Static ui:ThemeColors.mainColor}"
+								CornerRadius="13.5" />
+							<TextBlock
+								Name="HelperT"
+								Grid.Column="0"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource Helper}"
+								TextBlock.TextTrimming="CharacterEllipsis" />
+							<StackPanel
+								Grid.Column="1"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								Orientation="Horizontal">
+								<TextBlock
+									Name="GenT"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.inactiveColor}"
+									TextBlock.Text="{DynamicResource Generation}"
+									TextBlock.TextTrimming="CharacterEllipsis" />
+								<Image
+									FrameworkElement.Height="20"
+									FrameworkElement.Margin="5,0,0,0"
+									Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/ProLabel.png" />
+							</StackPanel>
+						</Grid>
+					</Grid>
+					<ControlTemplate.Triggers>
+						<Trigger
+							Property="ToggleButton.IsChecked"
+							Value="True">
+							<TriggerBase.EnterActions>
+								<BeginStoryboard
+									Name="BeginLoginBS"
+									BeginStoryboard.Storyboard="{StaticResource LoginSB}" />
+							</TriggerBase.EnterActions>
+							<TriggerBase.ExitActions>
+								<BeginStoryboard
+									Name="BeginRegisterBS"
+									BeginStoryboard.Storyboard="{StaticResource RegisterSB}" />
+							</TriggerBase.ExitActions>
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="TweakTypeToggleStyle"
+		TargetType="{x:Type CheckBox}">
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="FrameworkElement.Width"
+			Value="300" />
+		<Setter
+			Property="FrameworkElement.Height"
+			Value="30" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type CheckBox}">
+					<FrameworkTemplate.Resources>
+						<ResourceDictionary>
+							<Storyboard
+								x:Key="LoginSB">
+								<ThicknessAnimation
+									Storyboard.TargetName="Login"
+									Storyboard.TargetProperty="Margin"
+									To="150 0 0 0"
+									Duration="0:0:0.2">
+									<ThicknessAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ThicknessAnimation.EasingFunction>
+								</ThicknessAnimation>
+								<ColorAnimation
+									Storyboard.TargetName="HelperT"
+									Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.inactiveColorAsColor}"
+									Duration="0:0:0.2">
+									<ColorAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ColorAnimation.EasingFunction>
+								</ColorAnimation>
+								<ColorAnimation
+									Storyboard.TargetName="GenT"
+									Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+									To="White"
+									Duration="0:0:0.2">
+									<ColorAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ColorAnimation.EasingFunction>
+								</ColorAnimation>
+							</Storyboard>
+							<Storyboard
+								x:Key="RegisterSB">
+								<ThicknessAnimation
+									Storyboard.TargetName="Login"
+									Storyboard.TargetProperty="Margin"
+									To="0 0 0 0"
+									Duration="0:0:0.2">
+									<ThicknessAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ThicknessAnimation.EasingFunction>
+								</ThicknessAnimation>
+								<ColorAnimation
+									Storyboard.TargetName="HelperT"
+									Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+									To="White"
+									Duration="0:0:0.2">
+									<ColorAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ColorAnimation.EasingFunction>
+								</ColorAnimation>
+								<ColorAnimation
+									Storyboard.TargetName="GenT"
+									Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+									To="{x:Static ui:ThemeColors.inactiveColorAsColor}"
+									Duration="0:0:0.2">
+									<ColorAnimation.EasingFunction>
+										<SineEase
+											EasingMode="EaseInOut" />
+									</ColorAnimation.EasingFunction>
+								</ColorAnimation>
+							</Storyboard>
+						</ResourceDictionary>
+					</FrameworkTemplate.Resources>
+					<Grid
+						FrameworkElement.Width="{TemplateBinding FrameworkElement.Width}"
+						FrameworkElement.Height="{TemplateBinding FrameworkElement.Height}">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="*" />
+						</Grid.RowDefinitions>
+						<Border
+							FrameworkElement.Width="{TemplateBinding FrameworkElement.Width}"
+							FrameworkElement.Height="{TemplateBinding FrameworkElement.Height}"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Border.Background="#FF000000"
+							CornerRadius="15"
+							Opacity="0.6" />
+						<Grid
+							Row="0"
+							Column="0"
+							FrameworkElement.Margin="3">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition />
+								<ColumnDefinition />
+							</Grid.ColumnDefinitions>
+							<Border
+								Name="Login"
+								Grid.Column="0"
+								Grid.ColumnSpan="2"
+								FrameworkElement.Width="144"
+								FrameworkElement.Margin="0,0,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								Border.Background="{x:Static ui:ThemeColors.mainColor}"
+								CornerRadius="13.5" />
+							<TextBlock
+								Name="HelperT"
+								Grid.Column="0"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource DoubleSwitcher}"
+								TextBlock.TextTrimming="CharacterEllipsis" />
+							<TextBlock
+								Name="GenT"
+								Grid.Column="1"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.inactiveColor}"
+								TextBlock.Text="{DynamicResource Script}"
+								TextBlock.TextTrimming="CharacterEllipsis" />
+						</Grid>
+					</Grid>
+					<ControlTemplate.Triggers>
+						<Trigger
+							Property="ToggleButton.IsChecked"
+							Value="True">
+							<TriggerBase.EnterActions>
+								<BeginStoryboard
+									Name="BeginLoginBS"
+									BeginStoryboard.Storyboard="{StaticResource LoginSB}" />
+							</TriggerBase.EnterActions>
+							<TriggerBase.ExitActions>
+								<BeginStoryboard
+									Name="BeginRegisterBS"
+									BeginStoryboard.Storyboard="{StaticResource RegisterSB}" />
+							</TriggerBase.ExitActions>
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+</ResourceDictionary>

@@ -1,0 +1,67 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Release
+        run: msbuild OpenBoosterX.sln /p:Configuration=Release /t:Rebuild /m
+
+      - name: Package & Compute SHA-256
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $zipPath = "dist/OpenBoosterX-win-x64.zip"
+          Compress-Archive -Path "src/BoosterX/bin/Release/*" -DestinationPath $zipPath -Force
+
+          $zipHash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLower()
+          $exeHash = (Get-FileHash -Path "src/BoosterX/bin/Release/BoosterX.exe" -Algorithm SHA256).Hash.ToLower()
+
+          @(
+            "$zipHash  OpenBoosterX-win-x64.zip"
+            "$exeHash  BoosterX.exe"
+          ) | Set-Content -Path "dist/SHA256SUMS.txt" -Encoding ASCII
+
+          "ZIP_SHA256=$zipHash" >> $env:GITHUB_ENV
+          "EXE_SHA256=$exeHash" >> $env:GITHUB_ENV
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenBoosterX-win-x64
+          path: dist/
+
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('OpenBoosterX {0}', github.ref_name) || 'OpenBoosterX Latest' }}
+          make_latest: true
+          body: |
+            ## Checksums (SHA-256)
+            ```text
+            ${{ env.ZIP_SHA256 }}  OpenBoosterX-win-x64.zip
+            ${{ env.EXE_SHA256 }}  BoosterX.exe
+            ```
+          files: |
+            dist/OpenBoosterX-win-x64.zip
+            dist/SHA256SUMS.txt

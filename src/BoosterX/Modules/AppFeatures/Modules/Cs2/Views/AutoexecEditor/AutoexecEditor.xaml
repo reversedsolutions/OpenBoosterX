@@ -1,0 +1,142 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.Cs2.Views.AutoexecEditor.AutoexecEditor" xmlns:usercontrols="clr-namespace:BoosterX.Modules.AppFeatures.Modules.Cs2.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="AutoexecEditor">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<StackPanel
+			Grid.Row="0"
+			Orientation="Horizontal">
+			<TextBlock
+				Grid.Row="0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.Style="{DynamicResource SectionTitleTextStyle}"
+				TextBlock.Text="{DynamicResource ConfigEditor}" />
+		</StackPanel>
+		<StackPanel
+			Grid.Row="1"
+			FrameworkElement.HorizontalAlignment="Left"
+			Orientation="Horizontal">
+			<RadioButton
+				Name="AEGenButton"
+				FrameworkElement.Margin="0,0,5,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				ContentControl.Content="{DynamicResource Autoexec}"
+				GroupName="LeftMenu"
+				FrameworkElement.Style="{StaticResource AccentOutlineRadioButtonStyle}"
+				Checked="AEGenButton_Checked" />
+			<RadioButton
+				FrameworkElement.Margin="0,0,5,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				ContentControl.Content="{DynamicResource RawEditor}"
+				GroupName="LeftMenu"
+				FrameworkElement.Style="{StaticResource AccentOutlineRadioButtonStyle}"
+				Checked="OnChecked" />
+		</StackPanel>
+		<Grid
+			Name="AutoexecGrid"
+			Row="2">
+			<ScrollViewer
+				FrameworkElement.VerticalAlignment="Top"
+				Control.VerticalContentAlignment="Top"
+				ScrollViewer.VerticalScrollBarVisibility="Auto">
+				<StackPanel>
+					<ItemsControl
+						Name="CSGOSetsItems"
+						DataContext="{Binding SelectedProfile}"
+						ItemsControl.ItemsSource="{Binding GroupCommands}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<usercontrols:CsgoSettingsUc
+									DataContext="{Binding}" />
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</StackPanel>
+			</ScrollViewer>
+		</Grid>
+		<Grid
+			Name="RawEditGrid"
+			Row="2"
+			UIElement.Visibility="Collapsed">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="Auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+			</Grid.RowDefinitions>
+			<StackPanel
+				Grid.Row="0"
+				FrameworkElement.Margin="10"
+				Orientation="Horizontal">
+				<TextBlock
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="18"
+					TextBlock.FontWeight="Regular"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource Autoexeccfg}"
+					TextBlock.TextTrimming="CharacterEllipsis" />
+				<Button
+					Name="SaveButton"
+					Grid.Row="1"
+					FrameworkElement.Margin="10,0,0,0"
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.VerticalAlignment="Top"
+					UIElement.IsEnabled="False"
+					FrameworkElement.Style="{DynamicResource ApplyButtonStyle}"
+					Click="SaveButton_Click">
+					<StackPanel
+						FrameworkElement.Margin="8,2,8,2"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							FrameworkElement.Width="23"
+							FrameworkElement.Height="23"
+							FrameworkElement.Margin="0,0,5,0"
+							Control.Foreground="#FFFFFFFF"
+							Kind="ContentSaveOutline"
+							RenderOptions.BitmapScalingMode="Fant" />
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource save}"
+							TextBlock.TextTrimming="CharacterEllipsis" />
+					</StackPanel>
+				</Button>
+			</StackPanel>
+			<Border
+				Grid.Row="1"
+				Border.Background="{x:Static ui:ThemeColors.darkestGrayColor}"
+				CornerRadius="20" />
+			<TextBox
+				Name="ConfigTextBox"
+				Grid.Row="1"
+				FrameworkElement.Margin="20"
+				Control.HorizontalContentAlignment="Left"
+				Control.VerticalContentAlignment="Top"
+				AcceptsReturn="True"
+				AcceptsTab="True"
+				Control.Background="#00FFFFFF"
+				CaretBrush="#FFFFFFFF"
+				Control.FontSize="16"
+				Control.FontWeight="Medium"
+				Control.Foreground="#FFFFFFFF"
+				Control.Template="{DynamicResource TextBoxTranparentControlTemplate}"
+				TextSearch.Text=""
+				TextWrapping="Wrap"
+				VerticalScrollBarVisibility="Auto"
+				KeyUp="ConfigTextBox_KeyUp" />
+		</Grid>
+	</Grid>
+</Page>

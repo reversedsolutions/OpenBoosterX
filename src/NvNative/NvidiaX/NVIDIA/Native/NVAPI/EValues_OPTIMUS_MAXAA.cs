@@ -1,0 +1,9 @@
+namespace NvidiaX.NVIDIA.Native.NVAPI;
+
+public enum EValues_OPTIMUS_MAXAA : uint
+{
+	OPTIMUS_MAXAA_MIN = 0u,
+	OPTIMUS_MAXAA_MAX = 16u,
+	OPTIMUS_MAXAA_NUM_VALUES = 2u,
+	OPTIMUS_MAXAA_DEFAULT = 0u
+}

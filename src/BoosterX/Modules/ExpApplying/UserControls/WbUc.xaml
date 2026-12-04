@@ -1,0 +1,102 @@
+<UserControl
+	x:Class="BoosterX.Modules.ExpApplying.UserControls.WbUc" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid
+		FrameworkElement.Margin="0,0,0,5"
+		Opacity="{Binding Opacity}"
+		UIElement.Visibility="{Binding Visibility}">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="auto" />
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+			<ColumnDefinition
+				ColumnDefinition.Width="auto" />
+			<ColumnDefinition
+				ColumnDefinition.Width="auto" />
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+		</Grid.RowDefinitions>
+		<Border
+			Grid.Column="0"
+			Grid.ColumnSpan="4"
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<mi:MaterialIcon
+			Grid.Column="0"
+			FrameworkElement.Width="25"
+			FrameworkElement.Height="25"
+			FrameworkElement.Margin="15"
+			Control.Foreground="#FFFFFFFF"
+			RenderOptions.BitmapScalingMode="Fant"
+			Kind="{Binding Icon}" />
+		<WrapPanel
+			Grid.Row="0"
+			Grid.Column="1"
+			FrameworkElement.Margin="0,15,0,15"
+			FrameworkElement.VerticalAlignment="Center"
+			Orientation="Horizontal">
+			<TextBlock
+				FrameworkElement.Margin="0,0,5,0"
+				TextBlock.FontSize="16"
+				TextBlock.FontWeight="Medium"
+				TextAlignment="Left"
+				TextBlock.Foreground="{Binding Color}"
+				TextBlock.Text="{Binding WhatWillBrake}" />
+			<TextBlock
+				FrameworkElement.Margin="0,0,5,0"
+				TextBlock.FontSize="16"
+				TextBlock.FontWeight="Regular"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource WontWorkBecause}"
+				TextAlignment="Left"
+				UIElement.Visibility="{Binding ReasonPrefixVisibility}" />
+			<TextBlock
+				TextBlock.FontSize="16"
+				TextBlock.FontWeight="Regular"
+				TextBlock.Foreground="#FF808080"
+				TextAlignment="Left"
+				TextBlock.TextWrapping="Wrap"
+				TextBlock.Text="{Binding DisablingServicesName}" />
+		</WrapPanel>
+		<TextBlock
+			Grid.Column="2"
+			FrameworkElement.Margin="10,0,10,0"
+			FrameworkElement.HorizontalAlignment="Left"
+			FrameworkElement.VerticalAlignment="Center"
+			TextBlock.FontSize="16"
+			TextBlock.FontWeight="Regular"
+			TextBlock.TextTrimming="CharacterEllipsis"
+			TextBlock.Foreground="{Binding StatusColor}"
+			Opacity="{Binding StatusOpacity}"
+			TextBlock.Text="{Binding StatusText}" />
+		<Button
+			Grid.Column="3"
+			FrameworkElement.Height="30"
+			FrameworkElement.Margin="0,0,15,0"
+			FrameworkElement.Style="{DynamicResource ApplyButtonStyle}"
+			ButtonBase.Command="{Binding Cancel}">
+			<StackPanel
+				FrameworkElement.Margin="12,0,12,0"
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center"
+				Orientation="Horizontal">
+				<mi:MaterialIcon
+					FrameworkElement.Width="16"
+					FrameworkElement.Height="16"
+					Control.Foreground="#FFFFFFFF"
+					Kind="Cancel"
+					RenderOptions.BitmapScalingMode="Fant" />
+				<TextBlock
+					FrameworkElement.Margin="10,0,0,0"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Medium"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource cancel}"
+					TextAlignment="Left" />
+			</StackPanel>
+		</Button>
+	</Grid>
+</UserControl>

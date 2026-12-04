@@ -1,0 +1,4324 @@
+[
+  {
+    "Id": "ba7d0d1a-d159-5c70-8f83-3f31e437207a",
+    "Name": "ReduceVisuals",
+    "IconPath": "FormatFont",
+    "Category": "WINVISUAL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "ONLYSAFE"
+    ],
+    "Level": 1,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+        "Key": "VisualFXSetting",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "3"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "Key": "TurnOffSPIAnimations",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "TaskbarAnimations",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\DWM",
+        "Key": "AlwaysHibernateThumbnails",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\Control Panel\\Desktop\\WindowMetrics",
+        "Key": "MinAnimate",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "ListviewAlphaSelect",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\DWM",
+        "Key": "EnableAeroPeek",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_BINARY",
+        "Path": "HKCU\\Control Panel\\Desktop",
+        "Key": "UserPreferencesMask",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "9E3E078012000000"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "9012038010000000"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_BINARY",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "Key": "ShellState",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "240000003EA8000000000000000000000000000001000000130000000000000063000000"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "240000003EA8000000000000000000000000000001000000130000000000000073000000"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "31c9fa22-ecc1-5aa4-9155-837503e37459",
+    "Name": "setsvisuals",
+    "Description": "setsvisualsdesc",
+    "Category": "WINVISUAL",
+    "Level": 3,
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "ADVANCED"
+    ],
+    "Type": "MULTI",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+        "Key": "VisualFXSetting",
+        "Values": [
+          {
+            "ValueName": "default",
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueName": "optimal",
+            "ValueTypes": [
+              "OPTIMAL"
+            ],
+            "Value": "3"
+          },
+          {
+            "ValueName": "bestest",
+            "ValueTypes": [
+              "BEST"
+            ],
+            "Value": "2"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+        "Key": "TurnOffSPIAnimations",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "TaskbarAnimations",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "OPTIMAL",
+              "BEST"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\DWM",
+        "Key": "AlwaysHibernateThumbnails",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "OPTIMAL",
+              "BEST"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\Control Panel\\Desktop\\WindowMetrics",
+        "Key": "MinAnimate",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "IconsOnly",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "BEST"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "ListviewShadow",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "ListviewAlphaSelect",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "OPTIMAL",
+              "BEST"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\Control Panel\\Desktop",
+        "Key": "DragFullWindows",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\DWM",
+        "Key": "EnableAeroPeek",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Control Panel\\Desktop",
+        "Key": "FontSmoothing",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          },
+          {
+            "ValueTypes": [
+              "BEST"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_BINARY",
+        "Path": "HKCU\\Control Panel\\Desktop",
+        "Key": "UserPreferencesMask",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "9E3E078012000000"
+          },
+          {
+            "ValueTypes": [
+              "OPTIMAL",
+              "BEST"
+            ],
+            "Value": "9012038010000000"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_BINARY",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "Key": "ShellState",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "240000003EA8000000000000000000000000000001000000130000000000000063000000"
+          },
+          {
+            "ValueTypes": [
+              "OPTIMAL",
+              "BEST"
+            ],
+            "Value": "240000003EA8000000000000000000000000000001000000130000000000000073000000"
+          }
+        ]
+      }
+    ],
+    "IconPath": "FormatFont",
+    "WillBrake": [
+      "WBSMOOTHFONT"
+    ]
+  },
+  {
+    "Id": "f93fae08-c14d-5661-a366-43ab65cf91db",
+    "Name": "setstrans",
+    "Description": "setstransdesc",
+    "Category": "WINVISUAL",
+    "Level": 3,
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "Key": "EnableTransparency",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+        "Key": "EnableBlurBehind",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ],
+    "IconPath": "SquareOpacity"
+  },
+  {
+    "Id": "ec625ad6-e158-5211-a7d8-64e97f4f14fb",
+    "Name": "WallpaperCompression",
+    "IconPath": "ImageSizeSelectLarge",
+    "Category": "WINVISUAL",
+    "Arguments": [],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Control Panel\\Desktop",
+        "Key": "JPEGImportQuality",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "100"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "e7513fb6-5905-5898-b8c9-38f5bba3b660",
+    "Name": "DynamicLightsW11",
+    "Description": "DynamicLightsW11Desc",
+    "IconPath": "TelevisionAmbientLight",
+    "Category": "WINVISUAL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [
+      "W10"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Lighting",
+        "Key": "AmbientLightingEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Lighting",
+        "Key": "ControlledByForegroundApp",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "7621e47c-97f1-59b7-9a9b-4c5a29eccbb7",
+    "Name": "WebSearchApp",
+    "Description": "WebSearchAppDesc",
+    "IconPath": "SearchWeb",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [],
+    "OnWith": [
+      "SearchWebView2"
+    ],
+    "Level": 1,
+    "RamInMB": 50,
+    "RamUsageSources": {
+      "Services": [
+        "WSearch"
+      ],
+      "Processes": [
+        "SearchHost",
+        "SearchApp"
+      ],
+      "ChildProcesses": [
+        {
+          "ParentProcesses": [
+            "SearchHost",
+            "SearchApp"
+          ],
+          "Processes": [
+            "msedgewebview2"
+          ]
+        }
+      ]
+    },
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+        "Key": "DisableSearchBoxSuggestions",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "Key": "BingSearchEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "Key": "AllowIndexingEncryptedStoresOrItems",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "Key": "AlwaysUseAutoLangDetection",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "Key": "AllowSearchToUseLocation",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "Key": "DisableWebSearch",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "Key": "ConnectedSearchUseWeb",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "Key": "AllowCloudSearch",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "Key": "BingSearchEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "c92e1a3e-ccc4-5d75-9237-8b50df147397",
+    "Name": "SearchWebView2",
+    "Description": "SearchWebView2Desc",
+    "IconPath": "WebOff",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [
+      "WINBUILD_18964"
+    ],
+    "OffWith": [
+      "WebSearchApp",
+      "WindowsCopilot",
+      "NewsAndInterests",
+      "W11Widgets",
+      "ShowChatW11"
+    ],
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "SearchHost",
+        "SearchApp"
+      ],
+      "ChildProcesses": [
+        {
+          "ParentProcesses": [
+            "SearchHost",
+            "SearchApp"
+          ],
+          "Processes": [
+            "msedgewebview2"
+          ]
+        }
+      ]
+    },
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "WABF",
+        "Path": "37926450",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "13f46055-4521-5a7d-b53f-1aae678fde87",
+    "Name": "WelcomeFeatures",
+    "IconPath": "HomeSearchOutline",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "Level": 1,
+    "RamInMB": 50,
+    "RamUsageSources": {
+      "Services": [
+        "WpnService"
+      ],
+      "Processes": [
+        "RuntimeBroker",
+        "ShellExperienceHost"
+      ]
+    },
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "Key": "DisableWindowsConsumerFeatures",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "7c746c50-61d4-5d6d-99df-18985f0a8483",
+    "Name": "SuggestedAppsStartMenu",
+    "Description": "SuggestedAppsStartMenuDesc",
+    "IconPath": "TableBorder",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [
+      "W11"
+    ],
+    "Level": 1,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+        "Key": "SystemPaneSuggestionsEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "ff39ca49-369f-5e4f-9811-e5092af1597c",
+    "Name": "SuggestedAppsStartMenu",
+    "Description": "SuggestedAppsStartMenuDesc",
+    "IconPath": "TableBorder",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [
+      "W10",
+      "WINBUILDMAX_26299"
+    ],
+    "Level": 1,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Start",
+        "Key": "HideRecommendedSection",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+        "Key": "HideRecommendedSection",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Education",
+        "Key": "IsEducationEnvironment",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "68d60688-2e0f-4f19-afe6-950f53b4fc84",
+    "Name": "StartMenuRecommendations26H2",
+    "Description": "StartMenuRecommendations26H2Desc",
+    "IconPath": "TableBorder",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [
+      "W10",
+      "WINBUILD_26300",
+      "WINBUILDMAX_26300"
+    ],
+    "Level": 1,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "Start_IrisRecommendations",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "6aeb1733-1904-5b9c-adc5-e94e86cd6b91",
+    "Name": "WindowsCopilot",
+    "Description": "WindowsCopilotDesc",
+    "IconPath": "RobotDeadOutline",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [
+      "W10"
+    ],
+    "OnWith": [
+      "SearchWebView2"
+    ],
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "Copilot",
+        "WindowsCopilot"
+      ],
+      "ChildProcesses": [
+        {
+          "ParentProcesses": [
+            "Copilot",
+            "WindowsCopilot"
+          ],
+          "Processes": [
+            "msedgewebview2"
+          ]
+        }
+      ]
+    },
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+        "Key": "TurnOffWindowsCopilot",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+        "Key": "DisableAIDataAnalysis",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "f86e3daf-27e5-5130-a293-f18f76df036e",
+    "Name": "NewsAndInterests",
+    "Description": "NewsAndInterestsDesc",
+    "IconPath": "Newspaper",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "ADVANCED"
+    ],
+    "NoSupport": [
+      "W11"
+    ],
+    "OnWith": [
+      "SearchWebView2"
+    ],
+    "Level": 1,
+    "RamInMB": 200,
+    "RamUsageSources": {
+      "Services": [
+        "WpnService"
+      ],
+      "Processes": [
+        "NewsAndInterests",
+        "SearchHost",
+        "SearchApp",
+        "Widgets"
+      ],
+      "ChildProcesses": [
+        {
+          "ParentProcesses": [
+            "NewsAndInterests",
+            "SearchHost",
+            "SearchApp",
+            "Widgets"
+          ],
+          "Processes": [
+            "msedgewebview2"
+          ]
+        }
+      ]
+    },
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "Key": "AllowNewsAndInterests",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Feeds",
+        "Key": "EnableFeeds",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Feeds",
+        "Key": "EnShellFeedsTaskbarViewMode",
+        "ValueFormat": "HEX",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "34a748f9"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "9d402d"
+          }
+        ]
+      }
+    ]
+  }
+  /*{*/
+  /*  "Name": "RemoveFonts",*/
+  /*  "Description": "RemoveFontsDesc",*/
+  /*  "IconPath": "Newspaper",*/
+  /*  "Arguments": [ "LEVEL" ],*/
+  /*  "NoSupport": [],*/
+  /*  "Level": 2,*/
+  /*  "Type": "DOUBLE",*/
+  /*  "Tweaks": [*/
+  /*    {*/
+  /*      "TweakType": "EMBEDDEDTWEAK",*/
+  /*      "Path": "REMOVEFONTS",*/
+  /*      "Key": "",*/
+  /*      "Values": [*/
+  /*        {*/
+  /*          "ValueTypes": [ "BEST", "OFF" ],*/
+  /*          "Value": "JustForCheck"*/
+  /*        }*/
+  /*      ]*/
+  /*    },*/
+  /*    {*/
+  /*      "TweakType": "CHECK",*/
+  /*      "Path": "REMOVEFONTS",*/
+  /*      "Key": "",*/
+  /*      "Values": []*/
+  /*    }*/
+  /*  ]*/
+  /*},*/,
+  {
+    "Id": "239f08f6-0d70-5882-b016-39156f78429e",
+    "Name": "DualBootContextMenu",
+    "Description": "DualBootContextMenuDesc",
+    "IconPath": "MenuOpen",
+    "Category": "WINCONTEXTMENU",
+    "Arguments": [ "PRO" ],
+    "NoSupport": [
+      "DUALBOOT"
+    ],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "CHECK",
+        "Path": "DUALBOOTCONTEXTMENU",
+        "Key": "",
+        "Values": []
+      },
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "DUALBOOTCONTEXTMENU",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "3eed624b-85bd-5e5f-8851-4ec00718d139",
+    "Name": "RamCacheContextMenu",
+    "Description": "RamCacheContextMenuDesc",
+    "IconPath": "Memory",
+    "Category": "WINCONTEXTMENU",
+    "Arguments": [ "PRO" ],
+    "NoSupport": [],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "CHECK",
+        "Path": "RAMCACHECONTEXTMENU",
+        "Key": "",
+        "Values": []
+      },
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "RAMCACHECONTEXTMENU",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "a4ef9ac8-8741-5171-a8d7-d08e7181b0d9",
+    "Name": "JunkCleanupContextMenu",
+    "Description": "JunkCleanupContextMenuDesc",
+    "IconPath": "Broom",
+    "Category": "WINCONTEXTMENU",
+    "Arguments": [ "PRO" ],
+    "NoSupport": [],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "CHECK",
+        "Path": "JUNKCLEANUPCONTEXTMENU",
+        "Key": "",
+        "Values": []
+      },
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "JUNKCLEANUPCONTEXTMENU",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "b9c8e70a-425c-560a-a0ef-c4a64425f776",
+    "Name": "PowerSchemeContextMenu",
+    "Description": "PowerSchemeContextMenuDesc",
+    "IconPath": "PowerSettings",
+    "Category": "WINCONTEXTMENU",
+    "Arguments": [ "PRO" ],
+    "NoSupport": [],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "CHECK",
+        "Path": "POWERSCHEMECONTEXTMENU",
+        "Key": "",
+        "Values": []
+      },
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "POWERSCHEMECONTEXTMENU",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "1cf544e7-ca44-54da-b397-c3e55b08cf43",
+    "Name": "CreateDeveloperFilesContextMenu",
+    "Description": "CreateDeveloperFilesContextMenuDesc",
+    "IconPath": "FilePlusOutline",
+    "Category": "WINCONTEXTMENU",
+    "Arguments": [
+      "TWEAKERMODE"
+    ],
+    "NoSupport": [],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\.bat\\ShellNew",
+        "Key": "NullFile",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\.ps1",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "ps1legacy"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\ps1legacy",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PowerShell Script"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\ps1legacy",
+        "Key": "FriendlyTypeName",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PowerShell Script"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\.ps1\\ShellNew",
+        "Key": "NullFile",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\.ps1\\ShellNew",
+        "Key": "ItemName",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PowerShell Script"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\.reg\\ShellNew",
+        "Key": "NullFile",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "28bc3c47-2add-52d8-b822-aa7ae631ee89",
+    "Name": "W11Widgets",
+    "Description": "W11WidgetsDesc",
+    "IconPath": "WidgetsOutline",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "ADVANCED",
+      "TRUSTED"
+    ],
+    "NoSupport": [
+      "W10"
+    ],
+    "OnWith": [
+      "SearchWebView2"
+    ],
+    "RamInMB": 200,
+    "RamUsageSources": {
+      "Services": [
+        "WpnService"
+      ],
+      "Processes": [
+        "Widgets",
+        "WidgetService",
+        "WindowsWidget"
+      ],
+      "ChildProcesses": [
+        {
+          "ParentProcesses": [
+            "Widgets",
+            "WidgetService",
+            "WindowsWidget"
+          ],
+          "Processes": [
+            "msedgewebview2"
+          ]
+        }
+      ]
+    },
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+        "Key": "AllowNewsAndInterests",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 2
+  },
+  {
+    "Id": "7b542876-25ed-5df3-858f-a1dce125150f",
+    "Name": "ShowChatW11",
+    "Description": "ShowChatW11Desc",
+    "IconPath": "ForumOutline",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [
+      "W10",
+      "WINBUILDMAX_22630"
+    ],
+    "OnWith": [
+      "SearchWebView2"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "TaskbarMn",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "ms-teams",
+        "MSTeams",
+        "Teams"
+      ]
+    }
+  },
+  {
+    "Id": "010f2787-a0fc-5934-8221-40ae4f24d14e",
+    "Name": "Spotlight",
+    "IconPath": "ImageText",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "Key": "DisableWindowsSpotlightFeatures",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "Key": "DisableWindowsSpotlightWindowsWelcomeExperience",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "Key": "DisableWindowsSpotlightOnActionCenter",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "Key": "DisableWindowsSpotlightOnSettings",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+        "Key": "DisableThirdPartySuggestions",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+        "Key": "{2cc5ca98-6485-489a-920e-b3e88a6ccce3}",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "80f9dae7-fe07-5f6d-a886-da5c148b1e78",
+    "Name": "Cortana",
+    "Description": "cortanadescription",
+    "IconPath": "RobotOffOutline",
+    "Category": "WINSEARCH",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [
+      "CHECKCORTANA"
+    ],
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "Cortana",
+        "SearchUI"
+      ]
+    },
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+        "Key": "CortanaConsent",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+        "Key": "AllowCortana",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\VoiceActivation\\UserPreferenceForAllApps",
+        "Key": "AgentActivationEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsActivateWithVoice",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "\\Microsoft\\Windows\\Speech\\SpeechModelDownloadTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\VoiceActivation\\UserPreferenceForAllApps",
+        "Key": "AgentActivationOnLockScreenEnabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+        "Key": "LetAppsActivateWithVoiceAboveLock",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "2"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+        "Key": "HasAccepted",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "e541d8ea-e043-5625-9b2c-d698ba0b7e83",
+    "Name": "HideMostUsedApps",
+    "IconPath": "AppsBox",
+    "Description": "HideMostUsedAppsDesc",
+    "Category": "WINSEARCH",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "Start_TrackProgs",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "b5876d84-98a8-588d-99f9-6f4e4fc83e96",
+    "Name": "OldContextMenu",
+    "Description": "OldContextMenuDesc",
+    "IconPath": "MenuOpen",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [
+      "W10"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "d97dd086-2e38-55a4-94c1-e4a627059b4d",
+    "Name": "ShowAllIconsInTaskBar",
+    "Description": "ShowAllIconsInTaskBarDesc",
+    "IconPath": "DotsHorizontal",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "Key": "EnableAutoTray",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "47a23ca1-5c37-532a-8c7f-71704d3ce036",
+    "Name": "TaskbarEndTask",
+    "Description": "TaskbarEndTaskDesc",
+    "IconPath": "CloseBoxOutline",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "EXPERT"
+    ],
+    "NoSupport": [
+      "W10"
+    ],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+        "Key": "TaskbarEndTask",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  }
+  /*{*/
+  /*  "Name": "RestorePreviousFolderWindows",*/
+  /*  "Description": "RestorePreviousFolderWindowsDesc",*/
+  /*  "IconPath": "FolderRefreshOutline",*/
+  /*  "Category": "WINSHELL",*/
+  /*  "Arguments": [ "VISIBLETWEAKS" ],*/
+  /*  "NoSupport": [],*/
+  /*  "Level": 0,*/
+  /*  "Type": "DOUBLE",*/
+  /*  "Tweaks": [*/
+  /*    {*/
+  /*      "TweakType": "REG",*/
+  /*      "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",*/
+  /*      "Key": "PersistBrowsers",*/
+  /*      "Values": [*/
+  /*        { "ValueTypes": [ "BEST", "ON" ], "Value": "1" },*/
+  /*        { "ValueTypes": [ "BEST", "OFF" ], "Value": "Null" }*/
+  /*      ]*/
+  /*    }*/
+  /*  ]*/
+  /*},*/,
+  {
+    "Id": "cf810e9a-1ba1-549a-ad5a-48a2e9d904eb",
+    "Name": "OldBatteryFlyout",
+    "Description": "OldBatteryFlyoutDesc",
+    "IconPath": "HomeBatteryOutline",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [
+      "W11",
+      "PC"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ImmersiveShell",
+        "Key": "UseWin32BatteryFlyout",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "f5ad754c-b511-5e9d-9840-3465ee12b681",
+    "Name": "OldPhotoViewer",
+    "Description": "OldPhotoViewerDesc",
+    "IconPath": "Image",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".bmp",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".dib",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".gif",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".jfif",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".jpe",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".jpeg",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".jpg",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".jxr",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+        "Key": ".png",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "PhotoViewer.FileAssoc.Tiff"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "aceab92b-44dd-5a94-8652-bf753cff6e4d",
+    "Name": "TrackDocs1",
+    "Description": "TrackDocs1Desc",
+    "IconPath": "ClipboardTextClockOutline",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "Key": "ShowRecent",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "Key": "ShowFrequent",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "17de1346-3d81-5395-ad96-9bf264c01f5c",
+    "Name": "TrackDocs2",
+    "Description": "TrackDocs2Desc",
+    "IconPath": "History",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "Start_TrackDocs",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "2f96b2f9-90c3-52fa-a5eb-072daf6d9304",
+    "Name": "ContextMenuDelay",
+    "Description": "ContextMenuDelayDesc",
+    "IconPath": "ClipboardTextClock",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "MULTI",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CURRENT_USER\\Control Panel\\Desktop",
+        "Key": "MenuShowDelay",
+        "Values": [
+          {
+            "ValueName": "400ms(Def)",
+            "ValueTypes": [
+              "DEFAULT"
+            ],
+            "Value": "400"
+          },
+          {
+            "ValueName": "20ms",
+            "ValueTypes": [
+              "OPTIMAL"
+            ],
+            "Value": "20"
+          },
+          {
+            "ValueName": "0ms",
+            "ValueTypes": [
+              "BEST"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "c141f83f-551f-5cbe-9db7-9204933af003",
+    "Name": "ShowTaskViewButton",
+    "Description": "ShowTaskViewButtonDesc",
+    "IconPath": "ViewCarouselOutline",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "ShowTaskViewButton",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "886f1469-b194-54e1-9ee8-5f73b7aa8368",
+    "Name": "BoostStartupTime",
+    "Description": "BoostStartupTimeDesc",
+    "IconPath": "CarSpeedLimiter",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "LEVEL"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_26199"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "Key": "StartupDelayInMSec",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "ON"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+        "Key": "WaitforIdleState",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "ON"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 3
+  },
+  {
+    "Id": "605c6715-70c0-57e9-8dbe-fc87028880df",
+    "Name": "LockScreen",
+    "IconPath": "Lock",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Policies\\Microsoft\\Windows\\Personalization",
+        "Key": "NoLockScreen",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  }
+  /*{*/
+  /*  "Name": "OldAltTab",*/
+  /*  "IconPath": "KeyboardTab",*/
+  /*  "Category": "WINSHELL",*/
+  /*  "Arguments": [ "VISIBLETWEAKS", "EXPERIMENTAL" ],*/
+  /*  "NoSupport": [*/
+  /*    "W11"*/
+  /*  ],*/
+  /*  "Type": "DOUBLE",*/
+  /*  "Tweaks": [*/
+  /*    {*/
+  /*      "TweakType": "REG",*/
+  /*      "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",*/
+  /*      "Key": "AltTabSettings",*/
+  /*      "Values": [*/
+  /*        {*/
+  /*          "ValueTypes": [ "DEFAULT", "OFF" ],*/
+  /*          "Value": "Null"*/
+  /*        },*/
+  /*        {*/
+  /*          "ValueTypes": [ "BEST", "ON" ],*/
+  /*          "Value": "1"*/
+  /*        }*/
+  /*      ]*/
+  /*    }*/
+  /*  ]*/
+  /*},*/,
+  {
+    "Id": "5b51e131-a5fa-5af4-9aa4-54016e86115c",
+    "Name": "setskeyboardshift",
+    "Description": "setskeyboardshiftdesc",
+    "IconPath": "Keyboard",
+    "Category": "WININPUT",
+    "Arguments": [
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\Control Panel\\Accessibility\\StickyKeys",
+        "Key": "Flags",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "506"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "510"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\Control Panel\\Accessibility\\Keyboard Response",
+        "Key": "Flags",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "122"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "126"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCU\\Control Panel\\Accessibility\\ToggleKeys",
+        "Key": "Flags",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL",
+              "OFF"
+            ],
+            "Value": "58"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "62"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "093bdf06-5d53-514b-8cce-adfca6726876",
+    "Name": "TextAndHandWritingCollection",
+    "IconPath": "TextBoxEditOutline",
+    "Description": "TextAndHandWritingCollectionDesc",
+    "Category": "WININPUT",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Policies\\Microsoft\\InputPersonalization",
+        "Key": "RestrictImplicitInkCollection",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Policies\\Microsoft\\InputPersonalization",
+        "Key": "RestrictImplicitInkCollection",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Policies\\Microsoft\\InputPersonalization",
+        "Key": "RestrictImplicitTextCollection",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Policies\\Microsoft\\InputPersonalization",
+        "Key": "RestrictImplicitTextCollection",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\HandwritingErrorReports",
+        "Key": "PreventHandwritingErrorReports",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Policies\\Microsoft\\Windows\\HandwritingErrorReports",
+        "Key": "PreventHandwritingErrorReports",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\TabletPC",
+        "Key": "PreventHandwritingDataSharing",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\Software\\Policies\\Microsoft\\Windows\\TabletPC",
+        "Key": "PreventHandwritingDataSharing",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\InputPersonalization",
+        "Key": "AllowInputPersonalization",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\InputPersonalization\\TrainedDataStore",
+        "Key": "HarvestContacts",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "47f3eba7-0f15-5f39-9198-6ece300e5d9f",
+    "Name": "FeedbackOnWrite",
+    "IconPath": "Typewriter",
+    "Description": "FeedbackOnWriteDesc",
+    "Category": "WININPUT",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Input\\TIPC",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\SOFTWARE\\Microsoft\\Input\\TIPC",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "74f4c8d5-139c-57ed-af68-c9717e074339",
+    "Name": "MobSync",
+    "Description": "MobSyncDesc",
+    "IconPath": "Sync",
+    "Category": "WINFEATURES",
+    "Arguments": [
+      "LEVEL",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\AppSync",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Accessibility",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Personalization",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\BrowserSettings",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\SettingSync\\Groups\\Windows",
+        "Key": "Enabled",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\mobsync.exe",
+        "Key": "Debugger",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "systray.exe"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "CscService"
+      ],
+      "Processes": [
+        "mobsync"
+      ]
+    }
+  },
+  {
+    "Id": "4593d61d-f40c-5952-8007-ff6af0002f71",
+    "Name": "MobilityCenter",
+    "IconPath": "Laptop",
+    "Category": "WINFEATURES",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\MobilityCenter",
+        "Key": "NoMobilityCenter",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "cbc981be-8eae-5ba2-9d93-c51d67a26a7b",
+    "Name": "WiFiSense",
+    "IconPath": "WifiCog",
+    "Description": "WiFiSenseDesc",
+    "Category": "WINFEATURES",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS",
+      "ADVANCED"
+    ],
+    "NoSupport": [
+      "WINBUILDMAX_16299"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowWiFiHotSpotReporting",
+        "Key": "value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\default\\WiFi\\AllowAutoConnectToWiFiSenseHotspots",
+        "Key": "value",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\WcmSvc\\wifinetworkmanager\\config",
+        "Key": "AutoConnectAllowedOEM",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "1978f5b5-cec2-5ac1-b56c-b8387bf0b450",
+    "Name": "StepsRecorder",
+    "IconPath": "FileDocumentAlertOutline",
+    "Description": "StepsRecorderDesc",
+    "Category": "WINFEATURES",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+        "Key": "DisableUAR",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "b5b098d0-04f1-52af-8ddb-3a1a2e729675",
+    "Name": "ActivityFeed",
+    "IconPath": "TextBoxPlusOutline",
+    "Description": "ActivityFeedDesc",
+    "Category": "WINFEATURES",
+    "Level": 1,
+    "RamUsageSources": {
+      "Services": [
+        "CDPSvc"
+      ],
+      "Processes": [
+        "PhoneExperienceHost",
+        "YourPhone"
+      ]
+    },
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+        "Key": "EnableActivityFeed",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "13209d51-1789-55b2-9c67-4bcd9f528569",
+    "Name": "WebSiteAccessToLangList",
+    "IconPath": "WebBox",
+    "Description": "WebSiteAccessToLangListDesc",
+    "Category": "WINFEATURES",
+    "Level": 1,
+    "Arguments": [
+      "LEVEL",
+      "VISIBLETWEAKS"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKCU\\Control Panel\\International\\User Profile",
+        "Key": "HttpAcceptLanguageOptOut",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "ce9e8ce1-2310-5f59-9499-6d911fee32cd",
+    "Name": "RunAsTrusted",
+    "Description": "RunAsTrustedDesc",
+    "IconPath": "ShieldCheckOutline",
+    "Category": "WINCONTEXTMENU",
+    "Arguments": [
+      "TRUSTED",
+      "EXPERT"
+    ],
+    "NoSupport": [],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "CHECK",
+        "Path": "RUNTRUSTED",
+        "Key": "",
+        "Values": []
+      },
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "RUNTRUSTEDTWEAK",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "7bed5c17-219e-5985-8a62-6afb5275fa31",
+    "Name": "TakeOwnership",
+    "Description": "TakeOwnershipDesc",
+    "IconPath": "AccountLockOpenOutline",
+    "Category": "WINCONTEXTMENU",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "TRUSTED",
+      "EXPERT"
+    ],
+    "NoSupport": [],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCR\\*\\shell\\runas",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "TakeOwnership",
+            "LocValue": true
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCR\\*\\shell\\runas",
+        "Key": "HasLUAShield",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCR\\*\\shell\\runas",
+        "Key": "NoWorkingDirectory",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCR\\*\\shell\\runas",
+        "Key": "NeverDefault",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\*\\shell\\runas\\command",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant *S-1-3-4:F /c /l"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\*\\shell\\runas\\command",
+        "Key": "IsolatedCommand",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant *S-1-3-4:F /c /l"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Microsoft.PowerShellScript.1\\shell\\runas",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "TakeOwnership",
+            "LocValue": true
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Microsoft.PowerShellScript.1\\shell\\runas",
+        "Key": "HasLUAShield",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Microsoft.PowerShellScript.1\\shell\\runas",
+        "Key": "NoWorkingDirectory",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Microsoft.PowerShellScript.1\\shell\\runas",
+        "Key": "NeverDefault",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Microsoft.PowerShellScript.1\\shell\\runas\\command",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant *S-1-3-4:F /c /l"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Microsoft.PowerShellScript.1\\shell\\runas\\command",
+        "Key": "IsolatedCommand",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant *S-1-3-4:F /c /l"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\ps1file\\shell\\runas",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "TakeOwnership",
+            "LocValue": true
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\ps1file\\shell\\runas",
+        "Key": "HasLUAShield",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\ps1file\\shell\\runas",
+        "Key": "NoWorkingDirectory",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\ps1file\\shell\\runas",
+        "Key": "NeverDefault",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\ps1file\\shell\\runas\\command",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant *S-1-3-4:F /c /l"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\ps1file\\shell\\runas\\command",
+        "Key": "IsolatedCommand",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant *S-1-3-4:F /c /l"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Directory\\shell\\runas",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "TakeOwnership",
+            "LocValue": true
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Directory\\shell\\runas",
+        "Key": "HasLUAShield",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Directory\\shell\\runas",
+        "Key": "NoWorkingDirectory",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Directory\\shell\\runas",
+        "Key": "NeverDefault",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": ""
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Directory\\shell\\runas\\command",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant *S-1-3-4:F /c /l"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKEY_CLASSES_ROOT\\Directory\\shell\\runas\\command",
+        "Key": "IsolatedCommand",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant *S-1-3-4:F /c /l"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "b7a6190e-df56-518b-9980-a8e43c6d6c01",
+    "Name": "ShowSecondsInSystemClock",
+    "Description": "ShowSecondsInSystemClockDesc",
+    "IconPath": "WrenchClockOutline",
+    "Category": "WINSHELL",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "EXPERT"
+    ],
+    "NoSupport": [],
+    "Level": 0,
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+        "Key": "ShowSecondsInSystemClock",
+        "Values": [
+          {
+            "ValueTypes": [
+              "ON",
+              "BEST"
+            ],
+            "Value": "1"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ]
+  }
+  /*{*/
+  /*  "Name": "NumlockOnStartUp",*/
+  /*  "Description": "NumlockOnStartUpDesc",*/
+  /*  "IconPath": "Numeric0Box",*/
+  /*  "Arguments": [ "VISIBLETWEAKS" ],*/
+  /*  "NoSupport": [],*/
+  /*  "Type": "DOUBLE",*/
+  /*  "Tweaks": [*/
+  /*    {*/
+  /*      "TweakType": "REG",*/
+  /*      "Path": "HKEY_CURRENT_USER\\Control Panel\\Keyboard",*/
+  /*      "Key": "InitialKeyboardIndicators",*/
+  /*      "ValueFormat": "HEX",*/
+  /*      "Values": [*/
+  /*        {*/
+  /*          "ValueTypes": [ "BEST", "ON" ],*/
+  /*          "Value": "80000002"*/
+  /*        },*/
+  /*        {*/
+  /*          "ValueTypes": [ "DEFAULT", "OFF" ],*/
+  /*          "Value": "0"*/
+  /*        }*/
+  /*      ]*/
+  /*    }*/
+  /*  ],*/
+  /*  "Level": 0*/
+  /*},*/
+  /*{*/
+  /*  "Name": "ReplaceDWM",*/
+  /*  "Description": "ReplaceDWM",*/
+  /*  "IconPath": "EmoticonDeadOutline",*/
+  /*  "Arguments": [ "TRUSTED"],*/
+  /*  "NoSupport": [],*/
+  /*  "Type": "DOUBLE",*/
+  /*  "Tweaks": [*/
+  /*    {*/
+  /*      "TweakType": "EMBEDDEDTWEAK",*/
+  /*      "Path": "DWMOFFTWEAK",*/
+  /*      "Key": "",*/
+  /*      "Values": [*/
+  /*        {*/
+  /*          "ValueTypes": [ "BEST", "OFF" ],*/
+  /*          "Value": "JustForCheck"*/
+  /*        }*/
+  /*      ]*/
+  /*    },*/
+  /*    {*/
+  /*      "TweakType": "CHECK",*/
+  /*      "Path": "DEFENDER",*/
+  /*      "Key": "",*/
+  /*      "Values": []*/
+  /*    }*/
+  /*  ]*/
+  /*}*/
+]

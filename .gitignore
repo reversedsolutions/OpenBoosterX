@@ -1,0 +1,57 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ARM64/
+build/
+out/
+dist/
+distribution/
+artifacts/
+
+# Visual Studio & IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.sln.iml
+*.dbmdl
+*.jfm
+*.ncb
+*.sdf
+*.opensdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+*_wpftmp.csproj
+
+# Compiled intermediates & logs
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.tlog
+*.log
+*.cache
+*.tmp
+*.swp
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+ehthumbs.db
+
+# Python
+__pycache__/
+*.pyc

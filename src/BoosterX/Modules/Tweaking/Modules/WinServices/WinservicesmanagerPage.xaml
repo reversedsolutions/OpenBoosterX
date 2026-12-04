@@ -1,0 +1,518 @@
+<Page
+	x:Class="BoosterX.Modules.Tweaking.Modules.WinServices.WinservicesmanagerPage" xmlns:loading="clr-namespace:BoosterX.Modules.Common.UserControls.Loading" xmlns:usercontrols="clr-namespace:BoosterX.Modules.Tweaking.Modules.WinServices.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	x:Name="ServicesObject"
+	Title="Services">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="100" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<Grid
+			Row="0"
+			Column="0"
+			FrameworkElement.Width="625"
+			FrameworkElement.HorizontalAlignment="Left">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.VerticalAlignment="Center"
+				Orientation="Vertical">
+				<Grid>
+					<StackPanel
+						FrameworkElement.HorizontalAlignment="Stretch"
+						FrameworkElement.VerticalAlignment="Center"
+						Orientation="Horizontal">
+						<Button
+							Name="RevertServicesButton"
+							FrameworkElement.Width="200"
+							FrameworkElement.Height="36"
+							FrameworkElement.Margin="6.5,0,0,0"
+							Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+							FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+							Click="RevertServicesButton_Click">
+							<ContentControl.Content>
+								<StackPanel
+									Orientation="Horizontal">
+									<Image
+										FrameworkElement.Width="15"
+										FrameworkElement.Margin="0,0,8,0"
+										Image.Source="{StaticResource SpeedometerLow}" />
+									<TextBlock
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AllServicesDefault}"
+										TextBlock.TextTrimming="CharacterEllipsis" />
+								</StackPanel>
+							</ContentControl.Content>
+						</Button>
+						<Button
+							Name="RevertDriversButton"
+							FrameworkElement.Width="220"
+							FrameworkElement.Height="36"
+							FrameworkElement.Margin="4,0,0,0"
+							Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+							FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+							Click="RevertDriversButton_Click">
+							<ContentControl.Content>
+								<StackPanel
+									Orientation="Horizontal">
+									<Image
+										FrameworkElement.Width="15"
+										FrameworkElement.Margin="0,0,8,0"
+										Image.Source="{StaticResource SpeedometerLow}" />
+									<TextBlock
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AllDriversDefault}"
+										TextBlock.TextTrimming="CharacterEllipsis" />
+								</StackPanel>
+							</ContentControl.Content>
+						</Button>
+					</StackPanel>
+					<Button
+						Name="RefreshButton"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="0,0,5,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						Click="RefreshButton_Click">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource RefreshIcon}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource update}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+				</Grid>
+				<Border
+					FrameworkElement.Height="auto"
+					FrameworkElement.Margin="6.5,10,6.5,0">
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+						</Grid.ColumnDefinitions>
+						<Grid
+							Column="0">
+							<Border
+								Border.Background="#FF508BFF"
+								CornerRadius="15"
+								Opacity="0.15" />
+							<TextBox
+								Name="SearchTextBox"
+								FrameworkElement.Height="36"
+								Control.Padding="12,0,0,0"
+								Control.HorizontalContentAlignment="Left"
+								Control.VerticalContentAlignment="Center"
+								Control.Background="#00FFFFFF"
+								CaretBrush="{x:Static ui:ThemeColors.mainColor3}"
+								Control.FontSize="17"
+								Control.FontWeight="Regular"
+								Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								Control.Template="{StaticResource TextBoxBaseControlTemplate}"
+								TextBox.Text="{DynamicResource Search}"
+								GotFocus="SearchTextBox_GotFocus"
+								KeyUp="SearchTextBox_KeyUp"
+								LostFocus="SearchTextBox_LostFocus" />
+						</Grid>
+						<Button
+							Grid.Column="0"
+							FrameworkElement.Width="36"
+							FrameworkElement.Height="36"
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.HorizontalAlignment="Right"
+							Click="OnClick">
+							<ContentControl.Content>
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Height="15"
+									Image.Source="{StaticResource XSvg}" />
+							</ContentControl.Content>
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type Button}">
+									<Setter
+										Property="Control.Template">
+										<Setter.Value>
+											<ControlTemplate
+												TargetType="{x:Type Button}">
+												<Button
+													Control.BorderBrush="#FFFFFFFF"
+													Control.BorderThickness="2"
+													ContentControl.Content="{TemplateBinding ContentControl.Content}"
+													Control.FontSize="{TemplateBinding Control.FontSize}"
+													Control.FontWeight="SemiBold"
+													Control.Foreground="#FFFFFFFF"
+													RenderOptions.BitmapScalingMode="Fant"
+													SnapsToDevicePixels="True">
+													<UIElement.Effect>
+														<DropShadowEffect
+															x:Name="xboxsam1"
+															BlurRadius="0"
+															Opacity="0"
+															ShadowDepth="0"
+															Color="#2E5CFF" />
+													</UIElement.Effect>
+													<FrameworkElement.Resources>
+														<ResourceDictionary>
+															<Style
+																x:Key="{x:Type Border}"
+																TargetType="{x:Type Border}">
+																<Setter
+																	Property="Border.CornerRadius"
+																	Value="10" />
+															</Style>
+															<Style
+																x:Key="{x:Type Button}"
+																TargetType="{x:Type Button}">
+																<Setter
+																	Property="Control.Background"
+																	Value="#00FFFFFF" />
+																<Setter
+																	Property="Control.Template">
+																	<Setter.Value>
+																		<ControlTemplate
+																			TargetType="{x:Type Button}">
+																			<Border
+																				Border.Background="{TemplateBinding Control.Background}">
+																				<ContentPresenter
+																					FrameworkElement.HorizontalAlignment="Center"
+																					FrameworkElement.VerticalAlignment="Center" />
+																			</Border>
+																		</ControlTemplate>
+																	</Setter.Value>
+																</Setter>
+															</Style>
+														</ResourceDictionary>
+													</FrameworkElement.Resources>
+													<FrameworkElement.Triggers>
+														<EventTrigger
+															RoutedEvent="Button.MouseEnter">
+															<BeginStoryboard>
+																<Storyboard>
+																	<DoubleAnimation
+																		Storyboard.TargetName="xboxsam1"
+																		Storyboard.TargetProperty="BlurRadius"
+																		From="0"
+																		To="20"
+																		Duration="0:0:0.1" />
+																	<DoubleAnimation
+																		BeginTime="0:0:0.1"
+																		Storyboard.TargetName="xboxsam1"
+																		Storyboard.TargetProperty="BlurRadius"
+																		From="20"
+																		To="15"
+																		Duration="0:0:0.25" />
+																	<DoubleAnimation
+																		Storyboard.TargetName="xboxsam1"
+																		Storyboard.TargetProperty="Opacity"
+																		From="0"
+																		To="1"
+																		Duration="0:0:0.0005" />
+																</Storyboard>
+															</BeginStoryboard>
+														</EventTrigger>
+														<EventTrigger
+															RoutedEvent="Button.MouseLeave">
+															<BeginStoryboard>
+																<Storyboard>
+																	<DoubleAnimation
+																		Storyboard.TargetName="xboxsam1"
+																		Storyboard.TargetProperty="BlurRadius"
+																		From="15"
+																		To="0"
+																		Duration="0:0:0.3" />
+																	<DoubleAnimation
+																		Storyboard.TargetName="xboxsam1"
+																		Storyboard.TargetProperty="Opacity"
+																		From="1"
+																		To="0"
+																		Duration="0:0:0.3" />
+																</Storyboard>
+															</BeginStoryboard>
+														</EventTrigger>
+													</FrameworkElement.Triggers>
+												</Button>
+												<ControlTemplate.Triggers>
+													<DataTrigger
+														Value="{StaticResource Search}"
+														Binding="{Binding ElementName=SearchTextBox, Path=Text}">
+														<TriggerBase.EnterActions>
+															<BeginStoryboard>
+																<Storyboard>
+																	<DoubleAnimation
+																		Storyboard.TargetProperty="Opacity"
+																		To="0"
+																		Duration="0:0:0.2">
+																		<DoubleAnimation.EasingFunction>
+																			<CircleEase
+																				EasingMode="EaseOut" />
+																		</DoubleAnimation.EasingFunction>
+																	</DoubleAnimation>
+																</Storyboard>
+															</BeginStoryboard>
+														</TriggerBase.EnterActions>
+														<TriggerBase.ExitActions>
+															<BeginStoryboard>
+																<Storyboard>
+																	<DoubleAnimation
+																		Storyboard.TargetProperty="Opacity"
+																		To="1"
+																		Duration="0:0:0.2">
+																		<DoubleAnimation.EasingFunction>
+																			<CircleEase
+																				EasingMode="EaseIn" />
+																		</DoubleAnimation.EasingFunction>
+																	</DoubleAnimation>
+																</Storyboard>
+															</BeginStoryboard>
+														</TriggerBase.ExitActions>
+													</DataTrigger>
+												</ControlTemplate.Triggers>
+											</ControlTemplate>
+										</Setter.Value>
+									</Setter>
+								</Style>
+							</FrameworkElement.Style>
+						</Button>
+						<StackPanel
+							Grid.Column="2"
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="17"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource ShowChanges}" />
+							<CheckBox
+								Name="ShowChangesCB"
+								FrameworkElement.Margin="5,0,0,0"
+								IsChecked="False"
+								FrameworkElement.Style="{DynamicResource InitialLeftOFFSwitchStyle}"
+								Checked="ShowChangesCB_Checked"
+								Unchecked="ShowChangesCB_Unchecked" />
+						</StackPanel>
+					</Grid>
+				</Border>
+			</StackPanel>
+		</Grid>
+		<Grid
+			Row="1"
+			Column="0"
+			FrameworkElement.Margin="0,10,0,0">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+			</Grid.ColumnDefinitions>
+			<loading:Loadingelements
+				x:Name="AnimationGif"
+				Grid.Row="1"
+				Grid.RowSpan="2"
+				Grid.Column="0"
+				FrameworkElement.VerticalAlignment="Top"
+				Opacity="0"
+				UIElement.Visibility="Collapsed" />
+			<StackPanel
+				Orientation="Horizontal">
+				<Grid
+					Row="0">
+					<StackPanel
+						Name="MainTextBlocksStackPanel"
+						FrameworkElement.HorizontalAlignment="Left"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							Control.Foreground="#FFFFFFFF"
+							Kind="SortReverseVariant" />
+						<TextBlock
+							Name="SortText1"
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF" />
+					</StackPanel>
+					<ComboBox
+						Name="SortingCombo"
+						FrameworkElement.Width="auto"
+						FrameworkElement.Height="36"
+						FrameworkElement.VerticalAlignment="Top"
+						Control.FontSize="16"
+						Control.FontWeight="Medium"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						Opacity="0"
+						SelectedIndex="0"
+						FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+						SelectionChanged="SortingCombo_SelectionChanged">
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource Name}"
+							Control.FontSize="16"
+							x:Name="SortingComboItemName" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource DisplayName}"
+							Control.FontSize="16"
+							x:Name="SortingComboItemDisplayName" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource StartupType}"
+							Control.FontSize="16"
+							x:Name="SortingComboItemStartUp" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource Status}"
+							Control.FontSize="16"
+							x:Name="SortingComboItemStatus" />
+					</ComboBox>
+				</Grid>
+				<Grid
+					FrameworkElement.Margin="15,0,0,0">
+					<StackPanel
+						FrameworkElement.HorizontalAlignment="Left"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							Control.Foreground="#FFFFFFFF"
+							Kind="SortReverseVariant" />
+						<TextBlock
+							Name="SortText2"
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF" />
+					</StackPanel>
+					<ComboBox
+						Name="SortingComboAsc"
+						FrameworkElement.Height="36"
+						FrameworkElement.VerticalAlignment="Top"
+						Control.FontSize="16"
+						Control.FontWeight="Medium"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						Opacity="0"
+						SelectedIndex="0"
+						FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+						SelectionChanged="SortingComboAsc_SelectionChanged">
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource Ascending}"
+							Control.FontSize="16"
+							x:Name="SortingComboAscending" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource Descending}"
+							Control.FontSize="16"
+							x:Name="SortingComboDescending" />
+					</ComboBox>
+				</Grid>
+				<Grid
+					FrameworkElement.Margin="15,0,0,0">
+					<StackPanel
+						FrameworkElement.HorizontalAlignment="Left"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							Control.Foreground="#FFFFFFFF"
+							Kind="SortReverseVariant" />
+						<TextBlock
+							Name="SortText3"
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF" />
+					</StackPanel>
+					<ComboBox
+						Name="FilterByTypeCombo"
+						FrameworkElement.Height="36"
+						FrameworkElement.VerticalAlignment="Top"
+						Control.FontSize="16"
+						Control.FontWeight="Medium"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						Opacity="0"
+						SelectedIndex="0"
+						FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+						SelectionChanged="FilterByTypeCombo_SelectionChanged">
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource AllServices}"
+							Control.FontSize="16"
+							x:Name="AllServices" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource WindowsServices}"
+							Control.FontSize="16"
+							x:Name="WindowsServices" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource OtherServices}"
+							Control.FontSize="16"
+							x:Name="OtherServices" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource AllDrivers}"
+							Control.FontSize="16"
+							x:Name="AllDrivers" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource WindowsDrivers}"
+							Control.FontSize="16"
+							x:Name="WindowsDrivers" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource OtherDrivers}"
+							Control.FontSize="16"
+							x:Name="OtherDrivers" />
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource AllDriversAndServices}"
+							Control.FontSize="16"
+							x:Name="All" />
+					</ComboBox>
+				</Grid>
+			</StackPanel>
+			<ListView
+				Name="ServicesItemForHiding"
+				Grid.Row="1"
+				Grid.Column="0"
+				ItemsControl.ItemContainerStyle="{StaticResource TransparentListViewItemStyle}"
+				Opacity="0"
+				ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+				VirtualizingPanel.ScrollUnit="Pixel"
+				VirtualizingPanel.VirtualizationMode="Recycling"
+				ItemsControl.ItemsSource="{Binding SingleServiceInfoViews}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<usercontrols:WinServiceUc
+							DataContext="{Binding}" />
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ListView>
+		</Grid>
+	</Grid>
+</Page>

@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Style
+		x:Key="{x:Type Window}"
+		TargetType="{x:Type Window}">
+		<Setter
+			Property="FrameworkElement.UseLayoutRounding"
+			Value="True" />
+		<Setter
+			Property="UIElement.SnapsToDevicePixels"
+			Value="True" />
+		<Setter
+			Property="TextOptions.TextFormattingMode"
+			Value="Ideal" />
+		<Setter
+			Property="TextOptions.TextRenderingMode"
+			Value="ClearType" />
+	</Style>
+	<Style
+		x:Key="FadeInWindowStyle"
+		BasedOn="{StaticResource {x:Type Window}}"
+		TargetType="{x:Type Window}">
+		<Style.Triggers>
+			<EventTrigger
+				RoutedEvent="Window.Loaded">
+				<BeginStoryboard>
+					<Storyboard
+						Name="FormFade">
+						<DoubleAnimation
+							Name="FormFadeAnimation"
+							AutoReverse="False"
+							RepeatBehavior="1x"
+							Storyboard.TargetProperty="(Window.Opacity)"
+							From="0.0"
+							To="1.0"
+							Duration="0:0:0.4" />
+					</Storyboard>
+				</BeginStoryboard>
+			</EventTrigger>
+		</Style.Triggers>
+	</Style>
+</ResourceDictionary>

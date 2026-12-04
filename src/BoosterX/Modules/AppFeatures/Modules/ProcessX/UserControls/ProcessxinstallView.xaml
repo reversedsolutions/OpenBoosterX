@@ -1,0 +1,126 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.ProcessX.UserControls.ProcessxinstallView" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Grid
+		Row="1"
+		FrameworkElement.Width="880"
+		FrameworkElement.Height="660"
+		FrameworkElement.HorizontalAlignment="Center"
+		FrameworkElement.VerticalAlignment="Center">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition />
+			<ColumnDefinition />
+		</Grid.ColumnDefinitions>
+		<Border
+			Grid.Column="0"
+			Grid.ColumnSpan="2"
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Border
+			Grid.Column="0"
+			FrameworkElement.Width="420"
+			FrameworkElement.Height="640"
+			FrameworkElement.HorizontalAlignment="Center"
+			FrameworkElement.VerticalAlignment="Center"
+			CornerRadius="16">
+			<Border.Background>
+				<ImageBrush
+					ImageSource="pack://application:,,,/BoosterX;component/Resources/Assets/Images/Apps/ProcessX.jpg"
+					Stretch="UniformToFill" />
+			</Border.Background>
+		</Border>
+		<Grid
+			Column="1">
+			<StackPanel>
+				<TextBlock
+					FrameworkElement.Margin="30,40,0,0"
+					TextBlock.FontSize="34"
+					TextBlock.FontWeight="ExtraBold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="ProcessX" />
+				<TextBlock
+					FrameworkElement.Margin="30,5,0,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="22"
+					TextBlock.FontWeight="Medium"
+					TextBlock.Foreground="#FFFFFFFF"
+					RenderOptions.BitmapScalingMode="Fant"
+					TextBlock.Text="{DynamicResource ProcessX_Slogan}"
+					TextAlignment="Left" />
+				<Grid
+					FrameworkElement.Margin="20,10,30,0">
+					<Border
+						Grid.Column="0"
+						Grid.ColumnSpan="2"
+						Border.Background="{x:Static ui:ThemeColors.mainColor}"
+						CornerRadius="16"
+						Opacity="0.1" />
+					<TextBlock
+						FrameworkElement.Margin="20"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="18"
+						TextBlock.FontWeight="Regular"
+						TextBlock.Foreground="#FFFFFFFF"
+						RenderOptions.BitmapScalingMode="Fant"
+						TextBlock.Text="{DynamicResource ProcessX_InstallDescription}"
+						TextAlignment="Left"
+						TextBlock.TextWrapping="Wrap" />
+				</Grid>
+				<Grid
+					FrameworkElement.Margin="20,10,30,0">
+					<Border
+						Grid.Column="0"
+						Grid.ColumnSpan="2"
+						Border.Background="{x:Static ui:ThemeColors.redColor}"
+						CornerRadius="16"
+						Opacity="0.1" />
+					<TextBlock
+						FrameworkElement.Margin="20"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="18"
+						TextBlock.FontWeight="Regular"
+						TextBlock.Foreground="#FFFFFFFF"
+						RenderOptions.BitmapScalingMode="Fant"
+						TextBlock.Text="{DynamicResource ProcessX_Warn}"
+						TextAlignment="Left"
+						TextBlock.TextWrapping="Wrap" />
+				</Grid>
+			</StackPanel>
+			<Grid
+				FrameworkElement.HorizontalAlignment="Right"
+				FrameworkElement.VerticalAlignment="Bottom">
+				<StackPanel
+					Grid.Row="0"
+					Grid.Column="0"
+					FrameworkElement.Margin="20"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Bottom"
+					Orientation="Horizontal">
+					<CheckBox
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Center"
+						ContentControl.Content="{DynamicResource DoNotShow}"
+						FrameworkElement.Style="{StaticResource StandardCheckBoxStyle}"
+						IsChecked="{Binding DoNotShow, Mode=TwoWay}" />
+					<Button
+						FrameworkElement.Height="40"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.Style="{StaticResource ApplyButtonStyle}"
+						ButtonBase.Command="{Binding ContinueCommand}">
+						<StackPanel
+							FrameworkElement.Margin="20,0,20,0"
+							Orientation="Horizontal">
+							<TextBlock
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Medium"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource continue}"
+								TextAlignment="Left"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Button>
+				</StackPanel>
+			</Grid>
+		</Grid>
+	</Grid>
+</UserControl>

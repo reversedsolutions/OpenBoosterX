@@ -1,0 +1,47 @@
+<UserControl
+	x:Class="BoosterX.Modules.Common.UserControls.Optlevelucs.Fatoptlevel" xmlns:customprogre="clr-namespace:BoosterX.Modules.Common.UserControls.CustomProgressBar" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Grid
+		FrameworkElement.HorizontalAlignment="Center"
+		FrameworkElement.VerticalAlignment="Center">
+		<StackPanel
+			FrameworkElement.Margin="0,0,0,0"
+			FrameworkElement.HorizontalAlignment="Center"
+			FrameworkElement.VerticalAlignment="Center"
+			FrameworkElement.FlowDirection="LeftToRight"
+			Orientation="Horizontal">
+			<TextBlock
+				Name="OptLevelPercentageTextBlock"
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="30"
+				TextBlock.FontWeight="Heavy"
+				TextBlock.Foreground="#FFFFFFFF"
+				RenderOptions.BitmapScalingMode="Fant"
+				TextBlock.Text="0" />
+			<TextBlock
+				Name="OptLevelPercentageTextBlock2"
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="30"
+				TextBlock.FontWeight="Heavy"
+				TextBlock.Foreground="#FFFFFFFF"
+				RenderOptions.BitmapScalingMode="Fant"
+				TextBlock.Text="%" />
+		</StackPanel>
+		<Ellipse
+			Name="shit"
+			FrameworkElement.Width="200"
+			FrameworkElement.HorizontalAlignment="Center"
+			FrameworkElement.VerticalAlignment="Center"
+			Opacity="0.5"
+			Shape.Stroke="{x:Static ui:ThemeColors.mainColor}"
+			Shape.StrokeThickness="18"
+			FrameworkElement.Height="{Binding ElementName=shit, Path=Width}" />
+		<customprogre:CircleUc
+			x:Name="OptLevelCircle"
+			ArcThick="18"
+			CacheMode="BitmapCache"
+			FrameworkElement.Width="{Binding ElementName=shit, Path=Width}"
+			FrameworkElement.Height="{Binding ElementName=shit, Path=Width}" />
+	</Grid>
+</UserControl>

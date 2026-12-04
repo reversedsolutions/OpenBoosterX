@@ -1,0 +1,2211 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.ProcessX.UserControls.ProcessxmainView" xmlns:processx="clr-namespace:BoosterX.Modules.AppFeatures.Modules.ProcessX" xmlns:usercontrols="clr-namespace:BoosterX.Modules.AppFeatures.Modules.ProcessX.UserControls" xmlns:threaduc="clr-namespace:BoosterX.Modules.Common.UserControls.ThreadUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:conv="clr-namespace:BoosterX.UI.Converters" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<BooleanToVisibilityConverter
+				x:Key="BoolToVisibilityConverter" />
+			<conv:ProcessXOptionToIconConverter
+				x:Key="ProcessXOptionToIconConverter" />
+			<conv:ProcessXAffinityPresetToTextConverter
+				x:Key="ProcessXAffinityPresetToTextConverter" />
+			<DataTemplate
+				x:Key="ProcessSuggestionItemTemplate">
+				<StackPanel
+					Orientation="Horizontal">
+					<Image
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						RenderOptions.BitmapScalingMode="Fant"
+						Image.Stretch="Uniform"
+						Image.Source="{Binding Icon}" />
+					<TextBlock
+						FrameworkElement.Margin="6,0,0,0"
+						TextBlock.FontSize="14"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{Binding Name}" />
+				</StackPanel>
+			</DataTemplate>
+			<DataTemplate
+				x:Key="CpuPriorityItemTemplate">
+				<StackPanel
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+						Kind="{Binding ConverterParameter=cpu, Converter={StaticResource ProcessXOptionToIconConverter}}" />
+					<TextBlock
+						FrameworkElement.Margin="6,0,0,0"
+						TextBlock.FontSize="12"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{Binding DisplayName}" />
+				</StackPanel>
+			</DataTemplate>
+			<DataTemplate
+				x:Key="IoPriorityItemTemplate">
+				<StackPanel
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+						Kind="{Binding ConverterParameter=io, Converter={StaticResource ProcessXOptionToIconConverter}}" />
+					<TextBlock
+						FrameworkElement.Margin="6,0,0,0"
+						TextBlock.FontSize="12"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{Binding DisplayName}" />
+				</StackPanel>
+			</DataTemplate>
+			<DataTemplate
+				x:Key="PagePriorityItemTemplate">
+				<StackPanel
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+						Kind="{Binding ConverterParameter=page, Converter={StaticResource ProcessXOptionToIconConverter}}" />
+					<TextBlock
+						FrameworkElement.Margin="6,0,0,0"
+						TextBlock.FontSize="12"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{Binding DisplayName}" />
+				</StackPanel>
+			</DataTemplate>
+			<DataTemplate
+				x:Key="AffinityPresetItemTemplate">
+				<StackPanel
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+						Kind="{Binding ConverterParameter=affinity, Converter={StaticResource ProcessXOptionToIconConverter}}" />
+					<TextBlock
+						FrameworkElement.Margin="6,0,0,0"
+						TextBlock.FontSize="12"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{Binding Converter={StaticResource ProcessXAffinityPresetToTextConverter}}" />
+				</StackPanel>
+			</DataTemplate>
+			<DataTemplate
+				x:Key="PowerPlanItemTemplate">
+				<StackPanel
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+						Kind="PowerPlug" />
+					<TextBlock
+						FrameworkElement.Margin="6,0,0,0"
+						TextBlock.FontSize="12"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{Binding Name}" />
+				</StackPanel>
+			</DataTemplate>
+			<DataTemplate
+				x:Key="ProcessActionStartTemplate">
+				<Grid
+					FrameworkElement.Margin="0,0,0,6">
+					<Border
+						Border.BorderBrush="{x:Static ui:ThemeColors.darkComboColor2}"
+						Border.BorderThickness="2"
+						CornerRadius="10" />
+					<StackPanel
+						FrameworkElement.Margin="10">
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<ComboBox
+								Name="StartProcessComboBox"
+								Grid.Column="0"
+								FrameworkElement.MinWidth="200"
+								IsEditable="True"
+								ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+								TextSearch.TextPath="Name"
+								ItemsControl.ItemTemplate="{StaticResource ProcessSuggestionItemTemplate}"
+								FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+								ItemsControl.ItemsSource="{Binding DataContext.ActionProcessSuggestions, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+								SelectedItem="{Binding SelectedSuggestion, Mode=TwoWay}"
+								Text="{Binding ExeName, UpdateSourceTrigger=PropertyChanged}" />
+							<Button
+								Grid.Column="1"
+								FrameworkElement.Width="30"
+								FrameworkElement.Height="30"
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+								ButtonBase.Command="{Binding DataContext.RefreshActionSuggestionsCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									Control.Foreground="#FFFFFFFF"
+									Kind="Refresh" />
+							</Button>
+							<ComboBox
+								Grid.Column="3"
+								FrameworkElement.MinWidth="200"
+								FrameworkElement.Margin="0,0,10,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								DisplayMemberPath="Title"
+								ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+								SelectedValuePath="Kind"
+								FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+								ItemsControl.ItemsSource="{Binding ActionKindOptions}"
+								SelectedValue="{Binding ActionKind, Mode=TwoWay}" />
+							<Button
+								Grid.Column="4"
+								FrameworkElement.Width="30"
+								FrameworkElement.Height="30"
+								FrameworkElement.Style="{DynamicResource TrashButton}"
+								ButtonBase.Command="{Binding DataContext.RemoveStartActionCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+								ButtonBase.CommandParameter="{Binding}">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									Control.Foreground="#FFFFFFFF"
+									Kind="TrashCan" />
+							</Button>
+						</Grid>
+						<Border
+							FrameworkElement.Margin="0,10,0,0"
+							Border.BorderBrush="{x:Static ui:ThemeColors.redColor}"
+							Border.BorderThickness="2"
+							CornerRadius="10">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type Border}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsSystemProcess}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<Grid
+								FrameworkElement.Margin="10,8,10,8"
+								FrameworkElement.VerticalAlignment="Center">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<mi:MaterialIcon
+									Grid.Column="0"
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+									Kind="WarningCircleOutline" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="5,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+									TextBlock.Text="{DynamicResource ProcessX_SystemProcessWarning}"
+									TextBlock.TextWrapping="Wrap" />
+							</Grid>
+						</Border>
+						<StackPanel
+							FrameworkElement.Margin="0,12,0,0"
+							Orientation="Vertical">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsTimeoutVisible}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<StackPanel
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProcessX_ActionDelayLabel}" />
+								<TextBox
+									FrameworkElement.Width="50"
+									FrameworkElement.Margin="6,0,0,0"
+									Control.Padding="4,2"
+									ui:DependencyObjectHelper.Enabled="True"
+									FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+									TextAlignment="Center"
+									TextBox.Text="{Binding TimeoutSeconds, UpdateSourceTrigger=PropertyChanged}" />
+							</StackPanel>
+						</StackPanel>
+						<StackPanel
+							FrameworkElement.Margin="0,8,0,0"
+							Orientation="Vertical">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsProcessStart}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<CheckBox
+								ContentControl.Content="{DynamicResource ProcessX_StartMinimized}"
+								FrameworkElement.Style="{DynamicResource SmallCheckBoxStyle}"
+								IsChecked="{Binding StartMinimized, Mode=TwoWay}" />
+							<StackPanel
+								FrameworkElement.Margin="0,8,0,0"
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProcessX_CustomArgsLabel}" />
+								<TextBox
+									FrameworkElement.MinWidth="200"
+									FrameworkElement.Margin="6,0,0,0"
+									Control.Padding="4,2"
+									ui:DependencyObjectHelper.Enabled="True"
+									FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+									TextBox.Text="{Binding StartArguments, UpdateSourceTrigger=PropertyChanged}" />
+							</StackPanel>
+						</StackPanel>
+						<StackPanel
+							FrameworkElement.Margin="0,25,0,0">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsPriorityVisible}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<StackPanel
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProcessX_PrioritiesHeading}"
+									TextBlock.TextWrapping="Wrap" />
+								<ComboBox
+									FrameworkElement.Margin="10,0,0,0"
+									ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+									FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+									ItemsControl.ItemsSource="{Binding PriorityPresets}"
+									SelectedItem="{Binding SelectedPriorityPreset, Mode=TwoWay}">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate>
+											<StackPanel
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="16"
+													FrameworkElement.Height="16"
+													Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+													RenderOptions.BitmapScalingMode="Fant"
+													Kind="{Binding Icon}" />
+												<TextBlock
+													FrameworkElement.Margin="6,0,0,0"
+													TextBlock.FontSize="12"
+													TextBlock.Text="{Binding Title}">
+													<FrameworkElement.ToolTip>
+														<TextBlock
+															FrameworkElement.Width="240"
+															TextBlock.TextWrapping="Wrap"
+															TextBlock.Text="{Binding Description}" />
+													</FrameworkElement.ToolTip>
+												</TextBlock>
+											</StackPanel>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ComboBox>
+							</StackPanel>
+							<Grid
+								FrameworkElement.Margin="0,8,0,0">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<StackPanel
+									Grid.Column="0">
+									<TextBlock
+										TextBlock.FontSize="14"
+										TextBlock.Foreground="#CCFFFFFF"
+										TextBlock.Text="{DynamicResource ProcessX_CpuPriority}" />
+									<ComboBox
+										FrameworkElement.Height="30"
+										FrameworkElement.Margin="0,5,0,0"
+										ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+										FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+										ItemsControl.ItemTemplate="{StaticResource CpuPriorityItemTemplate}"
+										ItemsControl.ItemsSource="{Binding CpuPriorityOptions}"
+										SelectedItem="{Binding SelectedCpuPriority}" />
+								</StackPanel>
+								<StackPanel
+									Grid.Column="1"
+									FrameworkElement.Margin="8,0,0,0">
+									<TextBlock
+										TextBlock.FontSize="14"
+										TextBlock.Foreground="#CCFFFFFF"
+										TextBlock.Text="{DynamicResource ProcessX_IoPriority}" />
+									<ComboBox
+										FrameworkElement.Height="30"
+										FrameworkElement.Margin="0,5,0,0"
+										ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+										FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+										ItemsControl.ItemTemplate="{StaticResource IoPriorityItemTemplate}"
+										ItemsControl.ItemsSource="{Binding IoPriorityOptions}"
+										SelectedItem="{Binding SelectedIoPriority}" />
+								</StackPanel>
+								<StackPanel
+									Grid.Column="2"
+									FrameworkElement.Margin="8,0,0,0">
+									<TextBlock
+										TextBlock.FontSize="14"
+										TextBlock.Foreground="#CCFFFFFF"
+										TextBlock.Text="{DynamicResource ProcessX_PagePriority}" />
+									<ComboBox
+										FrameworkElement.Height="30"
+										FrameworkElement.Margin="0,5,0,0"
+										ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+										FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+										ItemsControl.ItemTemplate="{StaticResource PagePriorityItemTemplate}"
+										ItemsControl.ItemsSource="{Binding PagePriorityOptions}"
+										SelectedItem="{Binding SelectedPagePriority}" />
+								</StackPanel>
+							</Grid>
+						</StackPanel>
+						<StackPanel
+							FrameworkElement.Margin="0,25,0,0">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsAffinityVisible}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<StackPanel
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource CPUAffinity}"
+									TextBlock.TextWrapping="Wrap" />
+								<ComboBox
+									FrameworkElement.Width="220"
+									FrameworkElement.Margin="8,0,0,0"
+									ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+									FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+									ItemsControl.ItemTemplate="{StaticResource AffinityPresetItemTemplate}"
+									ItemsControl.ItemsSource="{Binding AvailableAffinityPresets}"
+									SelectedItem="{Binding AffinityPreset, Mode=TwoWay}" />
+							</StackPanel>
+							<ItemsControl
+								FrameworkElement.Margin="0,6,0,0"
+								ItemsControl.ItemsSource="{Binding AffinityCores}">
+								<ItemsControl.ItemsPanel>
+									<ItemsPanelTemplate>
+										<WrapPanel />
+									</ItemsPanelTemplate>
+								</ItemsControl.ItemsPanel>
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<CheckBox
+											FrameworkElement.Margin="0,4,8,0"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											ContentControl.Content="{Binding DisplayLabelDetailed}"
+											IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+							</ItemsControl>
+						</StackPanel>
+					</StackPanel>
+				</Grid>
+			</DataTemplate>
+			<DataTemplate
+				x:Key="ProcessActionExitTemplate">
+				<Grid
+					FrameworkElement.Margin="0,0,0,6">
+					<Border
+						Border.BorderBrush="{x:Static ui:ThemeColors.darkComboColor2}"
+						Border.BorderThickness="2"
+						CornerRadius="10" />
+					<StackPanel
+						FrameworkElement.Margin="10">
+						<Grid>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<ComboBox
+								Name="ExitProcessComboBox"
+								Grid.Column="0"
+								FrameworkElement.Width="200"
+								Control.Foreground="#FFFFFFFF"
+								IsEditable="True"
+								ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+								TextSearch.TextPath="Name"
+								ItemsControl.ItemTemplate="{StaticResource ProcessSuggestionItemTemplate}"
+								FrameworkElement.Style="{StaticResource DefaultComboBoxStyle}"
+								ItemsControl.ItemsSource="{Binding DataContext.ActionProcessSuggestions, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+								SelectedItem="{Binding SelectedSuggestion, Mode=TwoWay}"
+								Text="{Binding ExeName, UpdateSourceTrigger=PropertyChanged}" />
+							<Button
+								Grid.Column="1"
+								FrameworkElement.Width="30"
+								FrameworkElement.Height="30"
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+								ButtonBase.Command="{Binding DataContext.RefreshActionSuggestionsCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									Control.Foreground="#FFFFFFFF"
+									Kind="Refresh" />
+							</Button>
+							<ComboBox
+								Grid.Column="3"
+								FrameworkElement.MinWidth="200"
+								FrameworkElement.Margin="0,0,10,0"
+								DisplayMemberPath="Title"
+								ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+								SelectedValuePath="Kind"
+								FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+								ItemsControl.ItemsSource="{Binding ActionKindOptions}"
+								SelectedValue="{Binding ActionKind, Mode=TwoWay}" />
+							<Button
+								Grid.Column="4"
+								FrameworkElement.Width="30"
+								FrameworkElement.Height="30"
+								FrameworkElement.Style="{DynamicResource TrashButton}"
+								ButtonBase.Command="{Binding DataContext.RemoveExitActionCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+								ButtonBase.CommandParameter="{Binding}">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									Control.Foreground="#FFFFFFFF"
+									Kind="TrashCan" />
+							</Button>
+						</Grid>
+						<Border
+							FrameworkElement.Margin="0,10,0,0"
+							Border.BorderBrush="{x:Static ui:ThemeColors.redColor}"
+							Border.BorderThickness="2"
+							CornerRadius="10">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type Border}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsSystemProcess}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<Grid
+								FrameworkElement.Margin="10,8,10,8"
+								FrameworkElement.VerticalAlignment="Center">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<mi:MaterialIcon
+									Grid.Column="0"
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+									Kind="WarningCircleOutline" />
+								<TextBlock
+									Grid.Column="1"
+									FrameworkElement.Margin="5,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+									TextBlock.Text="{DynamicResource ProcessX_SystemProcessWarning}"
+									TextBlock.TextWrapping="Wrap" />
+							</Grid>
+						</Border>
+						<StackPanel
+							FrameworkElement.Margin="0,15,0,0"
+							Orientation="Horizontal">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsTimeoutVisible}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<TextBlock
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource ProcessX_ActionDelayLabel}" />
+							<TextBox
+								FrameworkElement.Width="50"
+								FrameworkElement.Margin="6,0,0,0"
+								Control.Padding="4,2"
+								ui:DependencyObjectHelper.Enabled="True"
+								FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+								TextAlignment="Center"
+								TextBox.Text="{Binding TimeoutSeconds, UpdateSourceTrigger=PropertyChanged}" />
+						</StackPanel>
+						<StackPanel
+							FrameworkElement.Margin="0,8,0,0"
+							Orientation="Vertical">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsProcessStart}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<CheckBox
+								ContentControl.Content="{DynamicResource ProcessX_StartMinimized}"
+								FrameworkElement.Style="{DynamicResource SmallCheckBoxStyle}"
+								IsChecked="{Binding StartMinimized, Mode=TwoWay}" />
+							<StackPanel
+								FrameworkElement.Margin="0,8,0,0"
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProcessX_CustomArgsLabel}" />
+								<TextBox
+									FrameworkElement.MinWidth="200"
+									FrameworkElement.Margin="6,0,0,0"
+									Control.Padding="4,2"
+									ui:DependencyObjectHelper.Enabled="True"
+									FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+									TextBox.Text="{Binding StartArguments, UpdateSourceTrigger=PropertyChanged}" />
+							</StackPanel>
+						</StackPanel>
+						<StackPanel
+							FrameworkElement.Margin="0,25,0,0">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsPriorityVisible}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<StackPanel
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProcessX_PrioritiesHeading}"
+									TextBlock.TextWrapping="Wrap" />
+								<ComboBox
+									FrameworkElement.Margin="10,0,0,0"
+									ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+									FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+									ItemsControl.ItemsSource="{Binding PriorityPresets}"
+									SelectedItem="{Binding SelectedPriorityPreset, Mode=TwoWay}">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate>
+											<StackPanel
+												Orientation="Horizontal">
+												<mi:MaterialIcon
+													FrameworkElement.Width="16"
+													FrameworkElement.Height="16"
+													Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+													RenderOptions.BitmapScalingMode="Fant"
+													Kind="{Binding Icon}" />
+												<TextBlock
+													FrameworkElement.Margin="6,0,0,0"
+													TextBlock.FontSize="12"
+													TextBlock.Text="{Binding Title}">
+													<FrameworkElement.ToolTip>
+														<TextBlock
+															FrameworkElement.Width="240"
+															TextBlock.TextWrapping="Wrap"
+															TextBlock.Text="{Binding Description}" />
+													</FrameworkElement.ToolTip>
+												</TextBlock>
+											</StackPanel>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ComboBox>
+							</StackPanel>
+							<Grid
+								FrameworkElement.Margin="0,8,0,0"
+								UIElement.IsEnabled="{Binding IsPriorityEnabled}">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<StackPanel
+									Grid.Column="0">
+									<TextBlock
+										TextBlock.FontSize="14"
+										TextBlock.Foreground="#CCFFFFFF"
+										TextBlock.Text="{DynamicResource ProcessX_CpuPriority}" />
+									<ComboBox
+										FrameworkElement.Height="30"
+										FrameworkElement.Margin="0,5,0,0"
+										ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+										FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+										ItemsControl.ItemTemplate="{StaticResource CpuPriorityItemTemplate}"
+										ItemsControl.ItemsSource="{Binding CpuPriorityOptions}"
+										SelectedItem="{Binding SelectedCpuPriority}" />
+								</StackPanel>
+								<StackPanel
+									Grid.Column="1"
+									FrameworkElement.Margin="8,0,0,0">
+									<TextBlock
+										TextBlock.FontSize="14"
+										TextBlock.Foreground="#CCFFFFFF"
+										TextBlock.Text="{DynamicResource ProcessX_IoPriority}" />
+									<ComboBox
+										FrameworkElement.Height="30"
+										FrameworkElement.Margin="0,5,0,0"
+										ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+										FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+										ItemsControl.ItemTemplate="{StaticResource IoPriorityItemTemplate}"
+										ItemsControl.ItemsSource="{Binding IoPriorityOptions}"
+										SelectedItem="{Binding SelectedIoPriority}" />
+								</StackPanel>
+								<StackPanel
+									Grid.Column="2"
+									FrameworkElement.Margin="8,0,0,0">
+									<TextBlock
+										TextBlock.FontSize="14"
+										TextBlock.Foreground="#CCFFFFFF"
+										TextBlock.Text="{DynamicResource ProcessX_PagePriority}" />
+									<ComboBox
+										FrameworkElement.Height="30"
+										FrameworkElement.Margin="0,5,0,0"
+										ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+										FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+										ItemsControl.ItemTemplate="{StaticResource PagePriorityItemTemplate}"
+										ItemsControl.ItemsSource="{Binding PagePriorityOptions}"
+										SelectedItem="{Binding SelectedPagePriority}" />
+								</StackPanel>
+							</Grid>
+						</StackPanel>
+						<StackPanel
+							FrameworkElement.Margin="0,25,0,0">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type StackPanel}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsAffinityVisible}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<StackPanel
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource CPUAffinity}"
+									TextBlock.TextWrapping="Wrap" />
+								<ComboBox
+									FrameworkElement.Width="220"
+									FrameworkElement.Margin="8,0,0,0"
+									ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+									FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+									ItemsControl.ItemTemplate="{StaticResource AffinityPresetItemTemplate}"
+									ItemsControl.ItemsSource="{Binding AvailableAffinityPresets}"
+									SelectedItem="{Binding AffinityPreset, Mode=TwoWay}" />
+							</StackPanel>
+							<ItemsControl
+								FrameworkElement.Margin="0,6,0,0"
+								ItemsControl.ItemsSource="{Binding AffinityCores}">
+								<ItemsControl.ItemsPanel>
+									<ItemsPanelTemplate>
+										<WrapPanel />
+									</ItemsPanelTemplate>
+								</ItemsControl.ItemsPanel>
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<CheckBox
+											FrameworkElement.Margin="0,4,8,0"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											ContentControl.Content="{Binding DisplayLabelDetailed}"
+											IsChecked="{Binding IsSelected, Mode=TwoWay}" />
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+							</ItemsControl>
+						</StackPanel>
+					</StackPanel>
+				</Grid>
+			</DataTemplate>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		FrameworkElement.MaxWidth="1155">
+		<Grid>
+			<FrameworkElement.Style>
+				<Style
+					TargetType="{x:Type Grid}">
+					<Setter
+						Property="UIElement.Visibility"
+						Value="Visible" />
+					<Style.Triggers>
+						<DataTrigger
+							Value="True"
+							Binding="{Binding IsAddProcessVisible}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</FrameworkElement.Style>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="250" />
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+			</Grid.ColumnDefinitions>
+			<Grid
+				Column="0"
+				FrameworkElement.Width="250">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="*" />
+				</Grid.RowDefinitions>
+				<Border
+					Grid.RowSpan="2"
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<StackPanel
+					Grid.Row="0"
+					FrameworkElement.Margin="10,10,10,0">
+					<Button
+						FrameworkElement.Height="30"
+						FrameworkElement.Style="{DynamicResource DarkGrayApplyButtonStyle}"
+						ButtonBase.Command="{Binding ShowAddProcessCommand}">
+						<StackPanel
+							FrameworkElement.Margin="5,0,5,0"
+							Orientation="Horizontal">
+							<mi:MaterialIcon
+								FrameworkElement.Width="16"
+								FrameworkElement.Height="16"
+								Control.Foreground="#FFFFFFFF"
+								Kind="PlusBold" />
+							<TextBlock
+								FrameworkElement.Margin="5,0,0,0"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Medium"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource add}" />
+						</StackPanel>
+					</Button>
+				</StackPanel>
+				<ListBox
+					Grid.Row="1"
+					FrameworkElement.Margin="10"
+					Control.Background="#00FFFFFF"
+					Control.BorderThickness="0"
+					Control.Foreground="#FFFFFFFF"
+					ItemsControl.ItemContainerStyle="{StaticResource VioletListBoxItemStyle}"
+					ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+					ItemsControl.ItemsSource="{Binding Processes}"
+					SelectedItem="{Binding SelectedProcess}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate
+							DataType="{x:Type processx:DisplayNameModel2}">
+							<Grid
+								FrameworkElement.Margin="10">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="Auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+									<ColumnDefinition
+										ColumnDefinition.Width="Auto" />
+								</Grid.ColumnDefinitions>
+								<Border
+									FrameworkElement.Width="32"
+									FrameworkElement.Height="32"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									Border.Background="#22FFFFFF"
+									CornerRadius="6">
+									<UIElement.Clip>
+										<RectangleGeometry
+											RadiusX="6"
+											RadiusY="6"
+											Rect="0 0 32 32" />
+									</UIElement.Clip>
+									<Image
+										RenderOptions.BitmapScalingMode="Fant"
+										Image.Stretch="Uniform"
+										Image.Source="{Binding Icon}" />
+								</Border>
+								<Grid
+									Column="1"
+									FrameworkElement.Margin="10,0,0,0"
+									FrameworkElement.VerticalAlignment="Center">
+									<Grid.RowDefinitions>
+										<RowDefinition
+											RowDefinition.Height="auto" />
+										<RowDefinition
+											RowDefinition.Height="*" />
+										<RowDefinition
+											RowDefinition.Height="auto" />
+									</Grid.RowDefinitions>
+									<TextBlock
+										Grid.Row="0"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Medium"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextTrimming="CharacterEllipsis"
+										TextBlock.Text="{Binding Title}" />
+									<TextBlock
+										Grid.Row="1"
+										FrameworkElement.Margin="0,-2,0,0"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										TextBlock.TextTrimming="CharacterEllipsis"
+										TextBlock.Foreground="{Binding StatusColor2}"
+										Opacity="{Binding StatusOpacity}"
+										TextBlock.Text="{Binding StatusText}" />
+								</Grid>
+								<Button
+									Grid.Column="2"
+									FrameworkElement.Width="24"
+									FrameworkElement.Height="24"
+									FrameworkElement.HorizontalAlignment="Right"
+									FrameworkElement.VerticalAlignment="Center"
+									FrameworkElement.Style="{DynamicResource TrashButton}"
+									ButtonBase.Command="{Binding DataContext.DeleteProcessCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+									ButtonBase.CommandParameter="{Binding}">
+									<mi:MaterialIcon
+										FrameworkElement.Height="20"
+										FrameworkElement.Margin="2,4,2,4"
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										Control.Foreground="#FFFFFFFF"
+										Kind="TrashCan" />
+								</Button>
+							</Grid>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ListBox>
+			</Grid>
+			<ScrollViewer
+				Grid.Column="1"
+				FrameworkElement.Margin="20,0,0,0"
+				ScrollViewer.VerticalScrollBarVisibility="Auto">
+				<Grid>
+					<Border
+						Border.Background="#FF000000"
+						CornerRadius="20"
+						Opacity="0.6" />
+					<Grid
+						FrameworkElement.Margin="0,20,0,20">
+						<TextBlock
+							FrameworkElement.Margin="20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="18"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource ProcessX_AddProcessEmptyPrompt}">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type TextBlock}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<DataTrigger
+											Binding="{Binding SelectedProcess}"
+											Value="{x:Null}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</TextBlock>
+						<ContentControl
+							ContentControl.Content="{Binding SelectedProcess}">
+							<ContentControl.ContentTemplate>
+								<DataTemplate
+									DataType="{x:Type processx:DisplayNameModel2}">
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,0">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type StackPanel}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+												<Style.Triggers>
+													<DataTrigger
+														Binding="{Binding DataContext.SelectedProcess, RelativeSource={RelativeSource AncestorType=UserControl}}"
+														Value="{x:Null}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+										<StackPanel
+											FrameworkElement.Margin="20,0,20,10">
+											<Grid>
+												<Grid.ColumnDefinitions>
+													<ColumnDefinition
+														ColumnDefinition.Width="Auto" />
+													<ColumnDefinition
+														ColumnDefinition.Width="Auto" />
+													<ColumnDefinition
+														ColumnDefinition.Width="*" />
+													<ColumnDefinition
+														ColumnDefinition.Width="Auto" />
+												</Grid.ColumnDefinitions>
+												<Border
+													Grid.Column="0"
+													FrameworkElement.Width="40"
+													FrameworkElement.Height="40"
+													FrameworkElement.HorizontalAlignment="Center"
+													FrameworkElement.VerticalAlignment="Center"
+													Border.Background="#22FFFFFF"
+													CornerRadius="8">
+													<UIElement.Clip>
+														<RectangleGeometry
+															RadiusX="8"
+															RadiusY="8"
+															Rect="0 0 40 40" />
+													</UIElement.Clip>
+													<Image
+														RenderOptions.BitmapScalingMode="Fant"
+														Image.Stretch="Uniform"
+														Image.Source="{Binding Icon}" />
+												</Border>
+												<TextBlock
+													Grid.Column="1"
+													FrameworkElement.Margin="10,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="24"
+													TextBlock.FontWeight="SemiBold"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{Binding Title}" />
+												<StackPanel
+													Grid.Column="3"
+													FrameworkElement.HorizontalAlignment="Right"
+													Orientation="Horizontal">
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontSize="16"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{Binding StatusColor}"
+														Opacity="{Binding StatusOpacity}"
+														TextBlock.Text="{Binding StatusText}" />
+													<CheckBox
+														FrameworkElement.Margin="10,0,0,0"
+														FrameworkElement.VerticalAlignment="Center"
+														IsChecked="{Binding Enabled}"
+														FrameworkElement.Style="{Binding EnabledStyle}" />
+												</StackPanel>
+											</Grid>
+											<Grid
+												FrameworkElement.Margin="0,10,0,0">
+												<Grid.ColumnDefinitions>
+													<ColumnDefinition
+														ColumnDefinition.Width="Auto" />
+													<ColumnDefinition
+														ColumnDefinition.Width="*" />
+													<ColumnDefinition
+														ColumnDefinition.Width="Auto" />
+												</Grid.ColumnDefinitions>
+												<TextBlock
+													Grid.Column="0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.FontWeight="SemiBold"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource Path}" />
+												<TextBlock
+													Grid.Column="1"
+													FrameworkElement.Margin="10,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.FontWeight="Regular"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.TextTrimming="CharacterEllipsis"
+													TextBlock.Text="{Binding ExePath}" />
+												<StackPanel
+													Grid.Column="2"
+													FrameworkElement.Margin="10,0,0,0"
+													Orientation="Horizontal">
+													<Button
+														FrameworkElement.Height="20"
+														ContentControl.Content="{DynamicResource CopyAll}"
+														ButtonBase.Command="{Binding CopyAllSettingsCommand}">
+														<FrameworkElement.Style>
+															<Style
+																BasedOn="{StaticResource MediumRoundedButtonDarkBlue}"
+																TargetType="{x:Type Button}">
+																<Setter
+																	Property="UIElement.Visibility"
+																	Value="Visible" />
+																<Style.Triggers>
+																	<DataTrigger
+																		Value="True"
+																		Binding="{Binding HasAllSettingsClipboard}">
+																		<Setter
+																			Property="UIElement.Visibility"
+																			Value="Collapsed" />
+																	</DataTrigger>
+																</Style.Triggers>
+															</Style>
+														</FrameworkElement.Style>
+													</Button>
+													<Button
+														FrameworkElement.Height="20"
+														ContentControl.Content="Вставить настройки"
+														ButtonBase.Command="{Binding PasteAllSettingsCommand}">
+														<FrameworkElement.Style>
+															<Style
+																BasedOn="{StaticResource MediumRoundedButtonBlue}"
+																TargetType="{x:Type Button}">
+																<Setter
+																	Property="UIElement.Visibility"
+																	Value="Collapsed" />
+																<Style.Triggers>
+																	<DataTrigger
+																		Value="True"
+																		Binding="{Binding HasAllSettingsClipboard}">
+																		<Setter
+																			Property="UIElement.Visibility"
+																			Value="Visible" />
+																	</DataTrigger>
+																</Style.Triggers>
+															</Style>
+														</FrameworkElement.Style>
+													</Button>
+												</StackPanel>
+											</Grid>
+										</StackPanel>
+										<Border
+											FrameworkElement.Height="1"
+											FrameworkElement.VerticalAlignment="Top"
+											Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+											UIElement.ClipToBounds="False"
+											Opacity="0.5" />
+										<Border
+											FrameworkElement.Margin="20"
+											CornerRadius="20">
+											<StackPanel>
+												<TextBlock
+													FrameworkElement.Margin="0,-5,0,0"
+													FrameworkElement.HorizontalAlignment="Left"
+													FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+													TextBlock.Text="{DynamicResource ProcessX_ProcessSettings}" />
+												<WrapPanel
+													FrameworkElement.Margin="0,10,0,0">
+													<StackPanel
+														FrameworkElement.Margin="0,0,15,0"
+														Orientation="Horizontal">
+														<CheckBox
+															ContentControl.Content="{DynamicResource DisableFSO}"
+															FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+															IsChecked="{Binding DisableFullscreenOptimizations}" />
+														<Image
+															FrameworkElement.Height="16"
+															FrameworkElement.Margin="6,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															Cursor="Help"
+															Image.Source="{DynamicResource InfoSvg}"
+															ToolTipService.BetweenShowDelay="50"
+															ToolTipService.InitialShowDelay="50">
+															<FrameworkElement.ToolTip>
+																<StackPanel
+																	FrameworkElement.MaxWidth="320">
+																	<TextBlock
+																		TextBlock.Foreground="#FFFFFFFF"
+																		TextBlock.Text="{DynamicResource FSOToolTip}"
+																		TextBlock.TextWrapping="Wrap" />
+																</StackPanel>
+															</FrameworkElement.ToolTip>
+														</Image>
+													</StackPanel>
+													<StackPanel
+														FrameworkElement.Margin="0,0,15,0"
+														Orientation="Horizontal">
+														<CheckBox
+															ContentControl.Content="HIGHDPIAWARE"
+															FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+															IsChecked="{Binding HighDpiAware}" />
+														<Image
+															FrameworkElement.Height="16"
+															FrameworkElement.Margin="6,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															Cursor="Help"
+															Image.Source="{DynamicResource InfoSvg}"
+															ToolTipService.BetweenShowDelay="50"
+															ToolTipService.InitialShowDelay="50">
+															<FrameworkElement.ToolTip>
+																<StackPanel
+																	FrameworkElement.MaxWidth="320">
+																	<TextBlock
+																		TextBlock.Foreground="#FFFFFFFF"
+																		TextBlock.Text="{DynamicResource HIGHDPIAWAREDesc}"
+																		TextBlock.TextWrapping="Wrap" />
+																</StackPanel>
+															</FrameworkElement.ToolTip>
+														</Image>
+													</StackPanel>
+												</WrapPanel>
+												<Grid
+													FrameworkElement.Margin="0,10,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Kind="Information"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource FSOHIGHDPITip}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0,5,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+														Kind="Warning"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource FSOHIGHDPIWarn}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+											</StackPanel>
+										</Border>
+										<Border
+											FrameworkElement.Height="1"
+											FrameworkElement.VerticalAlignment="Top"
+											Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+											UIElement.ClipToBounds="False"
+											Opacity="0.5" />
+										<Border
+											FrameworkElement.Margin="20"
+											CornerRadius="20">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														Grid.Column="0"
+														FrameworkElement.Margin="0,-5,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+														TextBlock.Text="{DynamicResource ProcessX_PrioritiesHeading}" />
+													<ComboBox
+														Grid.Column="1"
+														FrameworkElement.Height="30"
+														FrameworkElement.Margin="10,0,0,0"
+														ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+														FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+														ItemsControl.ItemsSource="{Binding PriorityPresets}"
+														SelectedItem="{Binding SelectedPriorityPreset, Mode=TwoWay}">
+														<ItemsControl.ItemTemplate>
+															<DataTemplate>
+																<StackPanel
+																	Orientation="Horizontal">
+																	<mi:MaterialIcon
+																		FrameworkElement.Width="16"
+																		FrameworkElement.Height="16"
+																		Control.Foreground="{x:Static ui:ThemeColors.mainColor}"
+																		Kind="{Binding Icon}" />
+																	<TextBlock
+																		FrameworkElement.Margin="6,0,0,0"
+																		TextBlock.FontSize="12"
+																		TextBlock.Text="{Binding Title}">
+																		<FrameworkElement.ToolTip>
+																			<TextBlock
+																				FrameworkElement.Width="240"
+																				TextBlock.TextWrapping="Wrap"
+																				TextBlock.Text="{Binding Description}" />
+																		</FrameworkElement.ToolTip>
+																	</TextBlock>
+																</StackPanel>
+															</DataTemplate>
+														</ItemsControl.ItemTemplate>
+													</ComboBox>
+													<StackPanel
+														Grid.Column="3"
+														Orientation="Horizontal">
+														<Button
+															Grid.Column="3"
+															FrameworkElement.Width="30"
+															FrameworkElement.Height="30"
+															Opacity="0.8"
+															ButtonBase.Command="{Binding CopyPriorityCommand}">
+															<FrameworkElement.Style>
+																<Style
+																	BasedOn="{StaticResource OutlineButtonStyle}"
+																	TargetType="{x:Type Button}">
+																	<Setter
+																		Property="UIElement.Visibility"
+																		Value="Visible" />
+																	<Style.Triggers>
+																		<DataTrigger
+																			Value="True"
+																			Binding="{Binding HasPriorityClipboard}">
+																			<Setter
+																				Property="UIElement.Visibility"
+																				Value="Collapsed" />
+																		</DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</FrameworkElement.Style>
+															<mi:MaterialIcon
+																FrameworkElement.Width="18"
+																FrameworkElement.Height="18"
+																Control.Foreground="#FFFFFFFF"
+																Kind="ContentCopy" />
+														</Button>
+														<Button
+															Grid.Column="3"
+															FrameworkElement.Width="30"
+															FrameworkElement.Height="30"
+															ButtonBase.Command="{Binding PastePriorityCommand}">
+															<FrameworkElement.Style>
+																<Style
+																	BasedOn="{StaticResource OutlineButtonStyle}"
+																	TargetType="{x:Type Button}">
+																	<Setter
+																		Property="UIElement.Visibility"
+																		Value="Collapsed" />
+																	<Style.Triggers>
+																		<DataTrigger
+																			Value="True"
+																			Binding="{Binding HasPriorityClipboard}">
+																			<Setter
+																				Property="UIElement.Visibility"
+																				Value="Visible" />
+																		</DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</FrameworkElement.Style>
+															<mi:MaterialIcon
+																FrameworkElement.Width="18"
+																FrameworkElement.Height="18"
+																Control.Foreground="#FFFFFFFF"
+																Kind="ContentPaste" />
+														</Button>
+													</StackPanel>
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0,10,0,0">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<StackPanel
+														Grid.Column="0">
+														<StackPanel
+															Orientation="Horizontal">
+															<TextBlock
+																TextBlock.FontSize="14"
+																TextBlock.Foreground="#FFFFFFFF"
+																TextBlock.Text="{DynamicResource ProcessX_CpuPriority}" />
+															<Image
+																FrameworkElement.Height="14"
+																FrameworkElement.Margin="6,0,0,0"
+																FrameworkElement.VerticalAlignment="Center"
+																Cursor="Help"
+																Image.Source="{DynamicResource InfoSvg}"
+																ToolTipService.BetweenShowDelay="50"
+																ToolTipService.InitialShowDelay="50">
+																<FrameworkElement.ToolTip>
+																	<StackPanel
+																		FrameworkElement.MaxWidth="320">
+																		<TextBlock
+																			TextBlock.Foreground="#FFFFFFFF"
+																			TextBlock.Text="{DynamicResource ProcessX_CpuPriorityTip}"
+																			TextBlock.TextWrapping="Wrap" />
+																	</StackPanel>
+																</FrameworkElement.ToolTip>
+															</Image>
+														</StackPanel>
+														<ComboBox
+															FrameworkElement.Height="30"
+															FrameworkElement.Margin="0,5,0,0"
+															ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+															ItemsControl.ItemTemplate="{StaticResource CpuPriorityItemTemplate}"
+															FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+															ItemsControl.ItemsSource="{Binding CpuPriorityOptions}"
+															SelectedItem="{Binding SelectedCpuPriority}" />
+													</StackPanel>
+													<StackPanel
+														Grid.Column="1"
+														FrameworkElement.Margin="10,0,0,0">
+														<StackPanel
+															Orientation="Horizontal">
+															<TextBlock
+																TextBlock.FontSize="14"
+																TextBlock.Foreground="#FFFFFFFF"
+																TextBlock.Text="{DynamicResource ProcessX_IoPriority}" />
+															<Image
+																FrameworkElement.Height="14"
+																FrameworkElement.Margin="6,0,0,0"
+																FrameworkElement.VerticalAlignment="Center"
+																Cursor="Help"
+																Image.Source="{DynamicResource InfoSvg}"
+																ToolTipService.BetweenShowDelay="50"
+																ToolTipService.InitialShowDelay="50">
+																<FrameworkElement.ToolTip>
+																	<StackPanel
+																		FrameworkElement.MaxWidth="320">
+																		<TextBlock
+																			TextBlock.Foreground="#FFFFFFFF"
+																			TextBlock.Text="{DynamicResource ProcessX_IoPriorityTip}"
+																			TextBlock.TextWrapping="Wrap" />
+																	</StackPanel>
+																</FrameworkElement.ToolTip>
+															</Image>
+														</StackPanel>
+														<ComboBox
+															FrameworkElement.Height="30"
+															FrameworkElement.Margin="0,5,0,0"
+															ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+															ItemsControl.ItemTemplate="{StaticResource IoPriorityItemTemplate}"
+															FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+															ItemsControl.ItemsSource="{Binding IoPriorityOptions}"
+															SelectedItem="{Binding SelectedIoPriority}" />
+													</StackPanel>
+													<StackPanel
+														Grid.Column="2"
+														FrameworkElement.Margin="10,0,0,0">
+														<StackPanel
+															Orientation="Horizontal">
+															<TextBlock
+																TextBlock.FontSize="14"
+																TextBlock.Foreground="#FFFFFFFF"
+																TextBlock.Text="{DynamicResource ProcessX_PagePriority}" />
+															<Image
+																FrameworkElement.Height="14"
+																FrameworkElement.Margin="6,0,0,0"
+																FrameworkElement.VerticalAlignment="Center"
+																Cursor="Help"
+																Image.Source="{DynamicResource InfoSvg}"
+																ToolTipService.BetweenShowDelay="50"
+																ToolTipService.InitialShowDelay="50">
+																<FrameworkElement.ToolTip>
+																	<StackPanel
+																		FrameworkElement.MaxWidth="320">
+																		<TextBlock
+																			TextBlock.Foreground="#FFFFFFFF"
+																			TextBlock.Text="{DynamicResource ProcessX_PagePriorityTip}"
+																			TextBlock.TextWrapping="Wrap" />
+																	</StackPanel>
+																</FrameworkElement.ToolTip>
+															</Image>
+														</StackPanel>
+														<ComboBox
+															FrameworkElement.Height="30"
+															FrameworkElement.Margin="0,5,0,0"
+															ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+															ItemsControl.ItemTemplate="{StaticResource PagePriorityItemTemplate}"
+															FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+															ItemsControl.ItemsSource="{Binding PagePriorityOptions}"
+															SelectedItem="{Binding SelectedPagePriority}" />
+													</StackPanel>
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0,10,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Kind="Information"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource Priorities2Tip}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0,5,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+														Kind="Warning"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource Priorities2Warn}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+											</StackPanel>
+										</Border>
+										<Border
+											FrameworkElement.Height="1"
+											FrameworkElement.VerticalAlignment="Top"
+											Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+											UIElement.ClipToBounds="False"
+											Opacity="0.5" />
+										<Border
+											FrameworkElement.Margin="20"
+											CornerRadius="20">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<TextBlock
+														Grid.Column="0"
+														FrameworkElement.Margin="0,-5,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+														TextBlock.Text="{DynamicResource CPUAffinity}" />
+													<ComboBox
+														Grid.Column="1"
+														FrameworkElement.Height="30"
+														FrameworkElement.Margin="10,0,0,0"
+														ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+														ItemsControl.ItemTemplate="{StaticResource AffinityPresetItemTemplate}"
+														FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+														ItemsControl.ItemsSource="{Binding AvailableAffinityPresets}"
+														SelectedItem="{Binding AffinityPreset}" />
+													<StackPanel
+														Grid.Column="3"
+														Orientation="Horizontal">
+														<Button
+															Grid.Column="3"
+															FrameworkElement.Width="30"
+															FrameworkElement.Height="30"
+															Opacity="0.8"
+															ButtonBase.Command="{Binding CopyAffinityCommand}">
+															<FrameworkElement.Style>
+																<Style
+																	BasedOn="{StaticResource OutlineButtonStyle}"
+																	TargetType="{x:Type Button}">
+																	<Setter
+																		Property="UIElement.Visibility"
+																		Value="Visible" />
+																	<Style.Triggers>
+																		<DataTrigger
+																			Value="True"
+																			Binding="{Binding HasAffinityClipboard}">
+																			<Setter
+																				Property="UIElement.Visibility"
+																				Value="Collapsed" />
+																		</DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</FrameworkElement.Style>
+															<mi:MaterialIcon
+																FrameworkElement.Width="18"
+																FrameworkElement.Height="18"
+																Control.Foreground="#FFFFFFFF"
+																Kind="ContentCopy" />
+														</Button>
+														<Button
+															Grid.Column="3"
+															FrameworkElement.Width="30"
+															FrameworkElement.Height="30"
+															ButtonBase.Command="{Binding PasteAffinityCommand}">
+															<FrameworkElement.Style>
+																<Style
+																	BasedOn="{StaticResource OutlineButtonStyle}"
+																	TargetType="{x:Type Button}">
+																	<Setter
+																		Property="UIElement.Visibility"
+																		Value="Collapsed" />
+																	<Style.Triggers>
+																		<DataTrigger
+																			Value="True"
+																			Binding="{Binding HasAffinityClipboard}">
+																			<Setter
+																				Property="UIElement.Visibility"
+																				Value="Visible" />
+																		</DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</FrameworkElement.Style>
+															<mi:MaterialIcon
+																FrameworkElement.Width="18"
+																FrameworkElement.Height="18"
+																Control.Foreground="#FFFFFFFF"
+																Kind="ContentPaste" />
+														</Button>
+													</StackPanel>
+												</Grid>
+												<StackPanel
+													FrameworkElement.Margin="0,8,0,0"
+													Orientation="Horizontal">
+													<TextBlock
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontSize="14"
+														TextBlock.FontWeight="SemiBold"
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.Text="{DynamicResource ProcessX_ActionDelayLabel}" />
+													<TextBox
+														FrameworkElement.Width="50"
+														FrameworkElement.Margin="6,0,0,0"
+														Control.Padding="4,2"
+														ui:DependencyObjectHelper.Enabled="True"
+														FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+														TextAlignment="Center"
+														TextBox.Text="{Binding AffinityDelaySeconds, UpdateSourceTrigger=PropertyChanged}" />
+												</StackPanel>
+												<Grid
+													FrameworkElement.Margin="0,6,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Kind="Information"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource ProcessX_ActionDelayTip}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+												<ItemsControl
+													FrameworkElement.Margin="0,10,0,0"
+													ItemsControl.ItemsSource="{Binding AffinityCores}">
+													<ItemsControl.ItemsPanel>
+														<ItemsPanelTemplate>
+															<WrapPanel />
+														</ItemsPanelTemplate>
+													</ItemsControl.ItemsPanel>
+													<ItemsControl.ItemTemplate>
+														<DataTemplate>
+															<threaduc:Threaducsmall
+																FrameworkElement.Margin="5"
+																DataContext="{Binding}" />
+														</DataTemplate>
+													</ItemsControl.ItemTemplate>
+												</ItemsControl>
+												<Grid
+													FrameworkElement.Margin="0,10,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Kind="Information"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource AffinityTip}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+												<Grid
+													FrameworkElement.Margin="0,5,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+														Kind="Warning"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource AffinityWarn}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+											</StackPanel>
+										</Border>
+										<Border
+											FrameworkElement.Height="1"
+											FrameworkElement.VerticalAlignment="Top"
+											Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+											UIElement.ClipToBounds="False"
+											Opacity="0.5" />
+										<Border
+											FrameworkElement.Margin="20"
+											Border.BorderThickness="2"
+											CornerRadius="20">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<StackPanel
+														FrameworkElement.Margin="0,-5,0,0"
+														Orientation="Horizontal">
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+															TextBlock.Text="{DynamicResource ProcessX_OnStartHeading}" />
+														<Image
+															FrameworkElement.Height="20"
+															FrameworkElement.Margin="10,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/ProLabel.png" />
+													</StackPanel>
+													<StackPanel
+														Grid.Column="3"
+														Orientation="Horizontal">
+														<Button
+															Grid.Column="3"
+															FrameworkElement.Width="30"
+															FrameworkElement.Height="30"
+															Opacity="0.8"
+															ButtonBase.Command="{Binding CopyStartActionsCommand}">
+															<FrameworkElement.Style>
+																<Style
+																	BasedOn="{StaticResource OutlineButtonStyle}"
+																	TargetType="{x:Type Button}">
+																	<Setter
+																		Property="UIElement.Visibility"
+																		Value="Visible" />
+																	<Style.Triggers>
+																		<DataTrigger
+																			Value="True"
+																			Binding="{Binding HasStartActionsClipboard}">
+																			<Setter
+																				Property="UIElement.Visibility"
+																				Value="Collapsed" />
+																		</DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</FrameworkElement.Style>
+															<mi:MaterialIcon
+																FrameworkElement.Width="18"
+																FrameworkElement.Height="18"
+																Control.Foreground="#FFFFFFFF"
+																Kind="ContentCopy" />
+														</Button>
+														<Button
+															Grid.Column="3"
+															FrameworkElement.Width="30"
+															FrameworkElement.Height="30"
+															ButtonBase.Command="{Binding PasteStartActionsCommand}">
+															<FrameworkElement.Style>
+																<Style
+																	BasedOn="{StaticResource OutlineButtonStyle}"
+																	TargetType="{x:Type Button}">
+																	<Setter
+																		Property="UIElement.Visibility"
+																		Value="Collapsed" />
+																	<Style.Triggers>
+																		<DataTrigger
+																			Value="True"
+																			Binding="{Binding HasStartActionsClipboard}">
+																			<Setter
+																				Property="UIElement.Visibility"
+																				Value="Visible" />
+																		</DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</FrameworkElement.Style>
+															<mi:MaterialIcon
+																FrameworkElement.Width="18"
+																FrameworkElement.Height="18"
+																Control.Foreground="#FFFFFFFF"
+																Kind="ContentPaste" />
+														</Button>
+													</StackPanel>
+												</Grid>
+												<WrapPanel
+													FrameworkElement.Margin="0,8,0,0">
+													<CheckBox
+														ContentControl.Content="{DynamicResource CleanRAMCache}"
+														FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+														IsChecked="{Binding ClearRamCache}" />
+													<StackPanel
+														FrameworkElement.Margin="20,0,0,0"
+														Orientation="Horizontal">
+														<TextBlock
+															Grid.Column="0"
+															FrameworkElement.Margin="0,0,8,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="14"
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.Text="{DynamicResource ProcessX_PowerPlanChange}" />
+														<ComboBox
+															Grid.Column="1"
+															FrameworkElement.Height="30"
+															ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+															ItemsControl.ItemTemplate="{StaticResource PowerPlanItemTemplate}"
+															FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+															ItemsControl.ItemsSource="{Binding PowerSchemes}"
+															SelectedItem="{Binding PowerPlanOnStart}" />
+													</StackPanel>
+												</WrapPanel>
+												<StackPanel
+													FrameworkElement.Margin="0,20,0,0">
+													<ItemsControl
+														ItemsControl.ItemTemplate="{StaticResource ProcessActionStartTemplate}"
+														ItemsControl.ItemsSource="{Binding OnStartActions}" />
+													<Button
+														FrameworkElement.Height="26"
+														FrameworkElement.HorizontalAlignment="Left"
+														ContentControl.Content="{DynamicResource AddProcess}"
+														FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+														ButtonBase.Command="{Binding AddStartActionCommand}" />
+												</StackPanel>
+												<Grid
+													FrameworkElement.Margin="0,10,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Kind="Information"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource AddActionTip}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+											</StackPanel>
+										</Border>
+										<Border
+											FrameworkElement.Height="1"
+											FrameworkElement.VerticalAlignment="Top"
+											Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+											UIElement.ClipToBounds="False"
+											Opacity="0.5" />
+										<Border
+											FrameworkElement.Margin="20,20,20,0"
+											Border.BorderThickness="2"
+											CornerRadius="20">
+											<StackPanel>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+														<ColumnDefinition
+															ColumnDefinition.Width="Auto" />
+													</Grid.ColumnDefinitions>
+													<StackPanel
+														FrameworkElement.Margin="0,-5,0,0"
+														Orientation="Horizontal">
+														<TextBlock
+															FrameworkElement.HorizontalAlignment="Left"
+															FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+															TextBlock.Text="{DynamicResource ProcessX_OnExitHeading}" />
+														<Image
+															FrameworkElement.Height="20"
+															FrameworkElement.Margin="10,0,0,0"
+															FrameworkElement.VerticalAlignment="Center"
+															Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/ProLabel.png" />
+													</StackPanel>
+													<StackPanel
+														Grid.Column="3"
+														Orientation="Horizontal">
+														<Button
+															Grid.Column="3"
+															FrameworkElement.Width="30"
+															FrameworkElement.Height="30"
+															Opacity="0.8"
+															ButtonBase.Command="{Binding CopyExitActionsCommand}">
+															<FrameworkElement.Style>
+																<Style
+																	BasedOn="{StaticResource OutlineButtonStyle}"
+																	TargetType="{x:Type Button}">
+																	<Setter
+																		Property="UIElement.Visibility"
+																		Value="Visible" />
+																	<Style.Triggers>
+																		<DataTrigger
+																			Value="True"
+																			Binding="{Binding HasExitActionsClipboard}">
+																			<Setter
+																				Property="UIElement.Visibility"
+																				Value="Collapsed" />
+																		</DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</FrameworkElement.Style>
+															<mi:MaterialIcon
+																FrameworkElement.Width="18"
+																FrameworkElement.Height="18"
+																Control.Foreground="#FFFFFFFF"
+																Kind="ContentCopy" />
+														</Button>
+														<Button
+															Grid.Column="3"
+															FrameworkElement.Width="30"
+															FrameworkElement.Height="30"
+															ButtonBase.Command="{Binding PasteExitActionsCommand}">
+															<FrameworkElement.Style>
+																<Style
+																	BasedOn="{StaticResource OutlineButtonStyle}"
+																	TargetType="{x:Type Button}">
+																	<Setter
+																		Property="UIElement.Visibility"
+																		Value="Collapsed" />
+																	<Style.Triggers>
+																		<DataTrigger
+																			Value="True"
+																			Binding="{Binding HasExitActionsClipboard}">
+																			<Setter
+																				Property="UIElement.Visibility"
+																				Value="Visible" />
+																		</DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</FrameworkElement.Style>
+															<mi:MaterialIcon
+																FrameworkElement.Width="18"
+																FrameworkElement.Height="18"
+																Control.Foreground="#FFFFFFFF"
+																Kind="ContentPaste" />
+														</Button>
+													</StackPanel>
+												</Grid>
+												<WrapPanel
+													FrameworkElement.Margin="0,10,0,0">
+													<StackPanel
+														Orientation="Horizontal">
+														<TextBlock
+															Grid.Column="0"
+															FrameworkElement.Margin="0,0,8,0"
+															FrameworkElement.VerticalAlignment="Center"
+															TextBlock.FontSize="14"
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.Text="{DynamicResource ProcessX_PowerPlanChange}" />
+														<ComboBox
+															Grid.Column="1"
+															FrameworkElement.Height="30"
+															ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+															ItemsControl.ItemTemplate="{StaticResource PowerPlanItemTemplate}"
+															FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+															ItemsControl.ItemsSource="{Binding PowerSchemes}"
+															SelectedItem="{Binding PowerPlanOnExit}" />
+													</StackPanel>
+												</WrapPanel>
+												<StackPanel
+													FrameworkElement.Margin="0,20,0,0">
+													<ItemsControl
+														ItemsControl.ItemTemplate="{StaticResource ProcessActionExitTemplate}"
+														ItemsControl.ItemsSource="{Binding OnExitActions}" />
+													<Button
+														FrameworkElement.Height="26"
+														FrameworkElement.HorizontalAlignment="Left"
+														ContentControl.Content="{DynamicResource AddProcess}"
+														FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+														ButtonBase.Command="{Binding AddExitActionCommand}" />
+												</StackPanel>
+												<Grid
+													FrameworkElement.Margin="0,10,0,0"
+													FrameworkElement.VerticalAlignment="Center">
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="auto" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<mi:MaterialIcon
+														Grid.Column="0"
+														FrameworkElement.Height="14"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Kind="Information"
+														Opacity="0.5" />
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.Margin="5,0,0,0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+														Opacity="0.5"
+														TextBlock.Text="{DynamicResource ExitActionTip}"
+														TextBlock.TextWrapping="Wrap" />
+												</Grid>
+											</StackPanel>
+										</Border>
+									</StackPanel>
+								</DataTemplate>
+							</ContentControl.ContentTemplate>
+						</ContentControl>
+					</Grid>
+				</Grid>
+			</ScrollViewer>
+		</Grid>
+		<usercontrols:ProcessXAddProcessOverlay
+			UIElement.Visibility="{Binding IsAddProcessVisible, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+	</Grid>
+</UserControl>

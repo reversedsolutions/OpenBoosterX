@@ -1,0 +1,2149 @@
+<Page
+	x:Class="BoosterX.Modules.Tweaking.TweakingPage" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:gif="clr-namespace:XamlAnimatedGif;assembly=XamlAnimatedGif" xmlns:beh="clr-namespace:BoosterX.Modules.Common.Behaviours"
+	x:Name="MainPage"
+	Title="TweakingMainPage"
+	SizeChanged="MainPage_SizeChanged">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="OptimizationProfileButtonStyle"
+				TargetType="{x:Type Button}">
+				<Setter
+					Property="FrameworkElement.Height"
+					Value="58" />
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,0,0,5" />
+				<Setter
+					Property="Control.Padding"
+					Value="10,5" />
+				<Setter
+					Property="Control.HorizontalContentAlignment"
+					Value="Stretch" />
+				<Setter
+					Property="Control.Background"
+					Value="#00FFFFFF" />
+				<Setter
+					Property="Control.BorderBrush"
+					Value="#00FFFFFF" />
+				<Setter
+					Property="Control.BorderThickness"
+					Value="1" />
+				<Setter
+					Property="FrameworkElement.Cursor"
+					Value="Hand" />
+				<Setter
+					Property="Control.Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type Button}">
+							<Border
+								Name="ProfileButtonBorder"
+								Padding="{TemplateBinding Control.Padding}"
+								Border.Background="{TemplateBinding Control.Background}"
+								Border.BorderBrush="{TemplateBinding Control.BorderBrush}"
+								Border.BorderThickness="{TemplateBinding Control.BorderThickness}"
+								CornerRadius="12">
+								<ContentPresenter
+									FrameworkElement.HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}"
+									FrameworkElement.VerticalAlignment="Center" />
+							</Border>
+							<ControlTemplate.Triggers>
+								<Trigger
+									Property="UIElement.IsMouseOver"
+									Value="True">
+									<Setter
+										TargetName="ProfileButtonBorder"
+										Value="{x:Static ui:ThemeColors.mainColor2}"
+										Property="Border.BorderBrush" />
+									<Setter
+										TargetName="ProfileButtonBorder"
+										Property="Border.Background"
+										Value="#160A55FF" />
+								</Trigger>
+								<Trigger
+									Property="ButtonBase.IsPressed"
+									Value="True">
+									<Setter
+										TargetName="ProfileButtonBorder"
+										Property="Border.Background"
+										Value="#330A55FF" />
+								</Trigger>
+								<Trigger
+									Property="UIElement.IsEnabled"
+									Value="False">
+									<Setter
+										TargetName="ProfileButtonBorder"
+										Property="UIElement.Opacity"
+										Value="0.45" />
+								</Trigger>
+							</ControlTemplate.Triggers>
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		Name="OptimizationLayoutRoot"
+		FrameworkElement.MaxWidth="1155"
+		FrameworkElement.Margin="0,0,20,20">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="250" />
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+			<ColumnDefinition
+				ColumnDefinition.Width="Auto" />
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="65" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<StackPanel
+			Grid.Row="0"
+			Grid.Column="0"
+			FrameworkElement.Margin="10,10,0,10"
+			FrameworkElement.VerticalAlignment="Bottom"
+			Orientation="Horizontal">
+			<Button
+				Name="BackButton"
+				FrameworkElement.Width="30"
+				FrameworkElement.Height="30"
+				FrameworkElement.Margin="0,0,10,0"
+				FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+				ToolTip="{DynamicResource Back}"
+				ToolTipService.BetweenShowDelay="50"
+				ToolTipService.InitialShowDelay="50"
+				UIElement.Visibility="Collapsed"
+				Click="BackButton_Click">
+				<mi:MaterialIcon
+					FrameworkElement.Width="25"
+					FrameworkElement.Height="25"
+					Control.Foreground="#FFFFFFFF"
+					Kind="ArrowLeft"
+					RenderOptions.BitmapScalingMode="Fant" />
+			</Button>
+			<TextBlock
+				TextBlock.FontSize="22"
+				TextBlock.FontWeight="SemiBold"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource Optimization}"
+				TextAlignment="Left" />
+			<Button
+				FrameworkElement.Width="15"
+				FrameworkElement.Margin="10,0,0,0"
+				UIElement.ClipToBounds="False"
+				FrameworkElement.Style="{DynamicResource InvisibleButton}"
+				ToolTip="{DynamicResource RevertAll}"
+				ToolTipService.InitialShowDelay="50"
+				UIElement.Visibility="{Binding Everything}"
+				Click="OnClick_2">
+				<Image
+					Image.Source="{StaticResource RollbackDrawingImage}" />
+			</Button>
+		</StackPanel>
+		<StackPanel
+			Grid.Row="0"
+			Grid.Column="1"
+			FrameworkElement.MaxWidth="890"
+			FrameworkElement.Margin="20,10,0,10"
+			FrameworkElement.VerticalAlignment="Bottom"
+			Orientation="Horizontal">
+			<Button
+				Name="BackMyTweaksButton"
+				FrameworkElement.Width="30"
+				FrameworkElement.Height="30"
+				FrameworkElement.Margin="0,0,10,0"
+				FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+				ToolTip="{DynamicResource Back}"
+				ToolTipService.BetweenShowDelay="50"
+				ToolTipService.InitialShowDelay="50"
+				UIElement.Visibility="Collapsed"
+				Click="BackMyTweaksButton_Click">
+				<mi:MaterialIcon
+					FrameworkElement.Width="25"
+					FrameworkElement.Height="25"
+					Control.Foreground="#FFFFFFFF"
+					Kind="ArrowLeft"
+					RenderOptions.BitmapScalingMode="Fant" />
+			</Button>
+			<TextBlock
+				Name="PageTitle"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="20"
+				TextBlock.FontWeight="Regular"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextAlignment="Left" />
+			<controls:ArticlePathButton
+				x:Name="SectionWikiLink" />
+			<Image
+				Name="ProImage"
+				FrameworkElement.Height="20"
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.VerticalAlignment="Center"
+				Opacity="0"
+				Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/ProLabel.png" />
+		</StackPanel>
+		<Grid
+			Row="1"
+			Column="0">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+			</Grid.ColumnDefinitions>
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="*" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+			</Grid.RowDefinitions>
+			<Grid
+				Row="0"
+				Column="0">
+				<Border
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Grid
+					FrameworkElement.Margin="8,8,8,8">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="*" />
+					</Grid.RowDefinitions>
+					<ComboBox
+						Name="TweakingModeComboBox"
+						Grid.Row="0"
+						FrameworkElement.Margin="0,0,0,5"
+						Control.FontSize="16"
+						Control.FontWeight="Medium"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						FrameworkElement.Style="{DynamicResource ServiceComboBoxStyle}"
+						ToolTip="{DynamicResource TweakingModeDescription}"
+						ToolTipService.InitialShowDelay="50"
+						SelectionChanged="TweakingModeComboBox_SelectionChanged">
+						<ComboBoxItem
+							Name="SafeModeComboBoxItem"
+							ToolTip="{DynamicResource TweakingSafeModeDescription2}"
+							ToolTipService.InitialShowDelay="50">
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="16"
+									FrameworkElement.Height="16"
+									Control.Foreground="{x:Static ui:ThemeColors.greenColor}"
+									Kind="ShieldCheck"
+									RenderOptions.BitmapScalingMode="Fant" />
+								<TextBlock
+									FrameworkElement.Margin="5,0,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Text="{DynamicResource TweakingSafeMode}"
+									TextBlock.TextTrimming="CharacterEllipsis" />
+							</StackPanel>
+						</ComboBoxItem>
+						<ComboBoxItem
+							Name="AdvancedModeComboBoxItem"
+							ToolTip="{DynamicResource TweakingAdvancedModeDescription2}"
+							ToolTipService.InitialShowDelay="50">
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="16"
+									FrameworkElement.Height="16"
+									Control.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+									Kind="Tune"
+									RenderOptions.BitmapScalingMode="Fant" />
+								<TextBlock
+									FrameworkElement.Margin="5,0,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Text="{DynamicResource TweakingAdvancedMode}"
+									TextBlock.TextTrimming="CharacterEllipsis" />
+							</StackPanel>
+						</ComboBoxItem>
+						<ComboBoxItem
+							Name="ExpertModeComboBoxItem"
+							ToolTip="{DynamicResource TweakingExpertModeDescription2}">
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="16"
+									FrameworkElement.Height="16"
+									Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+									Kind="SkullCrossbonesOutline"
+									RenderOptions.BitmapScalingMode="Fant" />
+								<TextBlock
+									FrameworkElement.Margin="5,0,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Text="{DynamicResource TweakingExpertMode}"
+									TextBlock.TextTrimming="CharacterEllipsis" />
+							</StackPanel>
+						</ComboBoxItem>
+					</ComboBox>
+					<ScrollViewer
+						Grid.Row="1"
+						ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+						ScrollViewer.VerticalScrollBarVisibility="Auto">
+						<Grid>
+							<StackPanel>
+								<RadioButton
+									Name="MyTweaks"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="MyTweaks_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="TableColumnPlusAfter"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource MyTweaks}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.MyTweaks, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<Grid
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5">
+									<Grid
+										Name="BaseBtnBorder"
+										Opacity="0"
+										UIElement.Visibility="Collapsed">
+										<Border
+											Border.Background="#00FFFFFF"
+											Border.BorderBrush="{x:Static ui:ThemeColors.mainColor2}"
+											Border.BorderThickness="2"
+											CornerRadius="10" />
+									</Grid>
+									<RadioButton
+										Name="BasicSettingsButton"
+										GroupName="OptimizationButtons"
+										FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+										Checked="BasicSettingsButton_Checked">
+										<ContentControl.Content>
+											<Grid
+												FrameworkElement.Margin="10,0,10,0">
+												<Grid.ColumnDefinitions>
+													<ColumnDefinition
+														ColumnDefinition.Width="Auto" />
+													<ColumnDefinition
+														ColumnDefinition.Width="*" />
+													<ColumnDefinition
+														ColumnDefinition.Width="Auto" />
+												</Grid.ColumnDefinitions>
+												<Image
+													Grid.Column="0"
+													FrameworkElement.Width="18"
+													FrameworkElement.Height="18"
+													RenderOptions.BitmapScalingMode="Fant"
+													Image.Source="{DynamicResource BasicSettingsSvg}" />
+												<TextBlock
+													Grid.Column="1"
+													FrameworkElement.Margin="8,0,0,0"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="17"
+													TextBlock.FontWeight="Regular"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource BasicTweaksShortened}"
+													TextBlock.TextTrimming="CharacterEllipsis" />
+												<TextBlock
+													Grid.Column="2"
+													FrameworkElement.Margin="5,0,0,0"
+													FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+													TextBlock.Text="{Binding DataContext.BasicSettings, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+											</Grid>
+										</ContentControl.Content>
+									</RadioButton>
+								</Grid>
+								<RadioButton
+									Name="SecurityButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="SecurityButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="Secure"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource Security}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Security, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="CustomizationButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="CustomizationButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="Brush"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource Customization}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Customization, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="NvidiaSettingButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="NvidiaSettingButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Image
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Source="{DynamicResource NvidiaSvg}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource NvidiaPage}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.NvidiaSettings, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="PowerButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="PowerButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Image
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Source="{DynamicResource PowerSvg}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource powermgmtexp}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.PowerSettings, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="AppsButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="AppsButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Image
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="16"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Source="{DynamicResource WindowsSvg}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource uwpappsexp}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Debloat, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="ServicesButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="ServicesButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Rectangle
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="16"
+												Shape.Fill="{x:Static ui:ThemeColors.yellowColor}"
+												ToolTip="{DynamicResource TweakingAdvancedOrExpertOnly}">
+												<UIElement.OpacityMask>
+													<ImageBrush
+														ImageSource="{DynamicResource ServicesSvg}"
+														Stretch="Uniform" />
+												</UIElement.OpacityMask>
+											</Rectangle>
+											<TextBlock
+												Name="HomeButtonText"
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource GroupServices}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Services, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="ServicesPROButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="ServicesPROButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Rectangle
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="16"
+												Shape.Fill="{x:Static ui:ThemeColors.yellowColor}"
+												ToolTip="{DynamicResource TweakingAdvancedOrExpertOnly}">
+												<UIElement.OpacityMask>
+													<ImageBrush
+														ImageSource="{DynamicResource ServiceManagerSvg}"
+														Stretch="Uniform" />
+												</UIElement.OpacityMask>
+											</Rectangle>
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource SevicesManager}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.ServicesManager, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="CleanUpButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="CleanUpButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Image
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="20"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Source="{DynamicResource CleanUpSvg}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource cleanupexp}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.CleanUp, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="TelemetryButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="TelemetryButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Image
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="20"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Source="{DynamicResource PrivacySvg}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource Privacy}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Privacy, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="RegistryTweaksButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="RegistryTweaksButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Image
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="16"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Source="{DynamicResource RegistrySvg}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource registrytweaksexp}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.RegistryTweaks, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="AutorunsButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="AutorunsButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Image
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Source="{DynamicResource AutorunsSvg}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource autorunsexp}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Autoruns, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="BackgroundProcessesButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="BackgroundProcessesButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Image
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="16"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Source="{DynamicResource WindowsSvg}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource BackgroundProcesses}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.BackgroundProcesses, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="AffinityButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="AffinityButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<Rectangle
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="16"
+												Shape.Fill="{x:Static ui:ThemeColors.yellowColor}"
+												ToolTip="{DynamicResource TweakingAdvancedOrExpertOnly}">
+												<UIElement.OpacityMask>
+													<ImageBrush
+														ImageSource="{DynamicResource InterruptsSvg}"
+														Stretch="Uniform" />
+												</UIElement.OpacityMask>
+											</Rectangle>
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource affinityexp}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Affinity, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="DevicesButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="DevicesButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="Chip"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource Devices}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Devices, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="NetworkAdapterButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="NetworkAdapterButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+												Kind="Ethernet"
+												RenderOptions.BitmapScalingMode="Fant"
+												ToolTip="{DynamicResource TweakingAdvancedOrExpertOnly}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource NetworkAdapters}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.NetworkAdapter, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="AudioButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="AudioButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												Control.Foreground="#FFFFFFFF"
+												Kind="VolumeHigh"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource Audio}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Audio, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="TasksButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="TasksButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="TaskAdd"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="10,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource Tasks}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Tasks, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="FeaturesButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="FeaturesButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+												Kind="CogSync"
+												RenderOptions.BitmapScalingMode="Fant"
+												ToolTip="{DynamicResource TweakingAdvancedOrExpertOnly}" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="10,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource Features}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Features, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="BiosButton"
+									FrameworkElement.Height="35"
+									FrameworkElement.Margin="0,0,0,5"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									UIElement.Visibility="Collapsed"
+									Checked="BiosButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="Memory"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="8,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="BIOS"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Bios, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+								<RadioButton
+									Name="PlaceboButton"
+									FrameworkElement.Height="35"
+									GroupName="OptimizationButtons"
+									FrameworkElement.Style="{StaticResource VioletTweakingRadioButtonStyle}"
+									Checked="PlaceboButton_Checked">
+									<ContentControl.Content>
+										<Grid
+											FrameworkElement.Margin="10,0,10,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												Grid.Column="0"
+												FrameworkElement.Width="18"
+												FrameworkElement.Height="18"
+												FrameworkElement.Margin="0,0,0,0"
+												Control.Foreground="#FFFFFFFF"
+												Kind="Cancel"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												Grid.Column="1"
+												FrameworkElement.Margin="10,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="17"
+												TextBlock.FontWeight="Regular"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource Depreciated}"
+												TextBlock.TextTrimming="CharacterEllipsis" />
+											<TextBlock
+												Grid.Column="2"
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.Style="{DynamicResource OptimizationCountTextStyle}"
+												TextBlock.Text="{Binding DataContext.Depreciated, RelativeSource={RelativeSource AncestorType={x:Type Page}}}" />
+										</Grid>
+									</ContentControl.Content>
+								</RadioButton>
+							</StackPanel>
+						</Grid>
+					</ScrollViewer>
+				</Grid>
+			</Grid>
+			<Grid
+				Name="BorderForSections"
+				Row="0"
+				Column="0"
+				Opacity="0"
+				UIElement.Visibility="Collapsed">
+				<Border
+					Border.Background="#00FFFFFF"
+					Border.BorderBrush="{x:Static ui:ThemeColors.mainColor2}"
+					Border.BorderThickness="2"
+					CornerRadius="20" />
+			</Grid>
+			<Grid
+				Row="1"
+				Column="0"
+				FrameworkElement.Margin="0,20,0,0">
+				<Border
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Grid
+					FrameworkElement.Margin="8">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<StackPanel
+						Grid.Row="0"
+						FrameworkElement.Margin="0,0,0,5">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Margin="10,5,0,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								RenderOptions.BitmapScalingMode="Fant"
+								TextBlock.Text="{DynamicResource sxquest22}"
+								TextAlignment="Left"
+								TextBlock.TextWrapping="Wrap" />
+							<Image
+								FrameworkElement.Width="18"
+								FrameworkElement.Margin="5,5,0,0"
+								FrameworkElement.VerticalAlignment="Center"
+								Image.Source="{StaticResource iSvg}"
+								ToolTip="{DynamicResource FastMethodsProfileDescription2}"
+								ToolTipService.InitialShowDelay="50" />
+							<Image
+								Name="LoadingFastMethods"
+								FrameworkElement.Width="30"
+								FrameworkElement.Height="30"
+								FrameworkElement.Margin="5,0,0,0"
+								gif:AnimationBehavior.AutoStart="True"
+								beh:AnimatedGifPlaybackBehavior.IsEnabled="True"
+								gif:AnimationBehavior.SourceUri="\Resources\Assets\Gif\SmallLoading.gif"
+								Opacity="0"
+								RenderOptions.BitmapScalingMode="Fant"
+								SnapsToDevicePixels="True"
+								Image.Stretch="UniformToFill" />
+						</StackPanel>
+					</StackPanel>
+					<Grid
+						Name="FastMethodsButtons"
+						Row="1"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50"
+						ToolTipService.ShowOnDisabled="True">
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="auto" />
+							<RowDefinition
+								RowDefinition.Height="auto" />
+							<RowDefinition
+								RowDefinition.Height="auto" />
+							<RowDefinition
+								RowDefinition.Height="auto" />
+						</Grid.RowDefinitions>
+						<Grid
+							Row="1"
+							FrameworkElement.Margin="0,0,0,5">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+							</Grid.ColumnDefinitions>
+							<ToggleButton
+								Name="OptimalFastButton"
+								Grid.Column="0"
+								FrameworkElement.Height="35"
+								FrameworkElement.Style="{StaticResource VioletTweakingToggleButtonStyle}"
+								ToolTip="{DynamicResource FastMethodsProfileOptimal}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.ShowOnDisabled="False"
+								Checked="OptimalFastButton_Checked">
+								<ContentControl.Content>
+									<StackPanel
+										FrameworkElement.Margin="10,0,10,0"
+										FrameworkElement.HorizontalAlignment="Stretch"
+										Orientation="Horizontal">
+										<Image
+											FrameworkElement.Width="18"
+											Image.Source="{StaticResource SpeedometerMiddle}" />
+										<TextBlock
+											FrameworkElement.Margin="8,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="17"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource Optimal}" />
+									</StackPanel>
+								</ContentControl.Content>
+							</ToggleButton>
+							<Button
+								Grid.Column="1"
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="10,5,10,5"
+								ToolTip="{DynamicResource Revert}"
+								ToolTipService.InitialShowDelay="50"
+								UIElement.Visibility="Collapsed"
+								Click="OnClick_3">
+								<Image
+									Image.Source="{StaticResource RollbackDrawingImage}" />
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource InvisibleButton}"
+										TargetType="{x:Type Button}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=OptimalFastButton, Path=IsChecked}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+											</DataTrigger>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding ElementName=OptimalFastButton, Path=IsChecked}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</Button>
+						</Grid>
+						<Grid
+							Row="2"
+							FrameworkElement.Margin="0,0,0,5">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+							</Grid.ColumnDefinitions>
+							<ToggleButton
+								Name="AdvancedFastButton"
+								Grid.Column="0"
+								FrameworkElement.Height="35"
+								FrameworkElement.Style="{StaticResource VioletTweakingToggleButtonStyle}"
+								ToolTip="{DynamicResource FastMethodsProfileAdvanced}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.ShowOnDisabled="False"
+								Checked="AdvancedFastButton_Checked">
+								<ContentControl.Content>
+									<StackPanel
+										FrameworkElement.Margin="10,0,10,0"
+										Orientation="Horizontal">
+										<Image
+											FrameworkElement.Width="18"
+											Image.Source="{StaticResource SpeedometerMax}" />
+										<TextBlock
+											FrameworkElement.Margin="8,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="17"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource Advanced}" />
+										<Image
+											FrameworkElement.Height="20"
+											FrameworkElement.Margin="10,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images\ProLabel.png" />
+									</StackPanel>
+								</ContentControl.Content>
+							</ToggleButton>
+							<Button
+								Grid.Column="1"
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="10,5,10,5"
+								ToolTip="{DynamicResource Revert}"
+								ToolTipService.InitialShowDelay="50"
+								UIElement.Visibility="Collapsed"
+								Click="OnClick_3">
+								<Image
+									Image.Source="{StaticResource RollbackDrawingImage}" />
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource InvisibleButton}"
+										TargetType="{x:Type Button}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=AdvancedFastButton, Path=IsChecked}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+											</DataTrigger>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding ElementName=AdvancedFastButton, Path=IsChecked}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</Button>
+						</Grid>
+						<Grid
+							Row="3"
+							FrameworkElement.Margin="0,0,0,5">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+							</Grid.ColumnDefinitions>
+							<ToggleButton
+								Name="HardcoreFastButton"
+								Grid.Column="0"
+								FrameworkElement.Height="35"
+								FrameworkElement.Style="{StaticResource VioletTweakingToggleButtonStyle}"
+								ToolTip="{DynamicResource FastMethodsProfileHardcore}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.ShowOnDisabled="False"
+								Checked="HardcoreFastButton_Checked">
+								<ContentControl.Content>
+									<StackPanel
+										FrameworkElement.Margin="10,0,10,0"
+										Orientation="Horizontal">
+										<mi:MaterialIcon
+											FrameworkElement.Width="20"
+											Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+											Kind="Warning" />
+										<TextBlock
+											FrameworkElement.Margin="6,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="17"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource Hardcore}" />
+										<Image
+											FrameworkElement.Height="20"
+											FrameworkElement.Margin="10,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images\ProLabel.png" />
+									</StackPanel>
+								</ContentControl.Content>
+							</ToggleButton>
+							<Button
+								Grid.Column="1"
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="10,5,10,5"
+								ToolTip="{DynamicResource Revert}"
+								ToolTipService.InitialShowDelay="50"
+								UIElement.Visibility="Collapsed"
+								Click="OnClick_3">
+								<Image
+									Image.Source="{StaticResource RollbackDrawingImage}" />
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource InvisibleButton}"
+										TargetType="{x:Type Button}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=HardcoreFastButton, Path=IsChecked}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+											</DataTrigger>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding ElementName=HardcoreFastButton, Path=IsChecked}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</Button>
+						</Grid>
+						<StackPanel
+							Name="HundredStackPanel"
+							Orientation="Horizontal"
+							ToolTip="{DynamicResource HardcoreTip}"
+							UIElement.Visibility="Collapsed">
+							<ToggleButton
+								Name="HundredFastButton"
+								FrameworkElement.Width="190"
+								FrameworkElement.Height="35"
+								FrameworkElement.Margin="0,0,0,5"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.Style="{StaticResource VioletTweakingToggleButtonStyle}"
+								Checked="HundredFastButton_Checked">
+								<ContentControl.Content>
+									<StackPanel
+										FrameworkElement.Margin="10,0,10,0"
+										Orientation="Horizontal">
+										<mi:MaterialIcon
+											FrameworkElement.Width="20"
+											Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+											Kind="SkullScan" />
+										<TextBlock
+											FrameworkElement.Margin="6,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="17"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="100%" />
+										<Image
+											FrameworkElement.Height="20"
+											FrameworkElement.Margin="10,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images\ProLabel.png" />
+									</StackPanel>
+								</ContentControl.Content>
+							</ToggleButton>
+							<Button
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="10,5,10,5"
+								ToolTip="{DynamicResource Revert}"
+								ToolTipService.InitialShowDelay="50"
+								Click="OnClick_3">
+								<Image
+									Image.Source="{StaticResource RollbackDrawingImage}" />
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource InvisibleButton}"
+										TargetType="{x:Type Button}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=HundredFastButton, Path=IsChecked}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+											</DataTrigger>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding ElementName=HundredFastButton, Path=IsChecked}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</Button>
+						</StackPanel>
+					</Grid>
+					<Button
+						Name="ApplyButton"
+						Grid.Row="2"
+						Grid.Column="0"
+						FrameworkElement.Height="45"
+						FrameworkElement.Margin="0,10,0,0"
+						FrameworkElement.VerticalAlignment="Bottom"
+						FrameworkElement.Style="{DynamicResource AnimatedStateApplyButtonStyle}"
+						Click="ApplyButton_Click">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="20"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource ApplyFilled}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="18"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource apply}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+				</Grid>
+			</Grid>
+		</Grid>
+		<Frame
+			Name="TweakingFrame"
+			Grid.Row="1"
+			Grid.Column="1"
+			FrameworkElement.MaxWidth="890"
+			FrameworkElement.Margin="15,0,0,0"
+			NavigationUIVisibility="Hidden"
+			Opacity="0" />
+		<Button
+			Name="OptimizationProfilesToggle"
+			Grid.Row="1"
+			Grid.Column="1"
+			FrameworkElement.Width="50"
+			FrameworkElement.Height="50"
+			FrameworkElement.HorizontalAlignment="Right"
+			FrameworkElement.VerticalAlignment="Top"
+			Panel.ZIndex="10"
+			FrameworkElement.Style="{DynamicResource InvisibleButton}"
+			ToolTip="{DynamicResource HideOptimizationProfiles}"
+			ToolTipService.InitialShowDelay="50"
+			UIElement.Visibility="Collapsed"
+			Click="OptimizationProfilesToggle_Click">
+			<Grid
+				FrameworkElement.Width="50"
+				FrameworkElement.Height="50">
+				<Border
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Image
+					Name="OptimizationProfilesToggleIcon"
+					FrameworkElement.Width="20"
+					FrameworkElement.Height="20"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center"
+					RenderOptions.BitmapScalingMode="Fant"
+					Image.Source="{DynamicResource LeftPanelCloseSvg}"
+					Image.Stretch="Uniform" />
+			</Grid>
+		</Button>
+		<Grid
+			Name="OptimizationProfilesHost"
+			Row="1"
+			Column="2"
+			FrameworkElement.Width="0"
+			FrameworkElement.Margin="0"
+			FrameworkElement.HorizontalAlignment="Left"
+			UIElement.ClipToBounds="True"
+			IsHitTestVisible="False"
+			Opacity="0"
+			UIElement.Visibility="Collapsed">
+			<Border
+				FrameworkElement.Width="250"
+				FrameworkElement.Margin="20,0,0,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<Grid
+				FrameworkElement.Width="250"
+				FrameworkElement.Margin="20,0,0,0"
+				FrameworkElement.HorizontalAlignment="Left">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="*" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+				</Grid.RowDefinitions>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition />
+					<ColumnDefinition />
+				</Grid.ColumnDefinitions>
+				<TextBlock
+					Grid.Column="0"
+					FrameworkElement.Margin="18,14,0,10"
+					FrameworkElement.HorizontalAlignment="Left"
+					TextBlock.FontSize="18"
+					TextBlock.FontWeight="SemiBold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource OptimizationProfiles2}"
+					TextAlignment="Left" />
+				<Button
+					Name="GoToProfilesButton"
+					Grid.Column="1"
+					FrameworkElement.Margin="0,14,18,10"
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.Style="{StaticResource InvisibleButton}"
+					Click="GoToProfilesButton_Click">
+					<StackPanel
+						Orientation="Horizontal">
+						<TextBlock
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource Open}"
+							TextOptions.TextFormattingMode="Ideal"
+							TextOptions.TextRenderingMode="Aliased" />
+						<mi:MaterialIcon
+							Name="MatIcon"
+							FrameworkElement.Width="16"
+							Control.Foreground="#FFFFFFFF"
+							Kind="ChevronRight" />
+					</StackPanel>
+				</Button>
+				<TextBlock
+					Name="OptimizationProfilesEmptyState"
+					Grid.Row="1"
+					Grid.Column="0"
+					Grid.ColumnSpan="2"
+					FrameworkElement.Margin="18,8"
+					FrameworkElement.VerticalAlignment="Top"
+					TextBlock.FontSize="15"
+					TextBlock.Foreground="{x:Static ui:ThemeColors.grayColor}"
+					TextBlock.Text="{DynamicResource CreateFirstOptimizationSnapshot}"
+					TextAlignment="Center"
+					TextBlock.TextWrapping="Wrap"
+					UIElement.Visibility="Collapsed" />
+				<ScrollViewer
+					Grid.Row="1"
+					Grid.Column="0"
+					Grid.ColumnSpan="2"
+					FrameworkElement.Margin="8,0,8,8"
+					ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+					ScrollViewer.VerticalScrollBarVisibility="Auto">
+					<ItemsControl
+						Name="OptimizationProfilesList">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Button
+									FrameworkElement.Style="{StaticResource OptimizationProfileButtonStyle}"
+									Click="OnClick">
+									<Grid>
+										<Grid.RowDefinitions>
+											<RowDefinition
+												RowDefinition.Height="Auto" />
+											<RowDefinition
+												RowDefinition.Height="Auto" />
+										</Grid.RowDefinitions>
+										<TextBlock
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Medium"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.TextTrimming="CharacterEllipsis"
+											TextBlock.Text="{Binding Name}" />
+										<TextBlock
+											Grid.Row="1"
+											FrameworkElement.Margin="0,2,0,0"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Regular"
+											TextBlock.TextTrimming="CharacterEllipsis"
+											TextBlock.Foreground="{Binding SecondaryColor}"
+											Opacity="{Binding SecondaryOpacity}"
+											TextBlock.Text="{Binding SecondaryText}" />
+									</Grid>
+								</Button>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+				<Button
+					Name="TakeOptimizationSnapshotButton"
+					Grid.Row="2"
+					Grid.Column="0"
+					Grid.ColumnSpan="2"
+					FrameworkElement.Height="42"
+					FrameworkElement.Margin="10,4,10,10"
+					Control.Background="{x:Static ui:ThemeColors.mainColor}"
+					FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+					Click="TakeOptimizationSnapshotButton_Click">
+					<StackPanel
+						FrameworkElement.HorizontalAlignment="Center"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							FrameworkElement.Width="16"
+							FrameworkElement.Margin="0,0,8,0"
+							Control.Foreground="#FFFFFFFF"
+							Kind="FilePlusOutline" />
+						<TextBlock
+							Name="TakeOptimizationSnapshotButtonText"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource TakeSnapshot}" />
+					</StackPanel>
+				</Button>
+			</Grid>
+		</Grid>
+		<Grid
+			Name="LearnGrid"
+			Row="1"
+			Column="1">
+			<Grid
+				Name="Tip0"
+				FrameworkElement.Margin="20,40,0,0"
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Top"
+				UIElement.Visibility="Collapsed">
+				<Border
+					Border.Background="#FF3562D6"
+					CornerRadius="30" />
+				<StackPanel
+					FrameworkElement.Margin="20">
+					<TextBlock
+						Grid.Row="0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="22"
+						TextBlock.FontWeight="Bold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource WelcomeToOptimizationPage}"
+						TextAlignment="Left"
+						TextBlock.TextWrapping="Wrap" />
+					<TextBlock
+						Grid.Row="0"
+						FrameworkElement.Margin="0,20,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="20"
+						TextBlock.FontWeight="Bold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource RememberColors}"
+						TextAlignment="Left"
+						TextBlock.TextWrapping="Wrap" />
+					<RichTextBox
+						Grid.Row="0"
+						FrameworkElement.Margin="-5,0,0,0"
+						Control.Padding="0"
+						FrameworkElement.VerticalAlignment="Center"
+						Control.Background="#00FFFFFF"
+						Control.BorderThickness="0"
+						Control.FontSize="20"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						IsReadOnly="True">
+						<FlowDocument>
+							<Paragraph>
+								<Run
+									TextElement.Foreground="{x:Static ui:ThemeColors.mainColor}"
+									Run.Text="{DynamicResource Blue}" /> <Run
+									Run.Text="-" /> <Run
+									Run.Text="{DynamicResource BestOption}" /></Paragraph>
+						</FlowDocument>
+					</RichTextBox>
+					<RichTextBox
+						Grid.Row="0"
+						FrameworkElement.Margin="-5,0,0,0"
+						Control.Padding="0"
+						FrameworkElement.VerticalAlignment="Center"
+						Control.Background="#00FFFFFF"
+						Control.BorderThickness="0"
+						Control.FontSize="20"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						IsReadOnly="True">
+						<FlowDocument>
+							<Paragraph>
+								<Run
+									TextElement.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									Run.Text="{DynamicResource LightBlue}" /> <Run
+									Run.Text="-" /> <Run
+									Run.Text="{DynamicResource OptimalOption}" /></Paragraph>
+						</FlowDocument>
+					</RichTextBox>
+					<RichTextBox
+						Grid.Row="0"
+						FrameworkElement.Margin="-5,0,0,0"
+						Control.Padding="0"
+						FrameworkElement.VerticalAlignment="Center"
+						Control.Background="#00FFFFFF"
+						Control.BorderThickness="0"
+						Control.FontSize="20"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						IsReadOnly="True">
+						<FlowDocument>
+							<Paragraph>
+								<Run
+									TextElement.Foreground="{x:Static ui:ThemeColors.redColor}"
+									Run.Text="{DynamicResource Red}" /> <Run
+									Run.Text="-" /> <Run
+									Run.Text="{DynamicResource WorstOption}" /></Paragraph>
+						</FlowDocument>
+					</RichTextBox>
+					<Button
+						Name="ContinueButton1"
+						FrameworkElement.Margin="0,20,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						FrameworkElement.VerticalAlignment="Bottom"
+						ContentControl.Content="{DynamicResource Continue}"
+						Control.FontSize="25"
+						FrameworkElement.Style="{DynamicResource VioletTextButtonStyle}" />
+					<Button
+						Grid.Row="3"
+						FrameworkElement.Margin="35,0,20,12"
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Bottom"
+						Control.FontSize="20"
+						Opacity="1"
+						FrameworkElement.Style="{DynamicResource InvisibleButton}"
+						Click="OnClick_4">
+						<TextBlock>
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.VerticalAlignment="Top"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Light"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+								TextBlock.Text="{DynamicResource CancelLearn}"
+								TextAlignment="Left"
+								TextBlock.TextWrapping="Wrap" />
+						</TextBlock>
+					</Button>
+				</StackPanel>
+			</Grid>
+			<Grid
+				Name="Tip1"
+				FrameworkElement.Width="300"
+				FrameworkElement.Height="161"
+				FrameworkElement.Margin="0,50,0,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Top"
+				Opacity="0"
+				UIElement.Visibility="Collapsed">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="*" />
+				</Grid.RowDefinitions>
+				<Image
+					Grid.Row="0"
+					Grid.RowSpan="3"
+					Image.Source="{DynamicResource Union1}" />
+				<TextBlock
+					Grid.Row="0"
+					FrameworkElement.Margin="35,10,10,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="22"
+					TextBlock.FontWeight="Bold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource Sections}"
+					TextAlignment="Left" />
+				<TextBlock
+					Grid.Row="1"
+					FrameworkElement.Margin="35,5,10,0"
+					FrameworkElement.VerticalAlignment="Top"
+					TextBlock.FontSize="17"
+					TextBlock.FontWeight="Regular"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource SectionsDesc}"
+					TextAlignment="Left"
+					TextBlock.TextWrapping="Wrap" />
+				<Button
+					Name="Tip1ContinueButton"
+					Grid.Row="2"
+					FrameworkElement.Margin="35,0,20,10"
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.VerticalAlignment="Bottom"
+					ContentControl.Content="{DynamicResource Continue}"
+					Control.FontSize="20"
+					FrameworkElement.Style="{DynamicResource VioletTextButtonStyle}"
+					Click="Tip1ContinueButton_Click" />
+				<Button
+					Grid.Row="3"
+					FrameworkElement.Margin="35,0,20,12"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Bottom"
+					Control.FontSize="20"
+					Opacity="1"
+					FrameworkElement.Style="{DynamicResource InvisibleButton}"
+					Click="OnClick_4">
+					<TextBlock>
+						<TextBlock
+							Grid.Row="1"
+							FrameworkElement.VerticalAlignment="Top"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Light"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+							TextBlock.Text="{DynamicResource CancelLearn}"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap" />
+					</TextBlock>
+				</Button>
+			</Grid>
+			<Grid
+				Name="Tip2"
+				FrameworkElement.Width="340"
+				FrameworkElement.Height="130"
+				FrameworkElement.Margin="0,70,0,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Top"
+				Opacity="0"
+				UIElement.Visibility="Collapsed">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+				</Grid.RowDefinitions>
+				<Image
+					Grid.Row="0"
+					Grid.RowSpan="3"
+					Image.Source="{DynamicResource Union2}" />
+				<TextBlock
+					Grid.Row="0"
+					FrameworkElement.Margin="35,10,10,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="22"
+					TextBlock.FontWeight="Bold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource Begin}"
+					TextAlignment="Left" />
+				<TextBlock
+					Grid.Row="1"
+					FrameworkElement.Margin="35,0,10,0"
+					FrameworkElement.VerticalAlignment="Top"
+					TextBlock.FontSize="17"
+					TextBlock.FontWeight="Regular"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource ChooseBasic}"
+					TextAlignment="Left"
+					TextBlock.TextWrapping="Wrap" />
+				<Button
+					Grid.Row="3"
+					FrameworkElement.Margin="35,0,20,10"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Bottom"
+					Control.FontSize="20"
+					Opacity="1"
+					FrameworkElement.Style="{DynamicResource InvisibleButton}"
+					Click="OnClick_4">
+					<TextBlock>
+						<TextBlock
+							Grid.Row="1"
+							FrameworkElement.VerticalAlignment="Top"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Light"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+							TextBlock.Text="{DynamicResource CancelLearn}"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap" />
+					</TextBlock>
+				</Button>
+			</Grid>
+		</Grid>
+		<Grid
+			Name="PageBusyOverlay"
+			RowSpan="2"
+			ColumnSpan="3"
+			FrameworkElement.Margin="0,20,0,0"
+			ZIndex="100"
+			IsHitTestVisible="False"
+			Opacity="0"
+			UIElement.Visibility="Collapsed">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center">
+				<Image
+					FrameworkElement.Width="48"
+					FrameworkElement.Height="48"
+					gif:AnimationBehavior.AutoStart="True"
+					beh:AnimatedGifPlaybackBehavior.IsEnabled="True"
+					gif:AnimationBehavior.SourceUri="\Resources\Assets\Gif\SmallLoading.gif"
+					RenderOptions.BitmapScalingMode="Fant"
+					SnapsToDevicePixels="True"
+					Image.Stretch="UniformToFill" />
+				<TextBlock
+					Name="PageBusyOverlayText"
+					FrameworkElement.Margin="0,10,0,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="22"
+					TextBlock.FontWeight="Regular"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource TweakingPageApplyingProfiles}"
+					TextBlock.TextTrimming="CharacterEllipsis" />
+			</StackPanel>
+		</Grid>
+	</Grid>
+</Page>

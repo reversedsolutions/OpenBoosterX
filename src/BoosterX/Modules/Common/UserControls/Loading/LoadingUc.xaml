@@ -1,0 +1,40 @@
+<UserControl
+	x:Class="BoosterX.Modules.Common.UserControls.Loading.LoadingUc" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	IsVisibleChanged="OnIsVisibleChanged">
+	<Grid>
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Grid
+			FrameworkElement.Height="30"
+			FrameworkElement.Margin="15">
+			<StackPanel
+				FrameworkElement.HorizontalAlignment="Left"
+				Orientation="Horizontal">
+				<Border
+					Name="Circle"
+					FrameworkElement.Width="24"
+					FrameworkElement.Height="24"
+					Panel.ZIndex="-1"
+					Border.Background="#BF20263B"
+					CornerRadius="15" />
+				<Border
+					Name="RandomWidth"
+					FrameworkElement.Height="20"
+					FrameworkElement.Margin="10,0,0,0"
+					Panel.ZIndex="-1"
+					Border.Background="#BF20263B"
+					CornerRadius="10" />
+			</StackPanel>
+			<Border
+				Name="Long"
+				FrameworkElement.Width="100"
+				FrameworkElement.Height="20"
+				FrameworkElement.HorizontalAlignment="Right"
+				Panel.ZIndex="-1"
+				Border.Background="#BF20263B"
+				CornerRadius="10" />
+		</Grid>
+	</Grid>
+</UserControl>

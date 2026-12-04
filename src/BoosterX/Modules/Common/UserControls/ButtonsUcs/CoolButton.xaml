@@ -1,0 +1,293 @@
+<UserControl
+	x:Class="BoosterX.Modules.Common.UserControls.ButtonsUcs.CoolButton" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid>
+		<Border
+			FrameworkElement.Width="275"
+			FrameworkElement.Height="95">
+			<StackPanel
+				Grid.Row="0"
+				Grid.Column="0"
+				Grid.ColumnSpan="2"
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center">
+				<Border
+					Name="superborder"
+					FrameworkElement.Width="270"
+					FrameworkElement.Height="90"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center"
+					Border.BorderThickness="4"
+					CornerRadius="16">
+					<Border.BorderBrush>
+						<RadialGradientBrush
+							Center="0.5,0.5"
+							GradientOrigin="0.5,0.5"
+							MappingMode="RelativeToBoundingBox"
+							Opacity="0"
+							RadiusX="0.5"
+							SpreadMethod="Pad">
+							<GradientStop
+								Color="White" />
+							<GradientStop
+								Offset="1"
+								Color="#FF848484" />
+						</RadialGradientBrush>
+					</Border.BorderBrush>
+					<Grid>
+						<Button
+							Name="Startoptim"
+							FrameworkElement.Width="254"
+							FrameworkElement.Height="74"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							Cursor="Hand"
+							ButtonBase.Command="{Binding PrimaryActionCommand}"
+							UIElement.Visibility="{Binding PrimaryActionVisibility}"
+							MouseLeave="Startoptim_MouseLeave"
+							MouseMove="Startoptim_MouseMove">
+							<UIElement.Effect>
+								<DropShadowEffect
+									x:Name="btnshadow"
+									BlurRadius="0"
+									Opacity="1"
+									RenderingBias="Performance"
+									ShadowDepth="0"
+									Color="{x:Static ui:ThemeColors.mainColor2AsColor}" />
+							</UIElement.Effect>
+							<FrameworkElement.Resources>
+								<ResourceDictionary>
+									<Style
+										x:Key="{x:Type Border}"
+										TargetType="{x:Type Border}">
+										<Setter
+											Property="Border.CornerRadius"
+											Value="12" />
+									</Style>
+									<Style
+										x:Key="{x:Type Button}"
+										TargetType="{x:Type Button}">
+										<Setter
+											Property="Control.Background"
+											Value="{x:Static ui:ThemeColors.mainColor}" />
+										<Setter
+											Property="Control.Template">
+											<Setter.Value>
+												<ControlTemplate
+													TargetType="{x:Type Button}">
+													<Border
+														Border.Background="{TemplateBinding Control.Background}">
+														<ContentPresenter
+															FrameworkElement.HorizontalAlignment="Center"
+															FrameworkElement.VerticalAlignment="Center" />
+													</Border>
+												</ControlTemplate>
+											</Setter.Value>
+										</Setter>
+										<Style.Triggers>
+											<Trigger
+												Property="UIElement.IsMouseOver"
+												Value="True">
+												<Setter
+													Property="Control.Background"
+													Value="{x:Static ui:ThemeColors.mainColor2}" />
+											</Trigger>
+											<Trigger
+												Property="ButtonBase.IsPressed"
+												Value="True">
+												<Setter
+													Property="Control.Background"
+													Value="{x:Static ui:ThemeColors.mainColor3}" />
+											</Trigger>
+										</Style.Triggers>
+									</Style>
+								</ResourceDictionary>
+							</FrameworkElement.Resources>
+							<FrameworkElement.Triggers>
+								<EventTrigger
+									RoutedEvent="Button.MouseEnter">
+									<BeginStoryboard>
+										<Storyboard>
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="superborder"
+												Storyboard.TargetProperty="(Border.BorderBrush).Opacity"
+												From="0"
+												To="0.9"
+												Duration="0:0:0.2" />
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="superborder"
+												Storyboard.TargetProperty="Width"
+												From="270"
+												To="275"
+												Duration="0:0:0.1" />
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="superborder"
+												Storyboard.TargetProperty="Height"
+												From="90"
+												To="95"
+												Duration="0:0:0.1" />
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="Startoptim"
+												Storyboard.TargetProperty="Width"
+												From="254"
+												To="259"
+												Duration="0:0:0.1" />
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="Startoptim"
+												Storyboard.TargetProperty="Height"
+												From="74"
+												To="79"
+												Duration="0:0:0.1" />
+											<DoubleAnimation
+												BeginTime="0:0:0.1"
+												DesiredFrameRate="24"
+												Storyboard.TargetName="superborder"
+												Storyboard.TargetProperty="Width"
+												From="275"
+												To="270"
+												Duration="0:0:0.2" />
+											<DoubleAnimation
+												BeginTime="0:0:0.1"
+												DesiredFrameRate="24"
+												Storyboard.TargetName="superborder"
+												Storyboard.TargetProperty="Height"
+												From="95"
+												To="90"
+												Duration="0:0:0.2" />
+											<DoubleAnimation
+												BeginTime="0:0:0.1"
+												DesiredFrameRate="24"
+												Storyboard.TargetName="Startoptim"
+												Storyboard.TargetProperty="Width"
+												From="259"
+												To="254"
+												Duration="0:0:0.2" />
+											<DoubleAnimation
+												BeginTime="0:0:0.1"
+												DesiredFrameRate="24"
+												Storyboard.TargetName="Startoptim"
+												Storyboard.TargetProperty="Height"
+												From="79"
+												To="74"
+												Duration="0:0:0.2" />
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="btnshadow"
+												Storyboard.TargetProperty="BlurRadius"
+												From="0"
+												To="50"
+												Duration="0:0:0.1" />
+											<DoubleAnimation
+												BeginTime="0:0:0.1"
+												DesiredFrameRate="24"
+												Storyboard.TargetName="btnshadow"
+												Storyboard.TargetProperty="BlurRadius"
+												From="40"
+												To="20"
+												Duration="0:0:0.25" />
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="btnshadow"
+												Storyboard.TargetProperty="Opacity"
+												From="0"
+												To="1"
+												Duration="0:0:0.0005" />
+										</Storyboard>
+									</BeginStoryboard>
+								</EventTrigger>
+								<EventTrigger
+									RoutedEvent="Button.MouseLeave">
+									<BeginStoryboard>
+										<Storyboard>
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="superborder"
+												Storyboard.TargetProperty="(Border.BorderBrush).Opacity"
+												From="0.9"
+												To="0"
+												Duration="0:0:0.3" />
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="btnshadow"
+												Storyboard.TargetProperty="BlurRadius"
+												From="20"
+												To="0"
+												Duration="0:0:0.3" />
+											<DoubleAnimation
+												DesiredFrameRate="24"
+												Storyboard.TargetName="btnshadow"
+												Storyboard.TargetProperty="Opacity"
+												From="1"
+												To="0"
+												Duration="0:0:0.3" />
+										</Storyboard>
+									</BeginStoryboard>
+								</EventTrigger>
+							</FrameworkElement.Triggers>
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="24"
+									FrameworkElement.Height="24"
+									FrameworkElement.Margin="0,0,8,0"
+									FrameworkElement.VerticalAlignment="Center"
+									Control.Foreground="#FFFFFFFF"
+									Kind="AlertCircleOutline"
+									UIElement.Visibility="{Binding UpdateIconVisibility}" />
+								<TextBlock
+									FrameworkElement.MaxWidth="205"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="20"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextAlignment="Center"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Text="{Binding PrimaryActionText}" />
+							</StackPanel>
+						</Button>
+						<Grid
+							FrameworkElement.Width="220"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							UIElement.Visibility="{Binding UpdateProgressVisibility}">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<Grid>
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Left"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{Binding ProgressText}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Right"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="SemiBold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{Binding ProgressPercentText}" />
+							</Grid>
+							<ProgressBar
+								Grid.Row="1"
+								FrameworkElement.Height="6"
+								FrameworkElement.Margin="0,10,0,0"
+								Maximum="100"
+								Minimum="0"
+								FrameworkElement.Style="{DynamicResource ThinProgressBarStyle}"
+								IsIndeterminate="{Binding IsProgressIndeterminate}"
+								Value="{Binding UpdateProgress, Mode=OneWay}" />
+						</Grid>
+					</Grid>
+				</Border>
+			</StackPanel>
+		</Border>
+	</Grid>
+</UserControl>

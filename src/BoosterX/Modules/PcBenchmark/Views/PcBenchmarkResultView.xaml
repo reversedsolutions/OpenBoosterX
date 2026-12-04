@@ -1,0 +1,2230 @@
+<UserControl
+	x:Class="BoosterX.Modules.PcBenchmark.Views.PcBenchmarkResultView" xmlns:views="clr-namespace:BoosterX.Modules.PcBenchmark.Views" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	Control.FontFamily="{DynamicResource GlobalFontFamily}">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary
+					Source="pack://application:,,,/BoosterX;component/Resources/Dictionaries/Styles/PcBenchmarkTemplates.xaml" />
+			</ResourceDictionary.MergedDictionaries>
+			<BooleanToVisibilityConverter
+				x:Key="BoolToVisibility" />
+			<DataTemplate
+				x:Key="PcBenchmarkDetailCardTemplate">
+				<Border
+					FrameworkElement.Style="{StaticResource PcBenchmarkDetailCardBorderStyle}">
+					<StackPanel>
+						<TextBlock
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{Binding Title}" />
+						<ItemsControl
+							FrameworkElement.Margin="0,10,0,0"
+							ItemsControl.ItemsSource="{Binding Rows}">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate>
+									<Border
+										Padding="0,6"
+										Border.BorderBrush="#263D496B"
+										Border.BorderThickness="0,0,0,1">
+										<Grid>
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+											</Grid.ColumnDefinitions>
+											<TextBlock
+												TextBlock.TextWrapping="Wrap"
+												TextBlock.Text="{Binding Name}">
+												<FrameworkElement.Style>
+													<Style
+														TargetType="{x:Type TextBlock}">
+														<Setter
+															Property="TextBlock.FontSize"
+															Value="13" />
+														<Setter
+															Property="FrameworkElement.Margin"
+															Value="0,0,12,0" />
+														<Setter
+															Property="TextBlock.Foreground"
+															Value="#FFB8C3DC" />
+														<Style.Triggers>
+															<DataTrigger
+																Value="True"
+																Binding="{Binding IsHeading}">
+																<Setter
+																	Property="Grid.ColumnSpan"
+																	Value="2" />
+																<Setter
+																	Property="FrameworkElement.Margin"
+																	Value="0,10,0,2" />
+																<Setter
+																	Property="TextBlock.Foreground"
+																	Value="#FFAFC0FF" />
+																<Setter
+																	Property="TextBlock.FontWeight"
+																	Value="SemiBold" />
+															</DataTrigger>
+														</Style.Triggers>
+													</Style>
+												</FrameworkElement.Style>
+											</TextBlock>
+											<TextBlock
+												Grid.Column="1"
+												TextBlock.TextWrapping="Wrap"
+												FrameworkElement.HorizontalAlignment="Right"
+												TextBlock.FontSize="13"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+												TextBlock.Text="{Binding Value}" />
+										</Grid>
+									</Border>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</StackPanel>
+				</Border>
+			</DataTemplate>
+			<DataTemplate
+				x:Key="PcBenchmarkLatencyRowTemplate">
+				<Border
+					Padding="0,10">
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="100" />
+							<ColumnDefinition
+								ColumnDefinition.Width="110" />
+							<ColumnDefinition
+								ColumnDefinition.Width="100" />
+							<ColumnDefinition
+								ColumnDefinition.Width="110" />
+						</Grid.ColumnDefinitions>
+						<Grid
+							FrameworkElement.Margin="0,0,12,0"
+							ToolTip="{Binding Description}">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								Name="StageNumber"
+								FrameworkElement.Margin="0,0,12,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.Foreground="#FF91A8FF"
+								TextBlock.FontSize="12"
+								TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+								TextBlock.Text="{Binding Number}" />
+							<TextBlock
+								Grid.Column="1"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.FontSize="14"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding Label}" />
+						</Grid>
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.HorizontalAlignment="Right"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.Foreground="#FF91A8FF"
+							TextBlock.FontSize="14"
+							TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+							TextBlock.Text="{Binding BaselineDelta}"
+							ToolTip="{Binding BaselineStatistics}" />
+						<TextBlock
+							Grid.Column="2"
+							FrameworkElement.HorizontalAlignment="Right"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.Foreground="#FFF3F7FF"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+							TextBlock.Text="{Binding BaselineCumulative}" />
+						<TextBlock
+							Grid.Column="3"
+							FrameworkElement.HorizontalAlignment="Right"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.Foreground="#FF91A8FF"
+							TextBlock.FontSize="14"
+							TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+							TextBlock.Text="{Binding LoadedDelta}"
+							ToolTip="{Binding LoadedStatistics}" />
+						<TextBlock
+							Grid.Column="4"
+							FrameworkElement.HorizontalAlignment="Right"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.Foreground="#FFF3F7FF"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+							TextBlock.Text="{Binding LoadedCumulative}" />
+					</Grid>
+				</Border>
+				<DataTemplate.Triggers>
+					<DataTrigger
+						Value=""
+						Binding="{Binding Number}">
+						<Setter
+							TargetName="StageNumber"
+							Property="UIElement.Visibility"
+							Value="Collapsed" />
+					</DataTrigger>
+				</DataTemplate.Triggers>
+			</DataTemplate>
+			<Style
+				x:Key="PcBenchmarkSectionTitle"
+				BasedOn="{StaticResource CompactCenteredTitleTextStyle}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.HorizontalAlignment"
+					Value="Left" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="18" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Bold" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFFFFFFF" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkMetricLabel"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="13" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Regular" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFFFFFFF" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="Wrap" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkMetricValue"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,6,0,0" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{StaticResource PcBenchmarkMetricFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="18" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="SemiBold" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFF3F7FF" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="NoWrap" />
+				<Setter
+					Property="TextBlock.TextTrimming"
+					Value="CharacterEllipsis" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultSeparator"
+				TargetType="{x:Type Border}">
+				<Setter
+					Property="FrameworkElement.Height"
+					Value="1" />
+				<Setter
+					Property="Border.Background"
+					Value="{x:Static ui:ThemeColors.inactiveColor2}" />
+				<Setter
+					Property="UIElement.Opacity"
+					Value="0.7" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultRow"
+				TargetType="{x:Type Border}">
+				<Setter
+					Property="Border.Padding"
+					Value="0,12" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultRowLabel"
+				BasedOn="{StaticResource PcBenchmarkMetricLabel}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.VerticalAlignment"
+					Value="Center" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="14" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="SemiBold" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultRowValue"
+				BasedOn="{StaticResource PcBenchmarkMetricValue}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="20,0,0,0" />
+				<Setter
+					Property="FrameworkElement.HorizontalAlignment"
+					Value="Right" />
+				<Setter
+					Property="FrameworkElement.VerticalAlignment"
+					Value="Center" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="15" />
+				<Setter
+					Property="TextBlock.TextAlignment"
+					Value="Right" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultRowSecondary"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="20,3,0,0" />
+				<Setter
+					Property="FrameworkElement.HorizontalAlignment"
+					Value="Right" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{StaticResource PcBenchmarkMetricFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="12" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFB8C3DC" />
+				<Setter
+					Property="UIElement.Opacity"
+					Value="0.76" />
+				<Setter
+					Property="TextBlock.TextAlignment"
+					Value="Right" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultSectionIcon"
+				TargetType="{x:Type mi:MaterialIcon}">
+				<Setter
+					Property="FrameworkElement.Width"
+					Value="20" />
+				<Setter
+					Property="FrameworkElement.Height"
+					Value="20" />
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,0,7,0" />
+				<Setter
+					Property="FrameworkElement.VerticalAlignment"
+					Value="Center" />
+				<Setter
+					Property="Control.Foreground"
+					Value="#FF91A8FF" />
+				<Setter
+					Property="UIElement.Opacity"
+					Value="0.9" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkDetailIcon"
+				TargetType="{x:Type mi:MaterialIcon}">
+				<Setter
+					Property="FrameworkElement.Width"
+					Value="16" />
+				<Setter
+					Property="FrameworkElement.Height"
+					Value="16" />
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,0,7,0" />
+				<Setter
+					Property="FrameworkElement.VerticalAlignment"
+					Value="Center" />
+				<Setter
+					Property="Control.Foreground"
+					Value="{x:Static ui:ThemeColors.inactiveColor2}" />
+				<Setter
+					Property="FrameworkElement.Cursor"
+					Value="Help" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkToolTipIcon"
+				BasedOn="{StaticResource PcBenchmarkDetailIcon}"
+				TargetType="{x:Type mi:MaterialIcon}">
+				<Setter
+					Property="FrameworkElement.Width"
+					Value="18" />
+				<Setter
+					Property="FrameworkElement.Height"
+					Value="18" />
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="5,0,0,0" />
+				<Setter
+					Property="mi:MaterialIcon.Kind"
+					Value="Info" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkPublicationCheckIcon"
+				TargetType="{x:Type mi:MaterialIcon}">
+				<Setter
+					Property="FrameworkElement.Width"
+					Value="15" />
+				<Setter
+					Property="FrameworkElement.Height"
+					Value="15" />
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,2,7,0" />
+				<Setter
+					Property="FrameworkElement.VerticalAlignment"
+					Value="Top" />
+				<Setter
+					Property="mi:MaterialIcon.Kind"
+					Value="AlertCircleOutline" />
+				<Setter
+					Property="Control.Foreground"
+					Value="#FFFFCC8A" />
+				<Style.Triggers>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding Tag, RelativeSource={RelativeSource Self}}">
+						<Setter
+							Property="mi:MaterialIcon.Kind"
+							Value="CheckCircleOutline" />
+						<Setter
+							Property="Control.Foreground"
+							Value="#FF8DE0A5" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+			<Style
+				x:Key="PcBenchmarkPrimaryButton"
+				BasedOn="{StaticResource ApplyButtonStyle}"
+				TargetType="{x:Type Button}">
+				<Setter
+					Property="Control.Foreground"
+					Value="#FFFFFFFF" />
+				<Setter
+					Property="Control.Padding"
+					Value="14,0" />
+				<Style.Triggers>
+					<Trigger
+						Property="UIElement.IsEnabled"
+						Value="False">
+						<Setter
+							Property="UIElement.Opacity"
+							Value="0.45" />
+					</Trigger>
+				</Style.Triggers>
+			</Style>
+			<Style
+				x:Key="PcBenchmarkSecondaryButton"
+				BasedOn="{StaticResource TweakingTopButton}"
+				TargetType="{x:Type Button}">
+				<Setter
+					Property="Control.Background"
+					Value="{x:Static ui:ThemeColors.darkComboColor}" />
+				<Setter
+					Property="Control.Foreground"
+					Value="#FFFFFFFF" />
+				<Setter
+					Property="Control.Padding"
+					Value="14,0" />
+				<Style.Triggers>
+					<Trigger
+						Property="UIElement.IsEnabled"
+						Value="False">
+						<Setter
+							Property="UIElement.Opacity"
+							Value="0.45" />
+					</Trigger>
+				</Style.Triggers>
+			</Style>
+			<Style
+				x:Key="PcBenchmarkDetailsToggle"
+				TargetType="{x:Type CheckBox}">
+				<Setter
+					Property="Control.Foreground"
+					Value="#FFF3F7FF" />
+				<Setter
+					Property="Control.FontSize"
+					Value="14" />
+				<Setter
+					Property="Control.FontWeight"
+					Value="Regular" />
+				<Setter
+					Property="FrameworkElement.HorizontalAlignment"
+					Value="Left" />
+				<Setter
+					Property="Control.Padding"
+					Value="0" />
+				<Setter
+					Property="Control.Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type CheckBox}">
+							<Border
+								Border.Background="#00FFFFFF">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<ContentPresenter
+										FrameworkElement.VerticalAlignment="Center" />
+									<mi:MaterialIcon
+										Name="Arrow"
+										Grid.Column="1"
+										FrameworkElement.Width="16"
+										FrameworkElement.Height="16"
+										Control.Foreground="#FF91A8FF"
+										Kind="ChevronDown" />
+								</Grid>
+							</Border>
+							<ControlTemplate.Triggers>
+								<Trigger
+									Property="ToggleButton.IsChecked"
+									Value="True">
+									<Setter
+										TargetName="Arrow"
+										Property="mi:MaterialIcon.Kind"
+										Value="ChevronUp" />
+								</Trigger>
+								<Trigger
+									Property="UIElement.IsEnabled"
+									Value="False">
+									<Setter
+										Property="UIElement.Opacity"
+										Value="0.45" />
+								</Trigger>
+							</ControlTemplate.Triggers>
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultTile"
+				TargetType="{x:Type Border}">
+				<Setter
+					Property="Border.Padding"
+					Value="0" />
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,0,8,20" />
+				<Setter
+					Property="FrameworkElement.VerticalAlignment"
+					Value="Top" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultTileLabel"
+				BasedOn="{StaticResource PcBenchmarkResultRowLabel}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Regular" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultTileValue"
+				BasedOn="{StaticResource PcBenchmarkResultRowValue}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,4,0,0" />
+				<Setter
+					Property="FrameworkElement.HorizontalAlignment"
+					Value="Left" />
+				<Setter
+					Property="TextBlock.TextAlignment"
+					Value="Left" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Bold" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FF508BFF" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkResultTileSecondary"
+				BasedOn="{StaticResource PcBenchmarkResultRowSecondary}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,2,0,0" />
+				<Setter
+					Property="FrameworkElement.HorizontalAlignment"
+					Value="Left" />
+				<Setter
+					Property="TextBlock.TextAlignment"
+					Value="Left" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FF8C9EBF" />
+				<Setter
+					Property="UIElement.Opacity"
+					Value="1" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="Wrap" />
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<StackPanel>
+			<Grid
+				FrameworkElement.Margin="20">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="Auto" />
+				</Grid.ColumnDefinitions>
+				<StackPanel>
+					<StackPanel
+						Orientation="Horizontal">
+						<Border
+							Padding="5,1"
+							Border.Background="{x:Static ui:ThemeColors.mainColor}"
+							CornerRadius="8">
+							<TextBlock
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="Bold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource PcBenchmarkResultScoreBadge}" />
+						</Border>
+						<mi:MaterialIcon
+							FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+							ToolTip="{DynamicResource PcBenchmarkResultScoreTooltip}" />
+					</StackPanel>
+					<TextBlock
+						FrameworkElement.Margin="0,4,0,0"
+						TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+						TextBlock.FontSize="46"
+						TextBlock.FontWeight="Bold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.TextTrimming="CharacterEllipsis"
+						TextBlock.Text="{Binding CurrentResult.ScoreValue}" />
+				</StackPanel>
+				<StackPanel
+					Grid.Column="1"
+					FrameworkElement.Margin="16,0,0,0">
+					<Border
+						Padding="10,4"
+						FrameworkElement.HorizontalAlignment="Right"
+						Border.Background="#262E5CFF"
+						CornerRadius="8">
+						<StackPanel
+							Orientation="Horizontal">
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="0,0,5,0"
+								FrameworkElement.VerticalAlignment="Center"
+								Control.Foreground="#FFAFC0FF"
+								Kind="{Binding CurrentResult.ProfileIcon}" />
+							<TextBlock
+								TextBlock.FontSize="12"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFAFC0FF"
+								TextBlock.Text="{Binding CurrentResult.Type}" />
+						</StackPanel>
+					</Border>
+				</StackPanel>
+				<TextBlock
+					Grid.Column="1"
+					FrameworkElement.Margin="0,0,0,2"
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.VerticalAlignment="Bottom"
+					TextBlock.FontSize="13"
+					TextBlock.Foreground="#FFFFFFFF"
+					Opacity="0.52"
+					TextBlock.Text="{Binding CurrentResult.RunDate}" />
+			</Grid>
+			<Border
+				FrameworkElement.Style="{StaticResource PcBenchmarkResultSeparator}" />
+			<Border
+				FrameworkElement.Margin="20"
+				Padding="0"
+				Border.Background="#00FFFFFF">
+				<StackPanel
+					Orientation="Vertical">
+					<StackPanel
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							Kind="Score"
+							FrameworkElement.Style="{StaticResource PcBenchmarkResultSectionIcon}" />
+						<TextBlock
+							FrameworkElement.VerticalAlignment="Center"
+							FrameworkElement.Style="{StaticResource PcBenchmarkSectionTitle}"
+							TextBlock.Text="{DynamicResource PcBenchmarkFinalScores}" />
+					</StackPanel>
+					<WrapPanel
+						Name="ResultScoreList"
+						FrameworkElement.Margin="0,10,0,-20"
+						ItemWidth="190"
+						SizeChanged="ResultScoreList_SizeChanged">
+						<Border
+							FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+							<Grid>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+								</Grid.RowDefinitions>
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+									<Run
+										Run.Text="{Binding CurrentResult.FirstComponentLabel, Mode=OneWay}" />
+									<InlineUIContainer
+										BaselineAlignment="Center">
+										<mi:MaterialIcon
+											FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+											ToolTip="{Binding CurrentResult.FirstComponentTooltip}" />
+									</InlineUIContainer>
+								</TextBlock>
+								<TextBlock
+									Grid.Row="1"
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+									TextBlock.Text="{Binding CurrentResult.FirstComponentScore}" />
+							</Grid>
+						</Border>
+						<Border
+							FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+							<Grid>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+								</Grid.RowDefinitions>
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+									<Run
+										Run.Text="{Binding CurrentResult.SecondComponentLabel, Mode=OneWay}" />
+									<InlineUIContainer
+										BaselineAlignment="Center">
+										<mi:MaterialIcon
+											FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+											ToolTip="{Binding CurrentResult.SecondComponentTooltip}" />
+									</InlineUIContainer>
+								</TextBlock>
+								<TextBlock
+									Grid.Row="1"
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+									TextBlock.Text="{Binding CurrentResult.SecondComponentScore}" />
+							</Grid>
+						</Border>
+						<Border
+							FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+							<Grid>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+								</Grid.RowDefinitions>
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+									<Run
+										Run.Text="{Binding CurrentResult.ThirdComponentLabel, Mode=OneWay}" />
+									<InlineUIContainer
+										BaselineAlignment="Center">
+										<mi:MaterialIcon
+											FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+											ToolTip="{Binding CurrentResult.ThirdComponentTooltip}" />
+									</InlineUIContainer>
+								</TextBlock>
+								<TextBlock
+									Grid.Row="1"
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+									TextBlock.Text="{Binding CurrentResult.ThirdComponentScore}" />
+							</Grid>
+						</Border>
+					</WrapPanel>
+				</StackPanel>
+			</Border>
+			<Border
+				FrameworkElement.Style="{StaticResource PcBenchmarkResultSeparator}" />
+			<StackPanel
+				FrameworkElement.Margin="20">
+				<StackPanel
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						Kind="LightningBoltOutline"
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultSectionIcon}" />
+					<TextBlock
+						FrameworkElement.VerticalAlignment="Center"
+						FrameworkElement.Style="{StaticResource PcBenchmarkSectionTitle}"
+						TextBlock.Text="{DynamicResource PcBenchmarkResultPerformanceSection}" />
+					<mi:MaterialIcon
+						FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+						ToolTip="{DynamicResource PcBenchmarkResultPerformanceDetailsTooltip}" />
+				</StackPanel>
+				<WrapPanel
+					Name="PerformanceMetricList"
+					FrameworkElement.Margin="0,10,0,-20"
+					ItemWidth="190"
+					SizeChanged="ResultScoreList_SizeChanged">
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultCpuThroughput}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultCpuThroughputTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<StackPanel
+								Grid.Row="1">
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+									TextBlock.Text="{Binding CurrentResult.CpuFps}" />
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileSecondary}">
+									<Run
+										TextElement.FontFamily="{DynamicResource GlobalFontFamily}"
+										Run.Text="{DynamicResource PcBenchmarkOnePercentLow}" />
+									<Run
+										Run.Text=": " />
+									<Run
+										Run.Text="{Binding CurrentResult.CpuOnePercentLow, Mode=OneWay}" />
+								</TextBlock>
+							</StackPanel>
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultCombined}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultCombinedTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<StackPanel
+								Grid.Row="1">
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+									TextBlock.Text="{Binding CurrentResult.GamingFps}" />
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileSecondary}">
+									<Run
+										TextElement.FontFamily="{DynamicResource GlobalFontFamily}"
+										Run.Text="{DynamicResource PcBenchmarkOnePercentLow}" />
+									<Run
+										Run.Text=": " />
+									<Run
+										Run.Text="{Binding CurrentResult.GamingOnePercentLow, Mode=OneWay}" />
+								</TextBlock>
+							</StackPanel>
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultGpuGeometry}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultGpuGeometryTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.Text="{Binding CurrentResult.GeometryFps}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultGpuShader}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultGpuShaderTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.Text="{Binding CurrentResult.ShaderFps}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultGpuCompute}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultGpuComputeTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.Text="{Binding CurrentResult.ComputeFps}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkFrameTimeP99}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultConsistencyTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.Text="{Binding CurrentResult.FrameTimeP99}" />
+						</Grid>
+					</Border>
+				</WrapPanel>
+				<Grid
+					FrameworkElement.Height="20"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.Margin="0,12,0,0">
+					<Border
+						Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+						CornerRadius="10" />
+					<CheckBox
+						Name="PerformanceDetailsToggle"
+						FrameworkElement.Margin="5,2,8,0"
+						ContentControl.Content="{DynamicResource PcBenchmarkDetails}"
+						Control.Foreground="#FFFFFFFF"
+						ToolTip="{DynamicResource PcBenchmarkPerformanceStatisticsTooltip}"
+						FrameworkElement.Style="{DynamicResource DescriptionExpanderToggleStyle}"
+						UIElement.IsEnabled="{Binding CurrentResult.HasPerformanceDetails}" />
+				</Grid>
+				<ItemsControl
+					Name="PerformanceDetailsContent"
+					FrameworkElement.Margin="-12,18,-12,-28"
+					ItemsControl.ItemTemplate="{StaticResource PcBenchmarkPerformanceCardTemplate}"
+					FrameworkElement.Height="0"
+					Opacity="0"
+					UIElement.Visibility="Collapsed"
+					UIElement.ClipToBounds="True"
+					ItemsControl.ItemsSource="{Binding CurrentResult.PerformanceSections}"
+					ui:CurrentAnimationHelper.IsExpanded="{Binding IsChecked, ElementName=PerformanceDetailsToggle}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<UniformGrid
+								Columns="1"
+								SizeChanged="OnSizeChanged" />
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+				</ItemsControl>
+			</StackPanel>
+			<Border
+				FrameworkElement.Style="{StaticResource PcBenchmarkResultSeparator}" />
+			<StackPanel
+				FrameworkElement.Margin="20">
+				<StackPanel
+					FrameworkElement.Margin="0,0,0,12"
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						Kind="TimerStart"
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultSectionIcon}" />
+					<TextBlock
+						FrameworkElement.Style="{StaticResource PcBenchmarkSectionTitle}"
+						TextBlock.Text="{DynamicResource PcBenchmarkLatencyTitle}" />
+					<mi:MaterialIcon
+						FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+						ToolTip="{DynamicResource PcBenchmarkLatencyPathTooltip}" />
+				</StackPanel>
+				<WrapPanel
+					Name="CoreLatencyMetricList"
+					FrameworkElement.Margin="0,0,0,-20"
+					ItemWidth="190"
+					SizeChanged="ResultScoreList_SizeChanged">
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultCoreLatency}" />
+								<Run
+									Run.Text=" / " />
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultBaseline}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultCoreLatencyTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.Text="{Binding CurrentResult.BaselineLatency}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultCoreLatency}" />
+								<Run
+									Run.Text=" / " />
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultLoaded}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultCoreLatencyTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<StackPanel
+								Grid.Row="1">
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+									TextBlock.Text="{Binding CurrentResult.LoadedLatency}" />
+								<TextBlock
+									FrameworkElement.Style="{StaticResource PcBenchmarkResultTileSecondary}">
+									<Run
+										TextElement.FontFamily="{DynamicResource GlobalFontFamily}"
+										Run.Text="{DynamicResource PcBenchmarkResultP95}" />
+									<Run
+										Run.Text=": " />
+									<Run
+										Run.Text="{Binding CurrentResult.LoadedLatencyP95, Mode=OneWay}" />
+									<LineBreak />
+									<Run
+										TextElement.FontFamily="{DynamicResource GlobalFontFamily}"
+										Run.Text="{DynamicResource PcBenchmarkResultP99}" />
+									<Run
+										Run.Text=": " />
+									<Run
+										Run.Text="{Binding CurrentResult.LoadedLatencyP99, Mode=OneWay}" />
+								</TextBlock>
+							</StackPanel>
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultPcLatency}" />
+								<Run
+									Run.Text=" / " />
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultBaseline}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultPcLatencyTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.Text="{Binding CurrentResult.BaselineLatencyPath.Total}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}">
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultPcLatency}" />
+								<Run
+									Run.Text=" / " />
+								<Run
+									Run.Text="{DynamicResource PcBenchmarkResultLoaded}" />
+								<InlineUIContainer
+									BaselineAlignment="Center">
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkResultPcLatencyTooltip}" />
+								</InlineUIContainer>
+							</TextBlock>
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.Text="{Binding CurrentResult.LoadedLatencyPath.Total}" />
+						</Grid>
+					</Border>
+				</WrapPanel>
+				<Grid
+					FrameworkElement.Height="20"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.Margin="0,12,0,0">
+					<Border
+						Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+						CornerRadius="10" />
+					<CheckBox
+						Name="LatencyDetailsToggle"
+						FrameworkElement.Margin="5,2,8,0"
+						ContentControl.Content="{DynamicResource PcBenchmarkDetails}"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{DynamicResource DescriptionExpanderToggleStyle}"
+						UIElement.IsEnabled="{Binding CurrentResult.HasLatencyBreakdown}" />
+				</Grid>
+				<StackPanel
+					FrameworkElement.Margin="0,10,0,0"
+					FrameworkElement.Height="0"
+					Opacity="0"
+					UIElement.Visibility="Collapsed"
+					UIElement.ClipToBounds="True"
+					ui:CurrentAnimationHelper.IsExpanded="{Binding IsChecked, ElementName=LatencyDetailsToggle}">
+					<Grid
+						FrameworkElement.Margin="0,0,0,4">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="100" />
+							<ColumnDefinition
+								ColumnDefinition.Width="110" />
+							<ColumnDefinition
+								ColumnDefinition.Width="100" />
+							<ColumnDefinition
+								ColumnDefinition.Width="110" />
+						</Grid.ColumnDefinitions>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="Auto" />
+							<RowDefinition
+								RowDefinition.Height="Auto" />
+						</Grid.RowDefinitions>
+						<TextBlock
+							Grid.RowSpan="2"
+							FrameworkElement.VerticalAlignment="Bottom"
+							TextBlock.Foreground="#FFB8C3DC"
+							TextBlock.FontSize="12"
+							TextBlock.Text="{DynamicResource PcBenchmarkLatencyStage}" />
+						<TextBlock
+							Grid.Column="1"
+							Grid.ColumnSpan="2"
+							FrameworkElement.HorizontalAlignment="Center"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.FontSize="13"
+							TextBlock.Text="{DynamicResource PcBenchmarkResultBaseline}" />
+						<TextBlock
+							Grid.Column="3"
+							Grid.ColumnSpan="2"
+							FrameworkElement.HorizontalAlignment="Center"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.FontSize="13"
+							TextBlock.Text="{DynamicResource PcBenchmarkResultLoaded}" />
+						<TextBlock
+							Grid.Row="1"
+							Grid.Column="1"
+							FrameworkElement.Margin="0,8,0,0"
+							FrameworkElement.HorizontalAlignment="Right"
+							TextBlock.Foreground="#FFB8C3DC"
+							TextBlock.FontSize="12"
+							TextBlock.Text="{DynamicResource PcBenchmarkLatencyIncrement}" />
+						<TextBlock
+							Grid.Row="1"
+							Grid.Column="2"
+							FrameworkElement.Margin="0,8,0,0"
+							FrameworkElement.HorizontalAlignment="Right"
+							TextBlock.Foreground="#FFB8C3DC"
+							TextBlock.FontSize="12"
+							TextBlock.Text="{DynamicResource PcBenchmarkLatencyCumulative}" />
+						<TextBlock
+							Grid.Row="1"
+							Grid.Column="3"
+							FrameworkElement.Margin="0,8,0,0"
+							FrameworkElement.HorizontalAlignment="Right"
+							TextBlock.Foreground="#FFB8C3DC"
+							TextBlock.FontSize="12"
+							TextBlock.Text="{DynamicResource PcBenchmarkLatencyIncrement}" />
+						<TextBlock
+							Grid.Row="1"
+							Grid.Column="4"
+							FrameworkElement.Margin="0,8,0,0"
+							FrameworkElement.HorizontalAlignment="Right"
+							TextBlock.Foreground="#FFB8C3DC"
+							TextBlock.FontSize="12"
+							TextBlock.Text="{DynamicResource PcBenchmarkLatencyCumulative}" />
+					</Grid>
+					<ItemsControl
+						Name="LatencyPathRows"
+						ItemsControl.ItemTemplate="{StaticResource PcBenchmarkLatencyRowTemplate}"
+						ItemsControl.ItemsSource="{Binding CurrentResult.LatencyComparisonRows}" />
+					<TextBlock
+						FrameworkElement.Margin="0,18,0,4"
+						TextBlock.Foreground="#FFB8C3DC"
+						TextBlock.FontSize="12"
+						TextBlock.Text="{DynamicResource PcBenchmarkLatencyDetails}" />
+					<ItemsControl
+						ItemsControl.ItemTemplate="{StaticResource PcBenchmarkLatencyRowTemplate}"
+						ItemsControl.ItemsSource="{Binding CurrentResult.LatencyDiagnosticRows}" />
+				</StackPanel>
+			</StackPanel>
+			<Border
+				FrameworkElement.Style="{StaticResource PcBenchmarkResultSeparator}" />
+			<StackPanel
+				FrameworkElement.Margin="20">
+				<StackPanel
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						Kind="Chip"
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultSectionIcon}" />
+					<TextBlock
+						FrameworkElement.VerticalAlignment="Center"
+						FrameworkElement.Style="{StaticResource PcBenchmarkSectionTitle}"
+						TextBlock.Text="{DynamicResource PcBenchmarkResultHardware}" />
+					<mi:MaterialIcon
+						FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+						ToolTip="{DynamicResource PcBenchmarkResultHardwareTooltip}" />
+				</StackPanel>
+				<WrapPanel
+					Name="HardwareMetricList"
+					FrameworkElement.Margin="0,10,0,-20"
+					ItemWidth="190"
+					SizeChanged="ResultScoreList_SizeChanged">
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkResultCpuLabel}" />
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding CurrentResult.CpuName}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkResultGpuLabel}" />
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding CurrentResult.GpuName}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkResultRamLabel}" />
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding CurrentResult.Ram}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkResultDriverLabel}" />
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding CurrentResult.Driver}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkRuntimeLabel}" />
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding CurrentResult.OperatingSystem}" />
+						</Grid>
+					</Border>
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultTile}">
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkResultVramLabel}" />
+							<TextBlock
+								Grid.Row="1"
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultTileValue}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding CurrentResult.Vram}" />
+						</Grid>
+					</Border>
+				</WrapPanel>
+				<Grid
+					FrameworkElement.Height="20"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.Margin="0,12,0,0">
+					<Border
+						Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+						CornerRadius="10" />
+					<CheckBox
+						Name="HardwareDetailsToggle"
+						FrameworkElement.Margin="5,2,8,0"
+						ContentControl.Content="{DynamicResource PcBenchmarkDetails}"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{DynamicResource DescriptionExpanderToggleStyle}"
+						UIElement.IsEnabled="{Binding CurrentResult.HasDetailedProfile}" />
+				</Grid>
+				<TextBlock
+					FrameworkElement.Margin="0,6,0,0"
+					TextBlock.FontSize="12"
+					TextBlock.Foreground="#FFFFFFFF"
+					Opacity="0.58"
+					TextBlock.Text="{DynamicResource PcBenchmarkProfileLocalUnavailable}"
+					TextBlock.TextWrapping="Wrap">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type TextBlock}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="False"
+									Binding="{Binding CurrentResult.HasDetailedProfile}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+				</TextBlock>
+				<StackPanel
+					Name="HardwareDetailsContent"
+					FrameworkElement.Margin="0,18,0,0"
+					FrameworkElement.Height="0"
+					Opacity="0"
+					UIElement.Visibility="Collapsed"
+					UIElement.ClipToBounds="True"
+					ui:CurrentAnimationHelper.IsExpanded="{Binding IsChecked, ElementName=HardwareDetailsToggle}">
+					<ItemsControl
+						Name="HardwareProfileDetails"
+						FrameworkElement.Margin="-12,0,-12,-28"
+						ItemsControl.ItemTemplate="{StaticResource PcBenchmarkDetailCardTemplate}"
+						ItemsControl.ItemsSource="{Binding CurrentResult.DetailedProfileSections}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel
+									SizeChanged="OnSizeChanged" />
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+					</ItemsControl>
+					<WrapPanel
+						FrameworkElement.Margin="-12,28,-12,-28"
+						SizeChanged="OnSizeChanged">
+						<Border
+							Name="PresentationDetails"
+							FrameworkElement.Style="{StaticResource PcBenchmarkDetailCardBorderStyle}"
+							UIElement.Visibility="{Binding CurrentResult.HasPresentation, Converter='{StaticResource BoolToVisibility}'}">
+							<StackPanel>
+								<StackPanel
+									Orientation="Horizontal">
+									<TextBlock
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource PcBenchmarkPresentationMode}" />
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkPresentationConfigurationTooltip}" />
+								</StackPanel>
+								<Border
+									FrameworkElement.Margin="0,10,0,0"
+									Padding="0,6"
+									Border.BorderBrush="#263D496B"
+									Border.BorderThickness="0,0,0,1">
+									<Grid>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<TextBlock
+											FrameworkElement.Margin="0,0,12,0"
+											TextBlock.FontSize="13"
+											TextBlock.Foreground="#FFB8C3DC"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{DynamicResource PcBenchmarkProfilePresentationPath}" />
+										<StackPanel
+											Grid.Column="1">
+											<TextBlock
+												FrameworkElement.HorizontalAlignment="Right"
+												TextBlock.FontSize="13"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+												TextBlock.TextWrapping="Wrap"
+												TextBlock.Text="{Binding CurrentResult.PresentationPath}" />
+											<TextBlock
+												FrameworkElement.Margin="0,4,0,0"
+												FrameworkElement.HorizontalAlignment="Right"
+												TextBlock.FontSize="13"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+												TextBlock.TextWrapping="Wrap"
+												TextBlock.Text="{Binding CurrentResult.PresentationOptions}" />
+										</StackPanel>
+									</Grid>
+								</Border>
+							</StackPanel>
+						</Border>
+						<Border
+							FrameworkElement.Style="{StaticResource PcBenchmarkDetailCardBorderStyle}"
+							UIElement.Visibility="{Binding CurrentResult.HasPresentMonDetails, Converter='{StaticResource BoolToVisibility}'}">
+							<StackPanel>
+								<StackPanel
+									Orientation="Horizontal">
+									<TextBlock
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource PcBenchmarkPresentMonDetails}" />
+									<mi:MaterialIcon
+										FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+										ToolTip="{DynamicResource PcBenchmarkPresentMonCoverageTooltip}" />
+								</StackPanel>
+								<Border
+									FrameworkElement.Margin="0,10,0,0"
+									Padding="0,6"
+									Border.BorderBrush="#263D496B"
+									Border.BorderThickness="0,0,0,1">
+									<Grid>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<TextBlock
+											FrameworkElement.Margin="0,0,12,0"
+											TextBlock.FontSize="13"
+											TextBlock.Foreground="#FFB8C3DC"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{DynamicResource PcBenchmarkResultBaseline}" />
+										<TextBlock
+											Grid.Column="1"
+											FrameworkElement.HorizontalAlignment="Right"
+											TextBlock.FontSize="13"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{Binding CurrentResult.BaselinePresentationSummary}" />
+									</Grid>
+								</Border>
+								<Border
+									Padding="0,6"
+									Border.BorderBrush="#263D496B"
+									Border.BorderThickness="0,0,0,1">
+									<Grid>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<TextBlock
+											FrameworkElement.Margin="0,0,12,0"
+											TextBlock.FontSize="13"
+											TextBlock.Foreground="#FFB8C3DC"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{DynamicResource PcBenchmarkResultLoaded}" />
+										<TextBlock
+											Grid.Column="1"
+											FrameworkElement.HorizontalAlignment="Right"
+											TextBlock.FontSize="13"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{Binding CurrentResult.LoadedPresentationSummary}" />
+									</Grid>
+								</Border>
+								<Grid
+									FrameworkElement.Height="20"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.Margin="0,12,0,0">
+									<Border
+										Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+										CornerRadius="10" />
+									<CheckBox
+										Name="PresentMonDetailsToggle"
+										FrameworkElement.Margin="5,2,8,0"
+										ContentControl.Content="{DynamicResource PcBenchmarkDetails}"
+										Control.Foreground="#FFFFFFFF"
+										FrameworkElement.Style="{DynamicResource DescriptionExpanderToggleStyle}" />
+								</Grid>
+								<StackPanel
+									Name="PresentMonDetailsContent"
+									FrameworkElement.Margin="0,10,0,0"
+									FrameworkElement.Height="0"
+									Opacity="0"
+									UIElement.Visibility="Collapsed"
+									UIElement.ClipToBounds="True"
+									ui:CurrentAnimationHelper.IsExpanded="{Binding IsChecked, ElementName=PresentMonDetailsToggle}">
+									<Grid
+										FrameworkElement.Margin="0,0,0,6">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="2*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<TextBlock
+											Grid.Column="1"
+											FrameworkElement.Margin="12,0,0,0"
+											FrameworkElement.HorizontalAlignment="Right"
+											TextBlock.FontSize="13"
+											TextBlock.Foreground="#FFB8C3DC"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{DynamicResource PcBenchmarkResultBaseline}" />
+										<TextBlock
+											Grid.Column="2"
+											FrameworkElement.Margin="12,0,0,0"
+											FrameworkElement.HorizontalAlignment="Right"
+											TextBlock.FontSize="13"
+											TextBlock.Foreground="#FFB8C3DC"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{DynamicResource PcBenchmarkResultLoaded}" />
+									</Grid>
+									<ItemsControl
+										ItemsControl.ItemsSource="{Binding CurrentResult.PresentMonRows}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate>
+												<Border
+													Padding="0,6"
+													Border.BorderBrush="#263D496B"
+													Border.BorderThickness="0,0,0,1">
+													<Grid>
+														<Grid.ColumnDefinitions>
+															<ColumnDefinition
+																ColumnDefinition.Width="2*" />
+															<ColumnDefinition
+																ColumnDefinition.Width="*" />
+															<ColumnDefinition
+																ColumnDefinition.Width="*" />
+														</Grid.ColumnDefinitions>
+														<TextBlock
+															FrameworkElement.Margin="0,0,12,0"
+															TextBlock.FontSize="13"
+															TextBlock.Foreground="#FFB8C3DC"
+															TextBlock.TextWrapping="Wrap"
+															TextBlock.Text="{Binding Name}" />
+														<TextBlock
+															Grid.Column="1"
+															FrameworkElement.Margin="12,0,0,0"
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.FontSize="13"
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+															TextBlock.TextWrapping="Wrap"
+															TextBlock.Text="{Binding Baseline}" />
+														<TextBlock
+															Grid.Column="2"
+															FrameworkElement.Margin="12,0,0,0"
+															FrameworkElement.HorizontalAlignment="Right"
+															TextBlock.FontSize="13"
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.FontFamily="{StaticResource PcBenchmarkMetricFontFamily}"
+															TextBlock.TextWrapping="Wrap"
+															TextBlock.Text="{Binding Loaded}" />
+													</Grid>
+												</Border>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+								</StackPanel>
+							</StackPanel>
+						</Border>
+					</WrapPanel>
+				</StackPanel>
+			</StackPanel>
+			<Border
+				FrameworkElement.Style="{StaticResource PcBenchmarkResultSeparator}" />
+			<StackPanel
+				FrameworkElement.Margin="20">
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="Auto" />
+					</Grid.ColumnDefinitions>
+					<StackPanel
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							Kind="ShieldCheckOutline"
+							FrameworkElement.Style="{StaticResource PcBenchmarkResultSectionIcon}" />
+						<TextBlock
+							FrameworkElement.VerticalAlignment="Center"
+							FrameworkElement.Style="{StaticResource PcBenchmarkSectionTitle}"
+							TextBlock.Text="{DynamicResource PcBenchmarkResultRunQuality}" />
+						<mi:MaterialIcon
+							FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+							ToolTip="{DynamicResource PcBenchmarkResultRunQualityTooltip}" />
+					</StackPanel>
+					<TextBlock
+						Grid.Column="1"
+						FrameworkElement.Margin="20,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="15"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Text="{Binding CurrentResult.QualityStatus}">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type TextBlock}">
+								<Setter
+									Property="TextBlock.Foreground"
+									Value="#FF8DE0A5" />
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding CurrentResult.HasQualityIssues}">
+										<Setter
+											Property="TextBlock.Foreground"
+											Value="#FFFFCC8A" />
+									</DataTrigger>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding CurrentResult.QualityInvalid}">
+										<Setter
+											Property="TextBlock.Foreground"
+											Value="#FFFF8795" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</TextBlock>
+				</Grid>
+				<StackPanel
+					Name="RunQualityMetricList"
+					FrameworkElement.Margin="0,8,0,0">
+					<Border
+						FrameworkElement.Style="{StaticResource PcBenchmarkResultRow}">
+						<StackPanel>
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkResultRowLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkResultQualityDetails}" />
+							<ItemsControl
+								FrameworkElement.Margin="0,7,0,0"
+								ItemsControl.ItemsSource="{Binding CurrentResult.QualityIssues}">
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<Grid
+											FrameworkElement.Margin="0,3,0,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+											</Grid.ColumnDefinitions>
+											<mi:MaterialIcon
+												FrameworkElement.Width="14"
+												FrameworkElement.Height="14"
+												FrameworkElement.Margin="0,2,6,0"
+												FrameworkElement.VerticalAlignment="Top"
+												Control.Foreground="#FFFFCC8A"
+												Kind="AlertCircleOutline" />
+											<TextBlock
+												Grid.Column="1"
+												TextBlock.FontSize="13"
+												TextBlock.Foreground="#FFFFCC8A"
+												TextBlock.TextWrapping="Wrap"
+												TextBlock.Text="{Binding}" />
+										</Grid>
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+							</ItemsControl>
+							<StackPanel
+								FrameworkElement.Margin="0,7,0,0"
+								Orientation="Horizontal">
+								<FrameworkElement.Style>
+									<Style
+										TargetType="{x:Type StackPanel}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Visible" />
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding CurrentResult.HasQualityIssues}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+								<mi:MaterialIcon
+									FrameworkElement.Width="14"
+									FrameworkElement.Height="14"
+									FrameworkElement.Margin="0,0,6,0"
+									FrameworkElement.VerticalAlignment="Center"
+									Control.Foreground="#FF8DE0A5"
+									Kind="CheckCircleOutline" />
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="13"
+									TextBlock.Foreground="#FFB8C3DC"
+									Opacity="0.76"
+									TextBlock.Text="{DynamicResource PcBenchmarkQualityNoIssues}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+							<StackPanel
+								FrameworkElement.Margin="0,12,0,0"
+								UIElement.Visibility="{Binding CurrentResult.HasQualityDiagnostics, Converter='{StaticResource BoolToVisibility}'}">
+								<Grid
+									FrameworkElement.Height="20"
+									FrameworkElement.HorizontalAlignment="Left">
+									<Border
+										Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+										CornerRadius="10" />
+									<CheckBox
+										Name="RunQualityDiagnosticsToggle"
+										FrameworkElement.Margin="5,2,8,0"
+										ContentControl.Content="{DynamicResource PcBenchmarkTechnicalDetails}"
+										Control.Foreground="#FFFFFFFF"
+										FrameworkElement.Style="{DynamicResource DescriptionExpanderToggleStyle}" />
+								</Grid>
+								<TextBlock
+									Name="RunQualityDiagnosticsText"
+									FrameworkElement.Margin="0,8,0,0"
+									FrameworkElement.Height="0"
+									Opacity="0"
+									UIElement.Visibility="Collapsed"
+									UIElement.ClipToBounds="True"
+									TextBlock.FontSize="12"
+									TextBlock.Foreground="#FFB8C3DC"
+									TextBlock.TextWrapping="Wrap"
+									ui:CurrentAnimationHelper.IsExpanded="{Binding IsChecked, ElementName=RunQualityDiagnosticsToggle}"
+									TextBlock.Text="{Binding CurrentResult.QualityDiagnostics}" />
+							</StackPanel>
+						</StackPanel>
+					</Border>
+				</StackPanel>
+			</StackPanel>
+			<Border
+				FrameworkElement.Style="{StaticResource PcBenchmarkResultSeparator}" />
+			<Border
+				FrameworkElement.Margin="20"
+				Padding="0"
+				Border.Background="#00FFFFFF">
+				<StackPanel>
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="Auto" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							FrameworkElement.VerticalAlignment="Center"
+							FrameworkElement.Style="{StaticResource PcBenchmarkSectionTitle}"
+							TextBlock.Text="{DynamicResource PcBenchmarkResultPublish}" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="Bold"
+							TextBlock.Foreground="#FF3DDB60"
+							TextBlock.Text="{DynamicResource PcBenchmarkPublished}"
+							UIElement.Visibility="{Binding IsSubmissionPublished, Converter='{StaticResource BoolToVisibility}'}" />
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="Bold"
+							TextBlock.Foreground="#FF8DE0A5"
+							TextBlock.Text="{DynamicResource PcBenchmarkUploaded}">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type TextBlock}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+									<Style.Triggers>
+										<MultiDataTrigger>
+											<MultiDataTrigger.Conditions>
+												<Condition
+													Value="True"
+													Binding="{Binding IsSubmissionUploaded}" />
+												<Condition
+													Value="False"
+													Binding="{Binding IsSubmissionPublished}" />
+											</MultiDataTrigger.Conditions>
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</MultiDataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</TextBlock>
+					</Grid>
+					<TextBlock
+						FrameworkElement.Margin="0,8,0,0"
+						TextBlock.FontSize="13"
+						TextBlock.Foreground="#FFFFCC8A"
+						TextBlock.Text="{DynamicResource PcBenchmarkPublishCandidateOnly}"
+						TextBlock.TextWrapping="Wrap">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type TextBlock}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Collapsed" />
+								<Style.Triggers>
+									<DataTrigger
+										Value="False"
+										Binding="{Binding CurrentResult.IsCandidatePublicationAvailable}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Visible" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</TextBlock>
+					<views:PcbenchmarkcommunityrequestView />
+					<StackPanel
+						Name="PublicationForm"
+						FrameworkElement.Margin="0,10,0,0">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type StackPanel}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Collapsed" />
+								<Style.Triggers>
+									<MultiDataTrigger>
+										<MultiDataTrigger.Conditions>
+											<Condition
+												Value="True"
+												Binding="{Binding CurrentResult.IsCandidatePublicationAvailable}" />
+											<Condition
+												Value="False"
+												Binding="{Binding IsSubmissionUploaded}" />
+											<Condition
+												Value="False"
+												Binding="{Binding IsSubmissionPublished}" />
+										</MultiDataTrigger.Conditions>
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Visible" />
+									</MultiDataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+						<Grid
+							FrameworkElement.HorizontalAlignment="Stretch">
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<TextBox
+								Name="PublicAliasTextBox"
+								FrameworkElement.Height="40"
+								MaxLength="32"
+								FrameworkElement.MinWidth="210"
+								Control.Padding="14,0"
+								Control.FontSize="18"
+								Cursor="Arrow"
+								ForceCursor="True"
+								AutomationProperties.Name="{DynamicResource PcBenchmarkPublishAliasPlaceholder}"
+								Control.VerticalContentAlignment="Center"
+								FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+								TextBox.Text="{Binding PublicAlias, UpdateSourceTrigger=PropertyChanged}" />
+							<TextBlock
+								FrameworkElement.Margin="14,0,0,0"
+								FrameworkElement.VerticalAlignment="Center"
+								IsHitTestVisible="False"
+								TextBlock.Foreground="#FF93B7FF"
+								Opacity="0.5"
+								TextBlock.FontSize="16"
+								TextBlock.Text="{DynamicResource PcBenchmarkPublishAliasPlaceholder}">
+								<FrameworkElement.Style>
+									<Style
+										TargetType="{x:Type TextBlock}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Collapsed" />
+										<Style.Triggers>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value=""
+														Binding="{Binding Text, ElementName=PublicAliasTextBox}" />
+													<Condition
+														Value="False"
+														Binding="{Binding IsKeyboardFocused, ElementName=PublicAliasTextBox}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+											</MultiDataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</TextBlock>
+							<Button
+								Grid.Column="1"
+								FrameworkElement.Height="40"
+								FrameworkElement.Margin="10,0,0,0"
+								Control.Padding="16,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.Style="{StaticResource PcBenchmarkGameReadyActionButton}"
+								ButtonBase.Command="{Binding CheckNicknameCommand}"
+								UIElement.Visibility="{Binding IsNicknameCheckVisible, Converter='{StaticResource BoolToVisibility}'}">
+								<StackPanel
+									FrameworkElement.Margin="18,0"
+									Orientation="Horizontal">
+									<mi:MaterialIcon
+										FrameworkElement.Width="18"
+										FrameworkElement.Height="18"
+										Control.Foreground="#FFFFFFFF"
+										Kind="CheckCircleOutline" />
+									<TextBlock
+										FrameworkElement.Margin="8,0,0,0"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="14"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource PcBenchmarkCheckNickname}" />
+								</StackPanel>
+							</Button>
+						</Grid>
+						<StackPanel
+							FrameworkElement.Margin="0,12,0,0"
+							Orientation="Horizontal">
+							<CheckBox
+								ContentControl.Content="{DynamicResource PcBenchmarkShareSystemProfileTitle}"
+								Control.Foreground="#FFFFFFFF"
+								FrameworkElement.Style="{StaticResource StandardCheckBoxStyle}"
+								IsChecked="{Binding ShareSystemProfile}" />
+							<mi:MaterialIcon
+								FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+								ToolTip="{DynamicResource PcBenchmarkShareSystemProfileDescription}" />
+						</StackPanel>
+						<Grid
+							FrameworkElement.Height="20"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.Margin="0,12,0,0">
+							<Border
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								CornerRadius="10" />
+							<CheckBox
+								FrameworkElement.Margin="5,2,8,0"
+								Control.Foreground="#FFFFFFFF"
+								FrameworkElement.Style="{DynamicResource DescriptionExpanderToggleStyle}"
+								ContentControl.Content="{Binding SubmissionDetailsToggleText}"
+								IsChecked="{Binding ShowSubmissionDetails, Mode=TwoWay}" />
+						</Grid>
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.Margin="0,8,0,0"
+							FrameworkElement.MaxWidth="620"
+							TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+							TextBlock.FontSize="12"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding SubmissionDetails, Mode=OneWay}"
+							UIElement.Visibility="{Binding ShowSubmissionDetails, Converter='{StaticResource BoolToVisibility}'}" />
+						<StackPanel
+							FrameworkElement.Margin="0,12,0,0"
+							Orientation="Horizontal">
+							<CheckBox
+								ContentControl.Content="{DynamicResource PcBenchmarkCompactConsent}"
+								Control.Foreground="#FFFFFFFF"
+								FrameworkElement.Style="{StaticResource StandardCheckBoxStyle}"
+								IsChecked="{Binding CompactSubmissionConsent}" />
+							<mi:MaterialIcon
+								FrameworkElement.Style="{StaticResource PcBenchmarkToolTipIcon}"
+								ToolTip="{DynamicResource PcBenchmarkCompactConsentDescription}" />
+						</StackPanel>
+						<Button
+							FrameworkElement.Height="40"
+							FrameworkElement.Margin="0,14,0,0"
+							FrameworkElement.MinWidth="0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Control.HorizontalContentAlignment="Center"
+							FrameworkElement.Style="{StaticResource PcBenchmarkGameReadyActionButton}"
+							ButtonBase.Command="{Binding SubmitCommand}">
+							<StackPanel
+								FrameworkElement.Margin="18,0"
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="20"
+									FrameworkElement.Height="20"
+									Control.Foreground="#FFFFFFFF"
+									Kind="PodiumGold" />
+								<TextBlock
+									FrameworkElement.Margin="9,0,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.TextWrapping="NoWrap"
+									TextBlock.Text="{Binding PublishButtonText}" />
+							</StackPanel>
+						</Button>
+						<StackPanel
+							Name="PublicationChecklist"
+							FrameworkElement.Margin="0,8,0,0">
+							<DockPanel
+								FrameworkElement.Margin="0,3,0,0">
+								<mi:MaterialIcon
+									FrameworkElement.Style="{StaticResource PcBenchmarkPublicationCheckIcon}"
+									Tag="{Binding CompactSubmissionConsent}" />
+								<TextBlock
+									TextBlock.FontSize="13"
+									TextBlock.Foreground="#FFAFC0FF"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Text="{Binding SubmissionConsentStatus}" />
+							</DockPanel>
+							<DockPanel
+								FrameworkElement.Margin="0,3,0,0">
+								<mi:MaterialIcon
+									FrameworkElement.Style="{StaticResource PcBenchmarkPublicationCheckIcon}"
+									Tag="{Binding IsSubmissionNicknameReady}" />
+								<TextBlock
+									Name="PublicationNicknameStatus"
+									TextBlock.FontSize="13"
+									TextBlock.Foreground="#FFAFC0FF"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Text="{Binding SubmissionNicknameStatus}" />
+							</DockPanel>
+							<DockPanel
+								FrameworkElement.Margin="0,3,0,0">
+								<mi:MaterialIcon
+									FrameworkElement.Style="{StaticResource PcBenchmarkPublicationCheckIcon}"
+									Tag="{Binding IsSubmissionQualityReady}" />
+								<TextBlock
+									TextBlock.FontSize="13"
+									TextBlock.Foreground="#FFAFC0FF"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Text="{Binding SubmissionQualityStatus}" />
+							</DockPanel>
+						</StackPanel>
+					</StackPanel>
+					<Button
+						FrameworkElement.Height="40"
+						FrameworkElement.Margin="0,14,0,0"
+						Control.Padding="16,0"
+						FrameworkElement.HorizontalAlignment="Left"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{StaticResource PcBenchmarkGameReadyActionButton}"
+						ButtonBase.Command="{Binding ActivateCurrentPublicationCommand}"
+						UIElement.Visibility="{Binding IsPublicationActionVisible, Converter='{StaticResource BoolToVisibility}'}">
+						<StackPanel
+							FrameworkElement.Margin="18,0"
+							Orientation="Horizontal">
+							<mi:MaterialIcon
+								FrameworkElement.Width="20"
+								FrameworkElement.Height="20"
+								Control.Foreground="#FFFFFFFF"
+								Kind="PodiumGold" />
+							<TextBlock
+								FrameworkElement.Margin="9,0,0,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource PcBenchmarkMakeActive}" />
+						</StackPanel>
+					</Button>
+					<TextBlock
+						Name="PublicationStatus"
+						FrameworkElement.Margin="0,8,0,0"
+						TextBlock.FontSize="13"
+						TextBlock.Foreground="#FF91A8FF"
+						TextBlock.TextWrapping="Wrap"
+						TextBlock.Text="{Binding SubmissionStatus}"
+						UIElement.Visibility="{Binding IsSubmissionStatusVisible, Converter='{StaticResource BoolToVisibility}'}" />
+					<ProgressBar
+						Name="PublicationProgress"
+						FrameworkElement.Width="220"
+						FrameworkElement.Height="5"
+						FrameworkElement.Margin="0,9,0,0"
+						FrameworkElement.HorizontalAlignment="Left"
+						IsIndeterminate="True"
+						FrameworkElement.Style="{DynamicResource ThinProgressBarStyle}"
+						UIElement.Visibility="{Binding IsSubmissionProgressVisible, Converter='{StaticResource BoolToVisibility}'}" />
+				</StackPanel>
+			</Border>
+		</StackPanel>
+	</Grid>
+</UserControl>

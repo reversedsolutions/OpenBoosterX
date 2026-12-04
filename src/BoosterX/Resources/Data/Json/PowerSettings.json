@@ -1,0 +1,348 @@
+[
+  {
+    "Id": "1e36ab26-102e-5ca5-ae57-a62b5103224d",
+    "Name": "powimport",
+    "Description": "powimportdesc",
+    "IconPath": "FilePowerpoint",
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "EXPERT"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCR\\.pow",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "Power Plan"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCR\\.pow",
+        "Key": "FriendlyTypeName",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "Power Plan"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_EXPAND_SZ",
+        "Path": "HKCR\\.pow\\DefaultIcon",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "%SystemRoot%\\System32\\powercfg.cpl,-202"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "OFF"
+            ],
+            "Value": "Null"
+          }
+        ]
+      },
+      {
+        "TweakType": "REG_SZ",
+        "Path": "HKCR\\.pow\\shell\\Import\\command",
+        "Key": "/ve",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "ON"
+            ],
+            "Value": "powercfg /import \"\"%1\"\""
+          },
+          {
+            "ValueTypes": [
+              "OFF",
+              "DEFAULT"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "Level": 0
+  },
+  {
+    "Id": "2ff9a782-f86e-5c2b-814b-63b26094c1a7",
+    "Name": "hybernation",
+    "Description": "hybernationdesc",
+    "Arguments": [
+      "LEVEL",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "HYBERNATION",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      },
+      {
+        "TweakType": "CHECK",
+        "Path": "HYBERNATION",
+        "Key": "",
+        "Values": []
+      }
+    ],
+    "IconPath": "Sleep",
+    "Level": 5
+  },
+  {
+    "Id": "7181be15-fe55-5fa8-9020-b997c2170e92",
+    "Name": "NvidiaPStates",
+    "Description": "NvidiaPStatesDesc",
+    "Alert": [
+      "GPUTemperatureAlert"
+    ],
+    "Arguments": [
+      "LEVEL",
+      "EXPERT"
+    ],
+    "NoSupport": [
+      "ONLYNVIDIA",
+      "LAPTOP"
+    ],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "NVIDIAPSTATES",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      },
+      {
+        "TweakType": "CHECK",
+        "Path": "NVIDIAPSTATES",
+        "Key": "",
+        "Values": []
+      }
+    ],
+    "IconPath": "Chip",
+    "Level": 3
+  },
+  {
+    "Id": "9c7b56d4-0439-511e-a86a-bc0dbdee2111",
+    "Name": "PowerX v2.1",
+    "Group": "PowerSchemesForImport",
+    "Alert": [
+      "CPUTemperatureAlert"
+    ],
+    "IconPath": "BatteryCharging",
+    "Description": "PowerXv21Desc",
+    "Level": 0,
+    "Arguments": [
+      "EXPERT"
+    ],
+    "NoSupport": [],
+    "Type": "IMPORT",
+    "Tweaks": [
+      {
+        "TweakType": "POWER",
+        "Path": "e9a42b02-d5df-448d-aa00-03f14749eb61",
+        "Key": "66666666-6666-6666-6666-666666666666",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OPTIMAL"
+            ],
+            "Value": "PowerX v2.1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "9bd5d422-0ccc-5504-a010-a5d99a1588a7",
+    "Name": "PowerX v3.1",
+    "Group": "PowerSchemesForImport",
+    "IconPath": "BatteryCharging",
+    "Description": "PowerXv31Desc",
+    "Level": 0,
+    "Arguments": [
+      "EXPERT"
+    ],
+    "NoSupport": [
+      "AMD",
+      "INTELK"
+    ],
+    "Type": "IMPORT",
+    "Tweaks": [
+      {
+        "TweakType": "POWER",
+        "Path": "e9a42b02-d5df-448d-aa00-03f14749eb61",
+        "Key": "77777777-7777-7777-7777-777777777777",
+        "Values": [
+          {
+            "ValueTypes": [],
+            "Value": "PowerX v3.1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "709f17cf-0ce2-54a7-926c-f0afab768e7d",
+    "Name": "maxpowerscheme",
+    "Group": "PowerSchemesForImport",
+    "IconPath": "BatteryHigh",
+    "Description": "maxpowerschemedesc",
+    "Level": 0,
+    "Arguments": [],
+    "NoSupport": [],
+    "Type": "IMPORT",
+    "Tweaks": [
+      {
+        "TweakType": "POWER",
+        "Path": "e9a42b02-d5df-448d-aa00-03f14749eb61",
+        "Key": "11111111-1111-1111-1111-111111111111",
+        "Values": [
+          {
+            "ValueTypes": [],
+            "Value": "Ultimate Performance"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "ebcacdbc-e2d0-554c-9175-10e9358c4377",
+    "Name": "highpowerscheme",
+    "Group": "PowerSchemesForImport",
+    "IconPath": "BatteryMedium",
+    "Description": "highpowerschemedesc",
+    "Level": 0,
+    "Arguments": [],
+    "NoSupport": [],
+    "Type": "IMPORT",
+    "Tweaks": [
+      {
+        "TweakType": "POWER",
+        "Path": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+        "Key": "22222222-2222-2222-2222-222222222222",
+        "Values": [
+          {
+            "ValueTypes": [],
+            "Value": "High Performance"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "063ee06b-4332-53d2-a265-13f5e22be8fe",
+    "Name": "balancedpowerscheme",
+    "Group": "PowerSchemesForImport",
+    "IconPath": "BatteryLow",
+    "Description": "balancedpowerschemedesc",
+    "Level": 0,
+    "Arguments": [],
+    "NoSupport": [],
+    "Type": "IMPORT",
+    "Tweaks": [
+      {
+        "TweakType": "POWER",
+        "Path": "381b4222-f694-41f0-9685-ff5bb260df2e",
+        "Key": "33333333-3333-3333-3333-333333333333",
+        "Values": [
+          {
+            "ValueTypes": [],
+            "Value": "Balanced"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "25aee119-a6d9-50ae-80ed-59eb171e947b",
+    "Name": "savepowerscheme",
+    "Group": "PowerSchemesForImport",
+    "IconPath": "BatteryOutline",
+    "Description": "savepowerschemedesc",
+    "Level": 0,
+    "Arguments": [],
+    "NoSupport": [],
+    "Type": "IMPORT",
+    "Tweaks": [
+      {
+        "TweakType": "POWER",
+        "Path": "a1841308-3541-4fab-bc81-f71556f20b4a",
+        "Key": "44444444-4444-4444-4444-444444444444",
+        "Values": [
+          {
+            "ValueTypes": [],
+            "Value": "Power Saver"
+          }
+        ]
+      }
+    ]
+  }
+]

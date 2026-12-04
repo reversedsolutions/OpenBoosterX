@@ -1,0 +1,30 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.ProcessX.ProcessX" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:usercontrols="clr-namespace:BoosterX.Modules.AppFeatures.Modules.ProcessX.UserControls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	Title="ProcessX">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<BooleanToVisibilityConverter
+				x:Key="BoolToVisibilityConverter" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		FrameworkElement.Margin="0,20,20,20">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<usercontrols:ProcessxheaderControl
+			DataContext="{Binding Header}" />
+		<Grid
+			Row="1">
+			<usercontrols:ProcessxinstallView
+				DataContext="{Binding Install}"
+				UIElement.Visibility="{Binding IsVisible, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+			<usercontrols:ProcessxmainView
+				DataContext="{Binding Main}"
+				UIElement.Visibility="{Binding IsVisible, Converter='{StaticResource BoolToVisibilityConverter}'}" />
+		</Grid>
+	</Grid>
+</Page>

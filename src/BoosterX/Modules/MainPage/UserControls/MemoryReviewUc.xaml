@@ -1,0 +1,433 @@
+<UserControl
+	x:Class="BoosterX.Modules.MainPage.UserControls.MemoryReviewUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	IsVisibleChanged="OnIsVisibleChanged"
+	SizeChanged="OnSizeChanged">
+	<Grid>
+		<Border
+			Grid.ColumnSpan="2"
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Grid>
+			<StackPanel
+				Name="EnableGrid2"
+				FrameworkElement.Margin="20,10,20,20">
+				<StackPanel
+					FrameworkElement.Height="30"
+					FrameworkElement.VerticalAlignment="Center"
+					Orientation="Horizontal">
+					<Image
+						FrameworkElement.Width="18"
+						FrameworkElement.Height="18"
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Center"
+						RenderOptions.BitmapScalingMode="Fant"
+						Image.Source="{DynamicResource iSvg}"
+						ToolTip="{DynamicResource MemoryCleanToolTip}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50" />
+					<TextBlock
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="18"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource Memory}"
+						TextAlignment="Left"
+						TextBlock.TextWrapping="Wrap" />
+					<TextBlock />
+				</StackPanel>
+				<StackPanel
+					FrameworkElement.Margin="0,10,0,0">
+					<Border
+						Name="VisualBorder"
+						FrameworkElement.Width="436"
+						FrameworkElement.Height="10"
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Top"
+						Border.Background="{x:Static ui:ThemeColors.mainColor3}">
+						<UIElement.Clip>
+							<RectangleGeometry
+								x:Name="VisualRectangle"
+								RadiusX="5"
+								RadiusY="5"
+								Rect="0,0,436,10" />
+						</UIElement.Clip>
+						<Grid
+							FrameworkElement.HorizontalAlignment="Left">
+							<Border
+								Name="CachedValueBorder"
+								FrameworkElement.Width="200"
+								FrameworkElement.Height="10"
+								FrameworkElement.HorizontalAlignment="Left"
+								Border.Background="{x:Static ui:ThemeColors.yellowColor}" />
+							<Border
+								Name="InUseBorder"
+								FrameworkElement.Width="100"
+								FrameworkElement.Height="10"
+								FrameworkElement.HorizontalAlignment="Left"
+								Border.Background="{x:Static ui:ThemeColors.mainColor}" />
+						</Grid>
+					</Border>
+					<Grid>
+						<Grid
+							Name="InfoFieldsGrid"
+							FrameworkElement.Margin="0,20,160,0"
+							FrameworkElement.HorizontalAlignment="Stretch">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition />
+								<ColumnDefinition />
+								<ColumnDefinition />
+							</Grid.ColumnDefinitions>
+							<Grid.RowDefinitions>
+								<RowDefinition />
+								<RowDefinition />
+							</Grid.RowDefinitions>
+							<StackPanel
+								Grid.Row="0"
+								Grid.Column="0"
+								FrameworkElement.Margin="0,0,10,0"
+								Orientation="Vertical">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+									</Grid.ColumnDefinitions>
+									<Border
+										Grid.Column="0"
+										FrameworkElement.Width="6"
+										FrameworkElement.Height="6"
+										Border.Background="#FFFFFFFF"
+										CornerRadius="3" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.Margin="5,0,0,0"
+										FrameworkElement.HorizontalAlignment="Stretch"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource Total}"
+										TextBlock.TextTrimming="CharacterEllipsis" />
+								</Grid>
+								<TextBlock
+									Name="TotalSizeTextBlock"
+									FrameworkElement.Margin="11,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight"
+									TextBlock.FontSize="15"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									RenderOptions.BitmapScalingMode="Fant"
+									TextBlock.Text="954 GB" />
+							</StackPanel>
+							<StackPanel
+								Grid.Row="0"
+								Grid.Column="1"
+								FrameworkElement.Margin="0,0,10,0"
+								Orientation="Vertical">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+									</Grid.ColumnDefinitions>
+									<Border
+										Grid.Column="0"
+										FrameworkElement.Width="6"
+										FrameworkElement.Height="6"
+										Border.Background="{x:Static ui:ThemeColors.mainColor}"
+										CornerRadius="3" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.Margin="5,0,0,0"
+										FrameworkElement.HorizontalAlignment="Stretch"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource InUse}"
+										TextBlock.TextTrimming="CharacterEllipsis" />
+								</Grid>
+								<TextBlock
+									Name="InUseSizeTextBlock"
+									FrameworkElement.Margin="11,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight"
+									TextBlock.FontSize="15"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+									RenderOptions.BitmapScalingMode="Fant"
+									TextBlock.Text="1222 GB" />
+							</StackPanel>
+							<StackPanel
+								Grid.Row="0"
+								Grid.Column="3"
+								FrameworkElement.Margin="0,0,10,0"
+								Orientation="Vertical">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+									</Grid.ColumnDefinitions>
+									<Border
+										Grid.Column="0"
+										FrameworkElement.Width="6"
+										FrameworkElement.Height="6"
+										Border.Background="{x:Static ui:ThemeColors.yellowColor}"
+										CornerRadius="3" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.Margin="5,0,0,0"
+										FrameworkElement.HorizontalAlignment="Stretch"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource Cached}"
+										TextBlock.TextTrimming="CharacterEllipsis" />
+								</Grid>
+								<TextBlock
+									Name="CachedSizeTextBlock"
+									FrameworkElement.Margin="11,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight"
+									TextBlock.FontSize="15"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+									RenderOptions.BitmapScalingMode="Fant"
+									TextBlock.Text="954 GB" />
+							</StackPanel>
+							<StackPanel
+								Grid.Row="1"
+								Grid.Column="0"
+								FrameworkElement.Margin="0,0,10,0"
+								Orientation="Vertical">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+									</Grid.ColumnDefinitions>
+									<Border
+										Grid.Column="0"
+										FrameworkElement.Width="6"
+										FrameworkElement.Height="6"
+										Border.Background="{x:Static ui:ThemeColors.mainColor2}"
+										CornerRadius="3" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.Margin="5,0,0,0"
+										FrameworkElement.HorizontalAlignment="Stretch"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource Available}"
+										TextBlock.TextTrimming="CharacterEllipsis" />
+								</Grid>
+								<TextBlock
+									Name="AvailableSizeTextBlock"
+									FrameworkElement.Margin="11,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight"
+									TextBlock.FontSize="15"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+									RenderOptions.BitmapScalingMode="Fant"
+									TextBlock.Text="954 GB" />
+							</StackPanel>
+							<StackPanel
+								Grid.Row="1"
+								Grid.Column="1"
+								FrameworkElement.Margin="0,0,10,0"
+								Orientation="Vertical">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+									</Grid.ColumnDefinitions>
+									<Border
+										Grid.Column="0"
+										FrameworkElement.Width="6"
+										FrameworkElement.Height="6"
+										Border.Background="{x:Static ui:ThemeColors.mainColor3}"
+										CornerRadius="3" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.Margin="5,0,0,0"
+										FrameworkElement.HorizontalAlignment="Stretch"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										RenderOptions.BitmapScalingMode="Fant"
+										TextBlock.Text="{DynamicResource RealFree}"
+										TextBlock.TextTrimming="CharacterEllipsis" />
+								</Grid>
+								<TextBlock
+									Name="FreeSizeTextBlock"
+									FrameworkElement.Margin="11,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									FrameworkElement.FlowDirection="LeftToRight"
+									TextBlock.FontSize="15"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									RenderOptions.BitmapScalingMode="Fant"
+									TextBlock.Text="954 GB" />
+							</StackPanel>
+						</Grid>
+						<StackPanel
+							Name="ButtonsSP"
+							FrameworkElement.Width="140"
+							FrameworkElement.Margin="0,20,0,0"
+							FrameworkElement.HorizontalAlignment="Right"
+							Orientation="Vertical">
+							<Button
+								FrameworkElement.Height="32"
+								FrameworkElement.VerticalAlignment="Bottom"
+								FrameworkElement.Style="{DynamicResource VioletOutlineButtonStyle}"
+								x:Name="MemCacheCleanButton"
+								Click="MemCacheCleanButton_Click">
+								<ContentControl.Content>
+									<StackPanel
+										Orientation="Horizontal">
+										<Image
+											FrameworkElement.Width="14">
+											<Image.Source>
+												<DrawingImage>
+													<DrawingImage.Drawing>
+														<DrawingGroup
+															ClipGeometry="M0,0 L0,19 L19,19 L19,0 L0,0 Z">
+															<DrawingGroup.Transform>
+																<TranslateTransform
+																	X="4.0227001591119915E-05"
+																	Y="0" />
+															</DrawingGroup.Transform>
+															<GeometryDrawing
+																Brush="#FFFFFFFF"
+																Geometry="F1 M19,19 M0,0 M9.90764,18.4074 C11.7323,19.4608 14.0635,18.8362 15.1169,17.0115 L18.4537,11.2321 C18.9781,10.3239 18.664,9.15176 17.7558,8.62741 L15.2789,7.19736 L17.1856,3.8948 C17.71,2.98659 17.3959,1.8145 16.4877,1.29015 L14.8364,0.336783 C13.9282,-0.187569 12.7561,0.126491 12.2318,1.0347 L10.3251,4.33726 L7.84813,2.90721 C6.93992,2.38285 5.76783,2.69691 5.24348,3.60512 L-4.0227E-05,12.6872 L9.90764,18.4074 M10.861,16.7561 L7.55845,14.8494 L8.51182,13.1981 L6.86054,12.2447 L5.90717,13.896 L5.08153,13.4193 L6.98826,10.1167 L5.33698,9.16337 L3.43025,12.4659 L2.60461,11.9892 L4.98803,7.86105 L14.8957,13.5813 L13.4657,16.0582 C12.9413,16.9664 11.7692,17.2804 10.861,16.7561 M16.8024,10.2787 L15.8491,11.93 L5.94139,6.20977 L6.89476,4.55849 L16.8024,10.2787 Z" />
+														</DrawingGroup>
+													</DrawingImage.Drawing>
+												</DrawingImage>
+											</Image.Source>
+										</Image>
+										<TextBlock
+											FrameworkElement.MaxWidth="100"
+											FrameworkElement.Margin="4,0,0,0"
+											FrameworkElement.HorizontalAlignment="Center"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="{DynamicResource CleanCache}"
+											TextBlock.TextTrimming="CharacterEllipsis" />
+									</StackPanel>
+								</ContentControl.Content>
+							</Button>
+							<Button
+								FrameworkElement.Height="32"
+								FrameworkElement.Margin="0,10,0,0"
+								FrameworkElement.VerticalAlignment="Bottom"
+								FrameworkElement.Style="{DynamicResource VioletOutlineButtonStyle}"
+								x:Name="MemFullCleanButton"
+								Click="MemFullCleanButton_Click">
+								<ContentControl.Content>
+									<StackPanel
+										Orientation="Horizontal">
+										<Image
+											FrameworkElement.Width="14">
+											<Image.Source>
+												<DrawingImage>
+													<DrawingImage.Drawing>
+														<DrawingGroup
+															ClipGeometry="M0,0 L0,19 L19,19 L19,0 L0,0 Z">
+															<DrawingGroup.Transform>
+																<TranslateTransform
+																	X="4.0227001591119915E-05"
+																	Y="0" />
+															</DrawingGroup.Transform>
+															<GeometryDrawing
+																Brush="#FFFFFFFF"
+																Geometry="F1 M19,19 M0,0 M9.90764,18.4074 C11.7323,19.4608 14.0635,18.8362 15.1169,17.0115 L18.4537,11.2321 C18.9781,10.3239 18.664,9.15176 17.7558,8.62741 L15.2789,7.19736 L17.1856,3.8948 C17.71,2.98659 17.3959,1.8145 16.4877,1.29015 L14.8364,0.336783 C13.9282,-0.187569 12.7561,0.126491 12.2318,1.0347 L10.3251,4.33726 L7.84813,2.90721 C6.93992,2.38285 5.76783,2.69691 5.24348,3.60512 L-4.0227E-05,12.6872 L9.90764,18.4074 M10.861,16.7561 L7.55845,14.8494 L8.51182,13.1981 L6.86054,12.2447 L5.90717,13.896 L5.08153,13.4193 L6.98826,10.1167 L5.33698,9.16337 L3.43025,12.4659 L2.60461,11.9892 L4.98803,7.86105 L14.8957,13.5813 L13.4657,16.0582 C12.9413,16.9664 11.7692,17.2804 10.861,16.7561 M16.8024,10.2787 L15.8491,11.93 L5.94139,6.20977 L6.89476,4.55849 L16.8024,10.2787 Z" />
+														</DrawingGroup>
+													</DrawingImage.Drawing>
+												</DrawingImage>
+											</Image.Source>
+										</Image>
+										<TextBlock
+											FrameworkElement.MaxWidth="100"
+											FrameworkElement.Margin="4,0,0,0"
+											FrameworkElement.HorizontalAlignment="Center"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="14"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											RenderOptions.BitmapScalingMode="Fant"
+											TextBlock.Text="{DynamicResource FullClean}"
+											TextBlock.TextTrimming="CharacterEllipsis" />
+									</StackPanel>
+								</ContentControl.Content>
+							</Button>
+							<TextBlock
+								Name="CleaningTextBox"
+								FrameworkElement.Margin="0,10,0,0"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+								RenderOptions.BitmapScalingMode="Fant" />
+						</StackPanel>
+					</Grid>
+				</StackPanel>
+			</StackPanel>
+			<UIElement.Effect>
+				<BlurEffect
+					x:Name="EnableGrid"
+					Radius="0" />
+			</UIElement.Effect>
+		</Grid>
+		<StackPanel
+			Name="EnableGrid3"
+			FrameworkElement.HorizontalAlignment="Center"
+			FrameworkElement.VerticalAlignment="Center"
+			Opacity="0"
+			UIElement.Visibility="Collapsed">
+			<TextBlock
+				TextBlock.FontSize="16"
+				TextBlock.FontWeight="Medium"
+				TextBlock.Foreground="#FFFFFFFF"
+				RenderOptions.BitmapScalingMode="Fant"
+				TextBlock.Text="{DynamicResource ShowRAMMetricsEnable}"
+				TextAlignment="Center"
+				TextBlock.TextWrapping="Wrap" />
+			<Button
+				FrameworkElement.Margin="0,12,0,0"
+				FrameworkElement.HorizontalAlignment="Center"
+				ContentControl.Content="{DynamicResource TweakerModeOpenSettings}"
+				Control.FontSize="14"
+				Control.Foreground="#FFFFFFFF"
+				FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+				Click="OnClick" />
+		</StackPanel>
+	</Grid>
+</UserControl>

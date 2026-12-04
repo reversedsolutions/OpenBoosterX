@@ -1,0 +1,160 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.AmdPboTuner.AmdPboWelcomePage" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Grid
+		FrameworkElement.Margin="0,20,20,20">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<StackPanel
+			Orientation="Horizontal">
+			<Button
+				FrameworkElement.Width="30"
+				FrameworkElement.Height="30"
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+				ToolTip="{DynamicResource Back}"
+				Click="OnClick_2">
+				<mi:MaterialIcon
+					FrameworkElement.Width="25"
+					FrameworkElement.Height="25"
+					Control.Foreground="#FFFFFFFF"
+					Kind="ArrowLeft" />
+			</Button>
+			<TextBlock
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="23"
+				TextBlock.FontWeight="SemiBold"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource AmdPboPageTitle}" />
+			<controls:ArticlePathButton
+				ArticlePath="addons/amd-pbo-tuner" />
+		</StackPanel>
+		<Grid
+			Row="1"
+			FrameworkElement.Width="880"
+			FrameworkElement.Height="660"
+			FrameworkElement.HorizontalAlignment="Center"
+			FrameworkElement.VerticalAlignment="Center">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition />
+				<ColumnDefinition />
+			</Grid.ColumnDefinitions>
+			<Border
+				Grid.Column="0"
+				Grid.ColumnSpan="2"
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<Border
+				Grid.Column="0"
+				FrameworkElement.Width="420"
+				FrameworkElement.Height="640"
+				FrameworkElement.HorizontalAlignment="Center"
+				FrameworkElement.VerticalAlignment="Center"
+				CornerRadius="16">
+				<Border.Background>
+					<ImageBrush
+						ImageSource="pack://application:,,,/BoosterX;component/Resources/Assets/Images/Apps/AMDPBOFirst.jpg"
+						Stretch="UniformToFill" />
+				</Border.Background>
+			</Border>
+			<Grid
+				Column="1">
+				<StackPanel>
+					<TextBlock
+						FrameworkElement.Margin="30,40,0,0"
+						TextBlock.FontSize="34"
+						TextBlock.FontWeight="ExtraBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource AmdPboPageTitle}" />
+					<TextBlock
+						FrameworkElement.Margin="30,5,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="22"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="#FFFFFFFF"
+						RenderOptions.BitmapScalingMode="Fant"
+						TextBlock.Text="{DynamicResource AmdPboWelcomeSlogan}"
+						TextAlignment="Left" />
+					<Grid
+						FrameworkElement.Margin="20,10,30,0">
+						<Border
+							Grid.Column="0"
+							Grid.ColumnSpan="2"
+							Border.Background="{x:Static ui:ThemeColors.mainColor}"
+							CornerRadius="16"
+							Opacity="0.1" />
+						<TextBlock
+							FrameworkElement.Margin="20"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="18"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							RenderOptions.BitmapScalingMode="Fant"
+							TextBlock.Text="{DynamicResource AmdPboWelcomeDescription}"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap" />
+					</Grid>
+					<Grid
+						FrameworkElement.Margin="20,10,30,0">
+						<Border
+							Grid.Column="0"
+							Grid.ColumnSpan="2"
+							Border.Background="{x:Static ui:ThemeColors.redColor}"
+							CornerRadius="16"
+							Opacity="0.1" />
+						<TextBlock
+							FrameworkElement.Margin="20"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="18"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							RenderOptions.BitmapScalingMode="Fant"
+							TextBlock.Text="{DynamicResource AmdPboWelcomeWarning}"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap" />
+					</Grid>
+				</StackPanel>
+				<Grid
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.VerticalAlignment="Bottom">
+					<StackPanel
+						Grid.Row="0"
+						Grid.Column="0"
+						FrameworkElement.Margin="20"
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Bottom"
+						Orientation="Horizontal">
+						<CheckBox
+							Name="DoNotShowCheckBox"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							ContentControl.Content="{DynamicResource DoNotShow}"
+							FrameworkElement.Style="{StaticResource StandardCheckBoxStyle}" />
+						<Button
+							FrameworkElement.Height="40"
+							FrameworkElement.Margin="10,0,0,0"
+							FrameworkElement.Style="{StaticResource ApplyButtonStyle}"
+							Click="OnClick">
+							<StackPanel
+								FrameworkElement.Margin="20,0,20,0"
+								Orientation="Horizontal">
+								<TextBlock
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource continue}"
+									TextAlignment="Left"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+						</Button>
+					</StackPanel>
+				</Grid>
+			</Grid>
+		</Grid>
+	</Grid>
+</Page>

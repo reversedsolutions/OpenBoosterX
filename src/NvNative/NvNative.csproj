@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34147}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NvidiaX.NVIDIA.Native</RootNamespace>
+    <AssemblyName>NvNative</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>11.0</LangVersion>
+    <FileAlignment>512</FileAlignment>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <NoWarn>CS8632;CS0162;CS0168;CS0169;CS0219;CS0414;CS0618;CS0649</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\ESetting.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AA_BEHAVIOR_FLAGS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AA_MODE_ALPHATOCOVERAGE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AA_MODE_GAMMACORRECTION.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AA_MODE_METHOD.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AA_MODE_REPLAY.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AA_MODE_SELECTOR.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AA_MODE_SELECTOR_SLIAA.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_ANISO_MODE_LEVEL.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_ANISO_MODE_SELECTOR.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_ANSEL_ALLOW.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_ANSEL_ALLOWLISTED.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_ANSEL_ENABLE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AO_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AO_MODE_ACTIVE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_APPLICATION_PROFILE_NOTIFICATION_TIMEOUT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_AUTO_LODBIASADJUST.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_BATTERY_BOOST_APP_FPS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_CPL_HIDDEN_PROFILE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_EXPORT_PERF_COUNTERS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_EXPORT_PERF_COUNTERS_DX9_ONLY.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_EXTERNAL_QUIET_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_FRL_FPS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_FXAA_ALLOW.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_FXAA_ENABLE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_FXAA_INDICATOR_ENABLE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_LATENCY_INDICATOR_AUTOALIGN.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_LODBIASADJUST.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_MAXWELL_B_SAMPLE_INTERLEAVE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_MCSFRSHOWSPLIT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLAA_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSSG_DYNAMIC_MULTI_FRAME_COUNT_MAX.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSSG_DYNAMIC_TARGET_FRAME_RATE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSSG_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSSG_MULTI_FRAME_COUNT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_FG_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_FG_OVERRIDE_RENDER_PRESET_SELECTION.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_FG_OVERRIDE_RESERVED_KEY1.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_FG_OVERRIDE_RESERVED_KEY2.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_NR_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_NR_OVERRIDE_RENDER_PRESET_SELECTION.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_NR_SL_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_OVERRIDE_OPTIMAL_SETTINGS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_RR_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_RR_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_RR_OVERRIDE_RENDER_PRESET_SELECTION.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_RR_OVERRIDE_RESERVED_KEY1.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_RR_OVERRIDE_RESERVED_KEY2.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_RR_OVERRIDE_SCALING_RATIO.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_SR_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_SR_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_SR_OVERRIDE_RENDER_PRESET_SELECTION.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_SR_OVERRIDE_RESERVED_KEY1.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_SR_OVERRIDE_RESERVED_KEY2.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NGX_DLSS_SR_OVERRIDE_SCALING_RATIO.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_NV_QUALITY_UPSCALING.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_AA_LINE_GAMMA.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_CPL_GDI_COMPATIBILITY.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_CPL_PREFER_DXPRESENT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_DEEP_COLOR_SCANOUT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_DEFAULT_SWAP_INTERVAL.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_DEFAULT_SWAP_INTERVAL_FRACTIONAL.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_DEFAULT_SWAP_INTERVAL_SIGN.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_EVENT_LOG_SEVERITY_THRESHOLD.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_FORCE_BLIT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_FORCE_STEREO.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_OVERLAY_PIXEL_TYPE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_OVERLAY_SUPPORT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_QUALITY_ENHANCEMENTS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_SINGLE_BACKDEPTH_BUFFER.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_SLI_MULTICAST.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_THREAD_CONTROL.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_TMON_LEVEL.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OGL_TRIPLE_BUFFER.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_OPTIMUS_MAXAA.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PHYSXINDICATOR.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PREFERRED_PSTATE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PRERENDERLIMIT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PREVENT_UI_AF_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PS_OFFLINE_SHADER_COMPILER.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PS_SHADERDISKCACHE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PS_SHADERDISKCACHE_MAX_SIZE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PS_TEXFILTER_ANISO_OPTS2.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PS_TEXFILTER_BILINEAR_IN_ANISO.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PS_TEXFILTER_DISABLE_TRILIN_SLOPE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_PS_TEXFILTER_NO_NEG_LODBIAS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_QUALITY_ENHANCEMENTS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_QUALITY_ENHANCEMENT_SUBSTITUTION.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_REFRESH_RATE_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SET_POWER_THROTTLE_FOR_PCIe_COMPLIANCE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SET_VAB_DATA.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SHIM_MCCOMPAT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SHIM_RENDERING_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SHIM_RENDERING_OPTIONS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SLI_GPU_COUNT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SLI_PREDEFINED_GPU_COUNT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SLI_PREDEFINED_GPU_COUNT_DX10.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SLI_PREDEFINED_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SLI_PREDEFINED_MODE_DX10.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_SLI_RENDERING_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VRPRERENDERLIMIT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VRRFEATUREINDICATOR.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VRROVERLAYINDICATOR.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VRRREQUESTSTATE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VRR_APP_OVERRIDE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VRR_APP_OVERRIDE_REQUEST_STATE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VRR_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VSYNCMODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VSYNCSMOOTHAFR.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VSYNCTEARCONTROL.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VSYNCVRRCONTROL.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_VSYNC_BEHAVIOR_FLAGS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_WKS_API_STEREO_EYES_EXCHANGE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_WKS_API_STEREO_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_WKS_STEREO_DONGLE_SUPPORT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_WKS_STEREO_SUPPORT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\EValues_WKS_STEREO_SWAP_MODE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVAPIDrsWrapper.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVAPI_STATUS.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_APPLICATION_V1.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_APPLICATION_V2.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_APPLICATION_V3.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_APPLICATION_V4.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_GPU_SUPPORT.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_PROFILE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_SETTING.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_SETTING_LOCATION.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_SETTING_TYPE.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_SETTING_UNION.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NVAPI\NVDRS_SETTING_VALUES.cs" />
+    <Compile Include="NvidiaX\NVIDIA\Native\NativeArrayHelper.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

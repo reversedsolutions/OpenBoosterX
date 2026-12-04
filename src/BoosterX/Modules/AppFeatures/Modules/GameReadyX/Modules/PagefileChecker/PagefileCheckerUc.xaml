@@ -1,0 +1,237 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.GameReadyX.Modules.PagefileChecker.PagefileCheckerUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Grid>
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<StackPanel>
+			<Grid
+				FrameworkElement.Margin="15">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="Auto" />
+				</Grid.ColumnDefinitions>
+				<CheckBox
+					Name="NameCheckBox"
+					FrameworkElement.HorizontalAlignment="Left"
+					ContentControl.Content="{DynamicResource PageFile}"
+					Control.Foreground="#FFFFFFFF"
+					FrameworkElement.Style="{StaticResource BoldTweakOptionToggleStyle}" />
+				<StackPanel
+					Grid.Column="1"
+					FrameworkElement.Margin="10,0,0,0"
+					Orientation="Horizontal"
+					FrameworkElement.VerticalAlignment="Center">
+					<TextBlock
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Medium"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.Text="{Binding HeaderText}"
+						TextBlock.Foreground="{Binding HeaderColor}" />
+					<mi:MaterialIcon
+						FrameworkElement.Width="23"
+						FrameworkElement.Height="23"
+						FrameworkElement.Margin="10,0,0,0"
+						Kind="{Binding HeaderIcon}"
+						Control.Foreground="{Binding HeaderColor}" />
+				</StackPanel>
+			</Grid>
+			<StackPanel
+				FrameworkElement.Height="0"
+				Opacity="0"
+				UIElement.Visibility="Collapsed"
+				FrameworkElement.Margin="20,0,20,15"
+				ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+				<TextBlock
+					TextBlock.Text="{DynamicResource PageFileDiagnosticDescription}"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.FontSize="16"
+					TextBlock.TextWrapping="Wrap" />
+			</StackPanel>
+			<Border
+				FrameworkElement.Height="1"
+				Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+				Opacity="0.5" />
+			<Grid
+				FrameworkElement.Margin="20,10">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="1.4*" />
+				</Grid.ColumnDefinitions>
+				<StackPanel
+					FrameworkElement.Margin="0,0,15,0">
+					<TextBlock
+						TextBlock.Text="{DynamicResource Status2}"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.FontSize="16"
+						TextBlock.TextWrapping="Wrap" />
+					<Grid
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.Margin="0,8,0,0">
+						<Border
+							CornerRadius="13"
+							Opacity="0.1"
+							Border.Background="{Binding CurrentPFColor}" />
+						<TextBlock
+							FrameworkElement.Margin="10,5"
+							TextBlock.FontSize="15"
+							TextBlock.FontWeight="Medium"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding CurrentPF}"
+							TextBlock.Foreground="{Binding CurrentPFColor}" />
+					</Grid>
+				</StackPanel>
+				<StackPanel
+					Grid.Column="1"
+					FrameworkElement.Margin="0,0,15,0">
+					<TextBlock
+						TextBlock.Text="{DynamicResource PageFileDiagnosticActiveDisks}"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.FontSize="16"
+						TextBlock.TextWrapping="Wrap" />
+					<Grid
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.Margin="0,8,0,0">
+						<Border
+							CornerRadius="13"
+							Opacity="0.1"
+							Border.Background="{Binding CurrentPFExistsColor}" />
+						<TextBlock
+							FrameworkElement.Margin="10,5"
+							TextBlock.FontSize="15"
+							TextBlock.FontWeight="Medium"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding CurrentPFExistency}"
+							TextBlock.Foreground="{Binding CurrentPFExistsColor}" />
+					</Grid>
+				</StackPanel>
+				<StackPanel
+					Grid.Column="2">
+					<TextBlock
+						TextBlock.Text="{DynamicResource PageFileDiagnosticFreeSpace}"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.FontSize="16"
+						TextBlock.TextWrapping="Wrap" />
+					<TextBlock
+						FrameworkElement.Margin="0,13,0,0"
+						TextBlock.FontSize="16"
+						TextBlock.Text="{Binding CurrentPFFreeSpace}"
+						TextBlock.Foreground="{Binding CurrentPFFreeSpacesColor}" />
+				</StackPanel>
+			</Grid>
+			<Border
+				FrameworkElement.Height="1"
+				Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+				Opacity="0.5" />
+			<StackPanel
+				FrameworkElement.Margin="15,8">
+				<CheckBox
+					Name="ShowDisks"
+					ContentControl.Content="{DynamicResource PageFileDiagnosticShowDetails}"
+					FrameworkElement.Margin="5,0,0,0"
+					Control.Foreground="#FFFFFFFF"
+					FrameworkElement.HorizontalAlignment="Left"
+					IsChecked="False"
+					FrameworkElement.Style="{DynamicResource TweakOptionToggleStyle}" />
+				<StackPanel
+					FrameworkElement.Height="0"
+					Opacity="0"
+					UIElement.Visibility="Collapsed"
+					UIElement.ClipToBounds="True"
+					FrameworkElement.Margin="5,10,5,0"
+					ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=ShowDisks, Path=IsChecked}">
+					<TextBlock
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.FontSize="14"
+						TextBlock.TextWrapping="Wrap"
+						FrameworkElement.Margin="0,0,0,12"
+						TextBlock.Text="{Binding MemoryDetails}" />
+					<ItemsControl
+						ItemsControl.ItemsSource="{Binding Disks}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Grid
+									FrameworkElement.Margin="0,0,0,10">
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="45" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+									</Grid.ColumnDefinitions>
+									<TextBlock
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="Medium"
+										TextBlock.Text="{Binding Letter}" />
+									<StackPanel
+										Grid.Column="1">
+										<TextBlock
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.FontSize="14"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{Binding Details}" />
+										<TextBlock
+											TextBlock.FontSize="14"
+											TextBlock.TextWrapping="Wrap"
+											TextBlock.Text="{Binding Notice}"
+											TextBlock.Foreground="{Binding NoticeColor}" />
+									</StackPanel>
+								</Grid>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</StackPanel>
+			</StackPanel>
+			<Border
+				FrameworkElement.Height="1"
+				Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+				Opacity="0.5" />
+			<StackPanel
+				FrameworkElement.Margin="20,10,20,20">
+				<TextBlock
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.FontSize="16"
+					TextBlock.TextWrapping="Wrap"
+					TextBlock.Text="{Binding PFRecomendationText}" />
+				<TextBlock
+					TextBlock.FontSize="14"
+					TextBlock.TextWrapping="Wrap"
+					TextBlock.Text="{Binding StatusText}"
+					TextBlock.Foreground="{Binding StatusColor}"
+					Opacity="{Binding StatusOpacity}" />
+				<WrapPanel
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.Margin="0,10,0,0"
+					UIElement.Visibility="{Binding EnableButtonVisibility}">
+					<Button
+						FrameworkElement.Style="{DynamicResource SimpleRoundedBlueButtonStyle}"
+						FrameworkElement.Height="30"
+						FrameworkElement.Margin="10,0,0,0"
+						ButtonBase.Command="{Binding EnableCmd}"
+						UIElement.Visibility="{Binding EnableButtonVisibility}">
+						<StackPanel
+							Orientation="Horizontal"
+							FrameworkElement.Margin="15,0">
+							<mi:MaterialIcon
+								Kind="Cog"
+								FrameworkElement.Width="18"
+								Control.Foreground="#FFFFFFFF" />
+							<TextBlock
+								TextBlock.Text="{DynamicResource PageFileDiagnosticOpenSettings}"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.FontSize="15"
+								FrameworkElement.Margin="5,0,0,0" />
+						</StackPanel>
+					</Button>
+				</WrapPanel>
+			</StackPanel>
+		</StackPanel>
+	</Grid>
+</UserControl>

@@ -1,0 +1,4 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.InternetTest.UserControls.InternetCompare" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<Grid />
+</UserControl>

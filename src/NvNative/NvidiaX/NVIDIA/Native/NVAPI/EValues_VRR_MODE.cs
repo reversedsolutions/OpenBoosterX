@@ -1,0 +1,10 @@
+namespace NvidiaX.NVIDIA.Native.NVAPI;
+
+public enum EValues_VRR_MODE : uint
+{
+	VRR_MODE_DISABLED = 0u,
+	VRR_MODE_FULLSCREEN_ONLY = 1u,
+	VRR_MODE_FULLSCREEN_AND_WINDOWED = 2u,
+	VRR_MODE_NUM_VALUES = 3u,
+	VRR_MODE_DEFAULT = 1u
+}

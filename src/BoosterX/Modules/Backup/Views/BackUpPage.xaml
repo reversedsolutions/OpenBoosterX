@@ -1,0 +1,74 @@
+<Page
+	x:Class="BoosterX.Modules.Backup.Views.BackUpPage" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:BoosterX.Modules.Backup.Views" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	Title="BackUpPage">
+	<Grid
+		FrameworkElement.Width="890"
+		FrameworkElement.Margin="0,20,20,20">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<StackPanel
+			Orientation="Horizontal">
+			<TextBlock
+				FrameworkElement.Margin="10,5,0,0"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="20"
+				TextBlock.FontWeight="SemiBold"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource History}" />
+			<controls:ArticlePathButton
+				ArticlePath="history" />
+			<RadioButton
+				FrameworkElement.Margin="18,0,5,0"
+				FrameworkElement.VerticalAlignment="Center"
+				GroupName="BackUpSource"
+				IsChecked="True"
+				FrameworkElement.Style="{StaticResource AccentOutlineIconRadioButtonStyle}"
+				Checked="OnChecked">
+				<StackPanel
+					FrameworkElement.Margin="10,5"
+					Orientation="Horizontal">
+					<Image
+						FrameworkElement.Width="15"
+						FrameworkElement.Margin="0,0,8,0"
+						Image.Source="{DynamicResource BoosterXWhiteLogoSvg}" />
+					<TextBlock
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="BoosterX" />
+				</StackPanel>
+			</RadioButton>
+			<RadioButton
+				FrameworkElement.Margin="0,0,5,0"
+				FrameworkElement.VerticalAlignment="Center"
+				GroupName="BackUpSource"
+				FrameworkElement.Style="{StaticResource AccentOutlineIconRadioButtonStyle}"
+				Checked="OnChecked_2">
+				<StackPanel
+					FrameworkElement.Margin="10,5"
+					Orientation="Horizontal">
+					<Image
+						FrameworkElement.Width="15"
+						FrameworkElement.Margin="0,0,8,0"
+						Image.Source="{DynamicResource WindowsSvg}" />
+					<TextBlock
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="Windows" />
+				</StackPanel>
+			</RadioButton>
+		</StackPanel>
+		<views:BoosterxhistoryView
+			x:Name="BoosterXView"
+			Grid.Row="1" />
+		<views:WindowshistoryView
+			x:Name="WindowsView"
+			Grid.Row="1"
+			UIElement.Visibility="Collapsed" />
+	</Grid>
+</Page>

@@ -1,0 +1,193 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.UserControls.BigNiceButton" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	RenderTransformOrigin="0.5,0.5"
+	IsEnabledChanged="OnIsEnabledChanged">
+	<Grid
+		UIElement.ClipToBounds="False"
+		MouseMove="OnMouseMove">
+		<Border
+			Name="BackgroundBorder"
+			FrameworkElement.Width="306"
+			FrameworkElement.Height="191"
+			Border.BorderThickness="4"
+			CornerRadius="32"
+			Opacity="0">
+			<Border.BorderBrush>
+				<RadialGradientBrush
+					x:Name="Gradient"
+					Center="0,0"
+					GradientOrigin="0,0"
+					MappingMode="RelativeToBoundingBox"
+					Opacity="1"
+					RadiusX="0.5"
+					SpreadMethod="Pad">
+					<GradientStop
+						Offset="1"
+						Color="#00000000" />
+					<GradientStop
+						Offset="0.329"
+						Color="{x:Static ui:ThemeColors.purpleColorAsColor}" />
+				</RadialGradientBrush>
+			</Border.BorderBrush>
+		</Border>
+		<Button
+			Name="MainButton"
+			UIElement.ClipToBounds="False"
+			ButtonBase.Command="{Binding NavigateTo}">
+			<FrameworkElement.Style>
+				<Style
+					TargetType="{x:Type Button}">
+					<Setter
+						Property="Control.Template">
+						<Setter.Value>
+							<ControlTemplate
+								TargetType="{x:Type Button}">
+								<Border>
+									<Grid
+										Name="MainGrid"
+										FrameworkElement.Width="306"
+										FrameworkElement.Height="191"
+										UIElement.ClipToBounds="False">
+										<Image
+											Name="BluredBack"
+											FrameworkElement.Margin="0,0,0,-50"
+											UIElement.ClipToBounds="False"
+											FrameworkElement.FlowDirection="LeftToRight"
+											Opacity="0"
+											Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/Glow.png"
+											Image.Stretch="Fill" />
+										<Border
+											Name="MainBorder"
+											FrameworkElement.Width="286"
+											FrameworkElement.Height="171"
+											FrameworkElement.HorizontalAlignment="Center"
+											FrameworkElement.VerticalAlignment="Center"
+											CornerRadius="28"
+											FrameworkElement.FlowDirection="LeftToRight"
+											RenderOptions.BitmapScalingMode="Fant"
+											SnapsToDevicePixels="True">
+											<Border.Background>
+												<ImageBrush
+													ImageSource="{Binding Background}" />
+											</Border.Background>
+										</Border>
+										<Border
+											FrameworkElement.HorizontalAlignment="Center"
+											FrameworkElement.VerticalAlignment="Center"
+											Border.BorderBrush="#FFFFFFFF"
+											Border.BorderThickness="2"
+											CornerRadius="26"
+											FrameworkElement.FlowDirection="LeftToRight"
+											Opacity="0.15"
+											RenderOptions.BitmapScalingMode="Fant"
+											SnapsToDevicePixels="True"
+											FrameworkElement.Width="{Binding ElementName=MainBorder, Path=Width}"
+											FrameworkElement.Height="{Binding ElementName=MainBorder, Path=Height}" />
+									</Grid>
+								</Border>
+								<ControlTemplate.Triggers>
+									<EventTrigger
+										RoutedEvent="MouseEnter">
+										<BeginStoryboard>
+											<Storyboard>
+												<DoubleAnimation
+													DesiredFrameRate="24"
+													Storyboard.TargetName="BluredBack"
+													Storyboard.TargetProperty="Opacity"
+													To="0.8"
+													Duration="0:0:0.2" />
+												<DoubleAnimationUsingKeyFrames
+													DesiredFrameRate="24"
+													Storyboard.TargetName="MainBorder"
+													Storyboard.TargetProperty="Width"
+													Duration="0:0:0.2">
+													<LinearDoubleKeyFrame
+														KeyTime="0:0:0.0"
+														Value="286" />
+													<LinearDoubleKeyFrame
+														KeyTime="0:0:0.1"
+														Value="296" />
+													<LinearDoubleKeyFrame
+														KeyTime="0:0:0.2"
+														Value="291" />
+												</DoubleAnimationUsingKeyFrames>
+												<DoubleAnimationUsingKeyFrames
+													DesiredFrameRate="24"
+													Storyboard.TargetName="MainBorder"
+													Storyboard.TargetProperty="Height"
+													Duration="0:0:0.2">
+													<LinearDoubleKeyFrame
+														KeyTime="0:0:0.0"
+														Value="171" />
+													<LinearDoubleKeyFrame
+														KeyTime="0:0:0.1"
+														Value="181" />
+													<LinearDoubleKeyFrame
+														KeyTime="0:0:0.2"
+														Value="176" />
+												</DoubleAnimationUsingKeyFrames>
+											</Storyboard>
+										</BeginStoryboard>
+									</EventTrigger>
+									<EventTrigger
+										RoutedEvent="MouseLeave">
+										<BeginStoryboard>
+											<Storyboard>
+												<DoubleAnimation
+													DesiredFrameRate="24"
+													Storyboard.TargetName="BluredBack"
+													Storyboard.TargetProperty="Opacity"
+													To="0"
+													Duration="0:0:0.2" />
+												<DoubleAnimation
+													DesiredFrameRate="24"
+													Storyboard.TargetName="MainBorder"
+													Storyboard.TargetProperty="Width"
+													To="286"
+													Duration="0:0:0.2" />
+												<DoubleAnimation
+													DesiredFrameRate="24"
+													Storyboard.TargetName="MainBorder"
+													Storyboard.TargetProperty="Height"
+													To="171"
+													Duration="0:0:0.2" />
+											</Storyboard>
+										</BeginStoryboard>
+									</EventTrigger>
+								</ControlTemplate.Triggers>
+							</ControlTemplate>
+						</Setter.Value>
+					</Setter>
+				</Style>
+			</FrameworkElement.Style>
+		</Button>
+		<FrameworkElement.Triggers>
+			<EventTrigger
+				RoutedEvent="MouseEnter">
+				<BeginStoryboard>
+					<Storyboard>
+						<DoubleAnimation
+							DesiredFrameRate="24"
+							Storyboard.TargetName="BackgroundBorder"
+							Storyboard.TargetProperty="Opacity"
+							To="0.8"
+							Duration="0:0:0.2" />
+					</Storyboard>
+				</BeginStoryboard>
+			</EventTrigger>
+			<EventTrigger
+				RoutedEvent="MouseLeave">
+				<BeginStoryboard>
+					<Storyboard>
+						<DoubleAnimation
+							DesiredFrameRate="24"
+							Storyboard.TargetName="BackgroundBorder"
+							Storyboard.TargetProperty="Opacity"
+							To="0"
+							Duration="0:0:0.2" />
+					</Storyboard>
+				</BeginStoryboard>
+			</EventTrigger>
+		</FrameworkElement.Triggers>
+	</Grid>
+</UserControl>

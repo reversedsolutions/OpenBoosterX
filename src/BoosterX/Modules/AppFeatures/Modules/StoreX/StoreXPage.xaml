@@ -1,0 +1,454 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.StoreX.StoreXPage" xmlns:usercontrols="clr-namespace:BoosterX.Modules.AppFeatures.Modules.StoreX.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="StoreXPage">
+	<Grid
+		FrameworkElement.Margin="0,20,20,20">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+			<ColumnDefinition
+				ColumnDefinition.Width="300" />
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<StackPanel
+			Grid.Row="0"
+			Grid.Column="0"
+			Grid.ColumnSpan="2"
+			FrameworkElement.VerticalAlignment="Center"
+			Orientation="Horizontal">
+			<Button
+				FrameworkElement.Width="30"
+				FrameworkElement.Height="30"
+				FrameworkElement.Margin="5,0,0,0"
+				FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+				ToolTip="{DynamicResource Back}"
+				ToolTipService.BetweenShowDelay="50"
+				ToolTipService.InitialShowDelay="50"
+				ButtonBase.Command="{Binding GoBackCommand}">
+				<mi:MaterialIcon
+					FrameworkElement.Width="25"
+					FrameworkElement.Height="25"
+					Control.Foreground="#FFFFFFFF"
+					Kind="ArrowLeft"
+					RenderOptions.BitmapScalingMode="Fant" />
+			</Button>
+			<TextBlock
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="23"
+				TextBlock.FontWeight="SemiBold"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="StoreX"
+				TextAlignment="Left" />
+			<controls:ArticlePathButton
+				ArticlePath="addons/storex" />
+			<StackPanel>
+				<StackPanel
+					FrameworkElement.VerticalAlignment="Center"
+					Orientation="Horizontal">
+					<Grid
+						FrameworkElement.Margin="24,0,5,0">
+						<Border
+							Border.Background="#FF000000"
+							CornerRadius="20"
+							Opacity="0.6" />
+						<TextBox
+							Name="lll"
+							FrameworkElement.Width="400"
+							FrameworkElement.Height="40"
+							Control.Padding="12,0,0,0"
+							Control.HorizontalContentAlignment="Left"
+							Control.VerticalContentAlignment="Center"
+							Control.Background="#00FFFFFF"
+							CaretBrush="{x:Static ui:ThemeColors.mainColor3}"
+							Control.FontSize="18"
+							Control.FontWeight="Regular"
+							Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+							Control.Template="{StaticResource ComboColoredTextBoxTemplate2}"
+							TextBox.Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+							GotFocus="lll_GotFocus"
+							KeyUp="lll_KeyUp"
+							LostFocus="lll_LostFocus"
+							MouseLeftButtonUp="lll_MouseLeftButtonUp" />
+						<Popup
+							AllowsTransparency="True"
+							Popup.Placement="Bottom"
+							Popup.PopupAnimation="Slide"
+							StaysOpen="False"
+							Popup.IsOpen="{Binding IsSearchSuggestionsOpen, Mode=TwoWay}"
+							PlacementTarget="{Binding ElementName=lll}">
+							<Border
+								FrameworkElement.Width="400"
+								FrameworkElement.MaxHeight="360"
+								FrameworkElement.Margin="0,6,0,0"
+								Border.Background="{x:Static ui:ThemeColors.darkComboColor}"
+								CornerRadius="14">
+								<ListBox
+									Control.Background="#00FFFFFF"
+									Control.BorderThickness="0"
+									ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+									ItemsControl.ItemsSource="{Binding SearchSuggestions}">
+									<ItemsControl.ItemContainerStyle>
+										<Style
+											TargetType="{x:Type ListBoxItem}">
+											<Setter
+												Property="Control.HorizontalContentAlignment"
+												Value="Stretch" />
+											<Setter
+												Property="Control.Padding"
+												Value="0" />
+											<Setter
+												Property="Control.Background"
+												Value="#00FFFFFF" />
+											<Setter
+												Property="UIElement.Focusable"
+												Value="False" />
+											<Setter
+												Property="Control.Template">
+												<Setter.Value>
+													<ControlTemplate
+														TargetType="{x:Type ListBoxItem}">
+														<Grid>
+															<Border
+																Name="Highlight"
+																FrameworkElement.Margin="2"
+																Border.Background="{x:Static ui:ThemeColors.darkComboColor2}"
+																CornerRadius="12"
+																Opacity="0" />
+															<ContentPresenter />
+														</Grid>
+														<ControlTemplate.Triggers>
+															<Trigger
+																Property="UIElement.IsMouseOver"
+																Value="True">
+																<Setter
+																	TargetName="Highlight"
+																	Property="UIElement.Opacity"
+																	Value="0.4" />
+															</Trigger>
+														</ControlTemplate.Triggers>
+													</ControlTemplate>
+												</Setter.Value>
+											</Setter>
+										</Style>
+									</ItemsControl.ItemContainerStyle>
+									<ItemsControl.ItemTemplate>
+										<DataTemplate>
+											<Button
+												FrameworkElement.Margin="2"
+												Control.HorizontalContentAlignment="Stretch"
+												Control.Background="#00FFFFFF"
+												Control.BorderThickness="0"
+												ButtonBase.Command="{Binding DataContext.SelectSuggestionCommand, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}"
+												ButtonBase.CommandParameter="{Binding}">
+												<Control.Template>
+													<ControlTemplate
+														TargetType="{x:Type Button}">
+														<ContentPresenter />
+													</ControlTemplate>
+												</Control.Template>
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition
+															ColumnDefinition.Width="42" />
+														<ColumnDefinition
+															ColumnDefinition.Width="*" />
+													</Grid.ColumnDefinitions>
+													<Border
+														FrameworkElement.Width="34"
+														FrameworkElement.Height="34"
+														Border.Background="#19000000"
+														CornerRadius="12"
+														UIElement.ClipToBounds="True">
+														<Image
+															FrameworkElement.Margin="2"
+															RenderOptions.BitmapScalingMode="Fant"
+															Image.Stretch="Uniform"
+															Image.Source="{Binding IconUrl}" />
+														<UIElement.Clip>
+															<RectangleGeometry
+																Rect="0,0,34,34"
+																RadiusX="12"
+																RadiusY="12" />
+														</UIElement.Clip>
+													</Border>
+													<TextBlock
+														Grid.Column="1"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontSize="15"
+														TextBlock.FontWeight="SemiBold"
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.TextTrimming="CharacterEllipsis"
+														TextBlock.Text="{Binding Name}" />
+												</Grid>
+											</Button>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ListBox>
+							</Border>
+						</Popup>
+					</Grid>
+					<ComboBox
+						FrameworkElement.Width="220"
+						FrameworkElement.Height="40"
+						FrameworkElement.Margin="10,0,0,0"
+						Control.FontSize="16"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						FrameworkElement.Style="{DynamicResource GameComboBoxStyle}"
+						ItemsControl.ItemsSource="{Binding StoreSections}"
+						SelectedItem="{Binding SelectedStoreSection, Mode=TwoWay}" />
+				</StackPanel>
+			</StackPanel>
+		</StackPanel>
+		<Grid
+			Row="0"
+			RowSpan="3"
+			Column="1"
+			FrameworkElement.Margin="0,40,0,0">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto                                " />
+				<RowDefinition
+					RowDefinition.Height="*" />
+			</Grid.RowDefinitions>
+			<Grid
+				Row="1"
+				RowSpan="3"
+				FrameworkElement.Margin="0,16,0,0">
+				<Border
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="50" />
+						<RowDefinition
+							RowDefinition.Height="*" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<TextBlock
+						Grid.Row="0"
+						Grid.Column="0"
+						FrameworkElement.Margin="15"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="18"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource willbeinstalled}"
+						TextAlignment="Left" />
+					<ScrollViewer
+						Grid.Row="1"
+						Grid.Column="0"
+						FrameworkElement.Margin="15,0,15,0"
+						FrameworkElement.VerticalAlignment="Top"
+						Control.VerticalContentAlignment="Top"
+						ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+						ScrollViewer.VerticalScrollBarVisibility="Auto">
+						<StackPanel>
+							<ItemsControl
+								Name="AppXsInstallList"
+								ItemsControl.ItemsSource="{Binding InstallQueue}">
+								<ItemsControl.ItemsPanel>
+									<ItemsPanelTemplate>
+										<StackPanel
+											FrameworkElement.HorizontalAlignment="Left" />
+									</ItemsPanelTemplate>
+								</ItemsControl.ItemsPanel>
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<usercontrols:AppxinstallUc
+											DataContext="{Binding}" />
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+							</ItemsControl>
+							<Grid>
+								<Border
+									Border.Background="{x:Static ui:ThemeColors.darkComboColor}"
+									CornerRadius="20"
+									Opacity="0.6" />
+								<StackPanel
+									FrameworkElement.Margin="15"
+									Orientation="Vertical">
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource ItsEmptyHere}"
+										TextAlignment="Left"
+										TextBlock.TextTrimming="CharacterEllipsis"
+										ToolTipService.BetweenShowDelay="50" />
+									<TextBlock
+										FrameworkElement.HorizontalAlignment="Left"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+										Opacity="0.8"
+										TextBlock.Text="{DynamicResource ChooseAppsToInstall}"
+										TextAlignment="Left"
+										TextBlock.TextWrapping="Wrap" />
+								</StackPanel>
+								<FrameworkElement.Style>
+									<Style
+										TargetType="{x:Type Grid}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=AppXsInstallList, Path=HasItems}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+											</DataTrigger>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding ElementName=AppXsInstallList, Path=HasItems}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Visible" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</Grid>
+						</StackPanel>
+					</ScrollViewer>
+					<StackPanel
+						Grid.Row="2"
+						Grid.Column="0"
+						FrameworkElement.Margin="20,0,20,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Bottom">
+						<Border
+							Grid.Row="1"
+							FrameworkElement.Width="260"
+							FrameworkElement.Margin="0,0,0,14"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Bottom">
+							<StackPanel
+								FrameworkElement.HorizontalAlignment="Left">
+								<TextBlock
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Foreground="{Binding InstallStatusColor}"
+									Opacity="{Binding InstallStatusOpacity}"
+									TextBlock.Text="{Binding InstallStatusText}" />
+								<StackPanel
+									Orientation="Vertical"
+									Opacity="{Binding ProgressOpacity}"
+									UIElement.Visibility="{Binding ProgressVisibility}">
+									<ProgressBar
+										FrameworkElement.Width="260"
+										FrameworkElement.Height="6"
+										FrameworkElement.Margin="0,5,0,0"
+										FrameworkElement.Style="{DynamicResource ThinProgressBarStyle}"
+										Value="{Binding ProgressValue}" />
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFF0F8FF"
+										TextBlock.Text="{Binding ProgressText}" />
+								</StackPanel>
+							</StackPanel>
+						</Border>
+						<Border
+							FrameworkElement.Margin="0,0,0,20"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Bottom">
+							<CheckBox
+								FrameworkElement.Width="200"
+								FrameworkElement.Height="40"
+								ContentControl.Content="{Binding InstallButtonContent}"
+								IsChecked="{Binding InstallButtonIsChecked, Mode=TwoWay}">
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource FilledStateToggleStyle}"
+										TargetType="{x:Type CheckBox}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=AppXsInstallList, Path=HasItems}">
+												<Setter
+													Property="UIElement.IsEnabled"
+													Value="True" />
+											</DataTrigger>
+											<DataTrigger
+												Value="False"
+												Binding="{Binding ElementName=AppXsInstallList, Path=HasItems}">
+												<Setter
+													Property="UIElement.IsEnabled"
+													Value="False" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</CheckBox>
+						</Border>
+					</StackPanel>
+				</Grid>
+			</Grid>
+		</Grid>
+		<TextBlock
+			Grid.Row="1"
+			Grid.Column="0"
+			FrameworkElement.Margin="10,8,10,8"
+			FrameworkElement.HorizontalAlignment="Left"
+			FrameworkElement.VerticalAlignment="Top"
+			TextBlock.FontSize="18"
+			TextBlock.FontWeight="Medium"
+			TextBlock.TextTrimming="CharacterEllipsis"
+			TextBlock.Foreground="{Binding StatusColor}"
+			Opacity="{Binding StatusOpacity}"
+			TextBlock.Text="{Binding StatusText}" />
+		<ItemsControl
+			Name="AppXsList"
+			Grid.Row="2"
+			Grid.Column="0"
+			FrameworkElement.Margin="0,0,10,0"
+			UIElement.ClipToBounds="True"
+			UIElement.IsEnabled="{Binding AppXListIsEnabled}"
+			ItemsControl.ItemsSource="{Binding AppXVMs}">
+			<Control.Template>
+				<ControlTemplate
+					TargetType="{x:Type ItemsControl}">
+					<ScrollViewer
+						ScrollViewer.CanContentScroll="True"
+						ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+						ScrollViewer.VerticalScrollBarVisibility="Auto">
+						<ItemsPresenter />
+					</ScrollViewer>
+				</ControlTemplate>
+			</Control.Template>
+			<ItemsControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<controls:CanHorizontallyScrollVirtualizingPanel />
+				</ItemsPanelTemplate>
+			</ItemsControl.ItemsPanel>
+			<ItemsControl.ItemTemplate>
+				<DataTemplate>
+					<usercontrols:AppxUc
+						DataContext="{Binding}" />
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
+	</Grid>
+</Page>

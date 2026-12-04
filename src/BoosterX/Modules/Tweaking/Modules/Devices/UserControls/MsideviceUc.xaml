@@ -1,0 +1,449 @@
+<UserControl
+	x:Class="BoosterX.Modules.Tweaking.Modules.Devices.UserControls.MsideviceUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="AccentStatusTextStyle"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Style.Triggers>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="True"
+								Binding="{Binding HasChangesMSI}" />
+							<Condition
+								Value="False"
+								Binding="{Binding MsiStatus}" />
+						</MultiDataTrigger.Conditions>
+						<TriggerBase.EnterActions>
+							<BeginStoryboard
+								Name="SB1">
+								<Storyboard
+									Duration="0:0:0.2">
+									<DoubleAnimation
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.1">
+										<DoubleAnimation.EasingFunction>
+											<CircleEase
+												EasingMode="EaseOut" />
+										</DoubleAnimation.EasingFunction>
+									</DoubleAnimation>
+									<DoubleAnimation
+										BeginTime="0:0:0.1"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.1">
+										<DoubleAnimation.EasingFunction>
+											<CircleEase
+												EasingMode="EaseIn" />
+										</DoubleAnimation.EasingFunction>
+									</DoubleAnimation>
+									<ObjectAnimationUsingKeyFrames
+										Storyboard.TargetProperty="Text">
+										<DiscreteObjectKeyFrame
+											KeyTime="0:0:0.1"
+											Value="{StaticResource willbeenabled}" />
+									</ObjectAnimationUsingKeyFrames>
+									<ColorAnimation
+										BeginTime="0:0:0.1"
+										Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.mainColorAsColor}"
+										Duration="0:0:0" />
+								</Storyboard>
+							</BeginStoryboard>
+						</TriggerBase.EnterActions>
+						<TriggerBase.ExitActions>
+							<RemoveStoryboard
+								BeginStoryboardName="SB1" />
+						</TriggerBase.ExitActions>
+					</MultiDataTrigger>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="True"
+								Binding="{Binding HasChangesMSI}" />
+							<Condition
+								Value="True"
+								Binding="{Binding MsiStatus}" />
+						</MultiDataTrigger.Conditions>
+						<TriggerBase.EnterActions>
+							<BeginStoryboard
+								Name="SB2">
+								<Storyboard
+									Duration="0:0:0.2">
+									<DoubleAnimation
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.1">
+										<DoubleAnimation.EasingFunction>
+											<CircleEase
+												EasingMode="EaseOut" />
+										</DoubleAnimation.EasingFunction>
+									</DoubleAnimation>
+									<DoubleAnimation
+										BeginTime="0:0:0.1"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.1">
+										<DoubleAnimation.EasingFunction>
+											<CircleEase
+												EasingMode="EaseIn" />
+										</DoubleAnimation.EasingFunction>
+									</DoubleAnimation>
+									<ObjectAnimationUsingKeyFrames
+										Storyboard.TargetProperty="Text">
+										<DiscreteObjectKeyFrame
+											KeyTime="0:0:0.1"
+											Value="{StaticResource willbedisabled}" />
+									</ObjectAnimationUsingKeyFrames>
+									<ColorAnimation
+										BeginTime="0:0:0.1"
+										Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.redColorAsColor}"
+										Duration="0:0:0" />
+								</Storyboard>
+							</BeginStoryboard>
+						</TriggerBase.EnterActions>
+						<TriggerBase.ExitActions>
+							<RemoveStoryboard
+								BeginStoryboardName="SB2" />
+						</TriggerBase.ExitActions>
+					</MultiDataTrigger>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="False"
+								Binding="{Binding HasChangesMSI}" />
+							<Condition
+								Value="False"
+								Binding="{Binding MsiStatus}" />
+						</MultiDataTrigger.Conditions>
+						<TriggerBase.EnterActions>
+							<BeginStoryboard
+								Name="SB3">
+								<Storyboard
+									Duration="0:0:0.2">
+									<DoubleAnimation
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.1">
+										<DoubleAnimation.EasingFunction>
+											<CircleEase
+												EasingMode="EaseOut" />
+										</DoubleAnimation.EasingFunction>
+									</DoubleAnimation>
+									<DoubleAnimation
+										BeginTime="0:0:0.1"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.1">
+										<DoubleAnimation.EasingFunction>
+											<CircleEase
+												EasingMode="EaseIn" />
+										</DoubleAnimation.EasingFunction>
+									</DoubleAnimation>
+									<ObjectAnimationUsingKeyFrames
+										Storyboard.TargetProperty="Text">
+										<DiscreteObjectKeyFrame
+											KeyTime="0:0:0.1"
+											Value="{StaticResource enabled}" />
+									</ObjectAnimationUsingKeyFrames>
+									<ColorAnimation
+										BeginTime="0:0:0.1"
+										Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.mainColorAsColor}"
+										Duration="0:0:0" />
+								</Storyboard>
+							</BeginStoryboard>
+						</TriggerBase.EnterActions>
+						<TriggerBase.ExitActions>
+							<RemoveStoryboard
+								BeginStoryboardName="SB3" />
+						</TriggerBase.ExitActions>
+					</MultiDataTrigger>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="False"
+								Binding="{Binding HasChangesMSI}" />
+							<Condition
+								Value="True"
+								Binding="{Binding MsiStatus}" />
+						</MultiDataTrigger.Conditions>
+						<TriggerBase.EnterActions>
+							<BeginStoryboard
+								Name="SB4">
+								<Storyboard
+									Duration="0:0:0.2">
+									<DoubleAnimation
+										Storyboard.TargetProperty="Opacity"
+										To="0"
+										Duration="0:0:0.1">
+										<DoubleAnimation.EasingFunction>
+											<CircleEase
+												EasingMode="EaseOut" />
+										</DoubleAnimation.EasingFunction>
+									</DoubleAnimation>
+									<DoubleAnimation
+										BeginTime="0:0:0.1"
+										Storyboard.TargetProperty="Opacity"
+										To="1"
+										Duration="0:0:0.1">
+										<DoubleAnimation.EasingFunction>
+											<CircleEase
+												EasingMode="EaseIn" />
+										</DoubleAnimation.EasingFunction>
+									</DoubleAnimation>
+									<ObjectAnimationUsingKeyFrames
+										Storyboard.TargetProperty="Text">
+										<DiscreteObjectKeyFrame
+											KeyTime="0:0:0.1"
+											Value="{StaticResource disabled}" />
+									</ObjectAnimationUsingKeyFrames>
+									<ColorAnimation
+										BeginTime="0:0:0.1"
+										Storyboard.TargetProperty="(TextBlock.Foreground).(SolidColorBrush.Color)"
+										To="{x:Static ui:ThemeColors.redColorAsColor}"
+										Duration="0:0:0" />
+								</Storyboard>
+							</BeginStoryboard>
+						</TriggerBase.EnterActions>
+						<TriggerBase.ExitActions>
+							<RemoveStoryboard
+								BeginStoryboardName="SB4" />
+						</TriggerBase.ExitActions>
+					</MultiDataTrigger>
+				</Style.Triggers>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		FrameworkElement.Margin="0,0,0,5">
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<StackPanel
+			FrameworkElement.Margin="15">
+			<Grid
+				FrameworkElement.VerticalAlignment="Center">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+				</Grid.ColumnDefinitions>
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+				</Grid.RowDefinitions>
+				<StackPanel
+					Grid.Row="0"
+					Grid.Column="0"
+					Orientation="Horizontal">
+					<Image
+						FrameworkElement.Width="23"
+						FrameworkElement.Height="23"
+						FrameworkElement.Margin="0,0,5,0"
+						RenderOptions.BitmapScalingMode="Fant"
+						Image.Source="{Binding Icon}" />
+					<CheckBox
+						Name="NameCheckBox"
+						Control.Foreground="#FFFFFFFF"
+						FrameworkElement.Style="{DynamicResource TweakOptionToggleStyle}"
+						ContentControl.Content="{Binding Name}" />
+				</StackPanel>
+				<TextBlock
+					Grid.Row="0"
+					Grid.Column="1"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="14"
+					TextBlock.FontWeight="Medium"
+					FrameworkElement.Style="{StaticResource AccentStatusTextStyle}"
+					TextAlignment="Right" />
+				<CheckBox
+					Name="DefaultCheckBox"
+					Grid.Row="0"
+					Grid.Column="2"
+					FrameworkElement.Margin="10,0,0,0"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center"
+					IsChecked="{Binding IsMsiEnabled, Mode=TwoWay}"
+					FrameworkElement.Style="{Binding MsiCheckBoxStyle}" />
+				<Grid
+					Row="1"
+					Column="0"
+					ColumnSpan="3"
+					FrameworkElement.Margin="0,10,0,0"
+					Opacity="0"
+					UIElement.Visibility="Collapsed">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+					</Grid.RowDefinitions>
+					<TextBlock
+						Grid.Row="0"
+						TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Regular"
+						TextBlock.Foreground="#FFDDDDDD"
+						TextBlock.TextWrapping="Wrap"
+						TextBlock.Text="{Binding DescriptionText}" />
+					<StackPanel
+						Grid.Row="1"
+						Grid.Column="0"
+						FrameworkElement.Margin="0,10,0,0"
+						Orientation="Vertical">
+						<Grid
+							FrameworkElement.Margin="0,0,0,6">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="200" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								Grid.Column="0"
+								FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}">
+								<Run
+									Run.Text="ID:" />
+							</TextBlock>
+							<TextBlock
+								Grid.Column="1"
+								FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding Id}" />
+						</Grid>
+						<Grid
+							FrameworkElement.Margin="0,0,0,6">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="200" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								Grid.Column="0"
+								FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}">
+								<Run
+									Run.Text="{DynamicResource Name}" />
+								<Run
+									Run.Text=":" />
+							</TextBlock>
+							<TextBlock
+								Grid.Column="1"
+								FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding Name}" />
+						</Grid>
+						<Grid
+							FrameworkElement.Margin="0,0,0,6">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="200" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								Grid.Column="0"
+								FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}">
+								<Run
+									Run.Text="{DynamicResource Driver}" />
+								<Run
+									Run.Text=":" />
+							</TextBlock>
+							<TextBlock
+								Grid.Column="1"
+								FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding DriverName}" />
+						</Grid>
+						<Grid
+							FrameworkElement.Margin="0,0,0,6">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="200" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								Grid.Column="0"
+								FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}">
+								<Run
+									Run.Text="{DynamicResource Manufacturer}" />
+								<Run
+									Run.Text=":" />
+							</TextBlock>
+							<TextBlock
+								Grid.Column="1"
+								FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding Manufacturer}" />
+						</Grid>
+						<Grid
+							FrameworkElement.Margin="0,0,0,6">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="200" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								Grid.Column="0"
+								FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}">
+								<Run
+									Run.Text="{DynamicResource Status}" />
+								<Run
+									Run.Text=":" />
+							</TextBlock>
+							<TextBlock
+								Grid.Column="1"
+								FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding Status}" />
+						</Grid>
+					</StackPanel>
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type Grid}">
+							<Setter
+								Property="UIElement.ClipToBounds"
+								Value="True" />
+							<Setter
+								Property="FrameworkElement.Height"
+								Value="0" />
+							<Setter
+								Property="UIElement.Opacity"
+								Value="0" />
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Setter
+								Property="ui:CurrentAnimationHelper.IsExpanded"
+								Value="False" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+									<Setter
+										Property="ui:CurrentAnimationHelper.IsExpanded"
+										Value="True" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+				</Grid>
+			</Grid>
+		</StackPanel>
+	</Grid>
+</UserControl>

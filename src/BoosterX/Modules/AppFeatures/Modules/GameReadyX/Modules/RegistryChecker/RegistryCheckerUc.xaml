@@ -1,0 +1,140 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.GameReadyX.Modules.RegistryChecker.RegistryCheckerUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid>
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="Auto" />
+				<RowDefinition
+					RowDefinition.Height="1" />
+				<RowDefinition
+					RowDefinition.Height="Auto" />
+			</Grid.RowDefinitions>
+			<Grid
+				Row="0"
+				FrameworkElement.Margin="15">
+				<TextBlock
+					FrameworkElement.Margin="5,0,0,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="18"
+					TextBlock.FontWeight="SemiBold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource GameReadyXRegistryTitle}" />
+				<StackPanel
+					FrameworkElement.HorizontalAlignment="Right"
+					Orientation="Horizontal"
+					UIElement.Visibility="{Binding AttentionVisibility}">
+					<TextBlock
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+						TextBlock.Text="{DynamicResource AttentionNeeded}" />
+					<mi:MaterialIcon
+						FrameworkElement.Width="23"
+						FrameworkElement.Height="23"
+						FrameworkElement.Margin="10,0,0,0"
+						Control.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+						Kind="AlertCircleOutline" />
+				</StackPanel>
+				<StackPanel
+					FrameworkElement.HorizontalAlignment="Right"
+					Orientation="Horizontal"
+					UIElement.Visibility="{Binding AllGoodVisibility}">
+					<TextBlock
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="{x:Static ui:ThemeColors.greenColor2}"
+						TextBlock.Text="{DynamicResource AllGood}" />
+					<mi:MaterialIcon
+						FrameworkElement.Width="23"
+						FrameworkElement.Height="23"
+						FrameworkElement.Margin="10,0,0,0"
+						Control.Foreground="{x:Static ui:ThemeColors.greenColor2}"
+						Kind="ThumbsUp" />
+				</StackPanel>
+			</Grid>
+			<Border
+				Grid.Row="1"
+				Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+				Opacity="0.5" />
+			<ItemsControl
+				Grid.Row="2"
+				ItemsControl.ItemsSource="{Binding Recommendations}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="Auto" />
+							</Grid.ColumnDefinitions>
+							<CheckBox
+								Name="NameCheckBox"
+								FrameworkElement.Margin="15"
+								Control.Foreground="#FFFFFFFF"
+								FrameworkElement.Style="{StaticResource BoldTweakOptionToggleStyle}"
+								ContentControl.Content="{Binding Title}" />
+							<StackPanel
+								Grid.Column="1"
+								FrameworkElement.Margin="15"
+								Orientation="Horizontal">
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="15"
+									TextBlock.Foreground="{Binding StatusColor}"
+									TextBlock.Text="{Binding StatusText}" />
+								<mi:MaterialIcon
+									FrameworkElement.Width="20"
+									FrameworkElement.Height="20"
+									FrameworkElement.Margin="8,0,0,0"
+									Control.Foreground="{Binding StatusColor}"
+									Kind="{Binding StatusIcon}" />
+								<Button
+									FrameworkElement.Height="28"
+									FrameworkElement.Margin="12,0,0,0"
+									FrameworkElement.Style="{DynamicResource SimpleRoundedBlueButtonStyle}"
+									ButtonBase.Command="{Binding FixCommand}"
+									UIElement.Visibility="{Binding ActionVisibility}">
+									<TextBlock
+										FrameworkElement.Margin="12,2,12,2"
+										TextBlock.FontSize="15"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{Binding ActionText}" />
+								</Button>
+							</StackPanel>
+							<StackPanel
+								Grid.Row="1"
+								Grid.ColumnSpan="2"
+								FrameworkElement.Height="0"
+								FrameworkElement.Margin="20,0,20,20"
+								UIElement.ClipToBounds="True"
+								Opacity="0"
+								UIElement.Visibility="Collapsed"
+								ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+								<TextBlock
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFDDDDDD"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Text="{Binding Description}" />
+							</StackPanel>
+						</Grid>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</Grid>
+	</Grid>
+</UserControl>

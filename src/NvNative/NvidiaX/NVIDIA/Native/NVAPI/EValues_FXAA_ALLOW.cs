@@ -1,0 +1,9 @@
+namespace NvidiaX.NVIDIA.Native.NVAPI;
+
+public enum EValues_FXAA_ALLOW : uint
+{
+	FXAA_ALLOW_DISALLOWED = 0u,
+	FXAA_ALLOW_ALLOWED = 1u,
+	FXAA_ALLOW_NUM_VALUES = 2u,
+	FXAA_ALLOW_DEFAULT = 1u
+}

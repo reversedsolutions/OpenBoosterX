@@ -1,0 +1,503 @@
+<Page
+	x:Class="BoosterX.Modules.Tweax.TweaxPage" xmlns:usercontrols="clr-namespace:BoosterX.Modules.Tweax.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	x:Name="TweaXRoot"
+	Title="TweaX"
+	Hyperlink.Click="TweaXRoot_Click"
+	Hyperlink.RequestNavigate="TweaXRoot_RequestNavigate">
+	<Grid
+		FrameworkElement.Margin="0,20,0,20">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="250" />
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<Grid
+			Column="0"
+			FrameworkElement.Width="250"
+			FrameworkElement.MaxWidth="250">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<Grid
+				FrameworkElement.Margin="10">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="*" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+				</Grid.RowDefinitions>
+				<Button
+					Name="NewChatButton"
+					Grid.Row="0"
+					FrameworkElement.Height="40"
+					FrameworkElement.Style="{DynamicResource DarkGrayApplyButtonStyle}"
+					Click="NewChatButton_Click">
+					<TextBlock
+						FrameworkElement.Margin="20,0,20,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource TweaXNewChat}"
+						TextAlignment="Left" />
+				</Button>
+				<ScrollViewer
+					Grid.Row="1"
+					FrameworkElement.Margin="0,10,0,0"
+					ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+					ScrollViewer.VerticalScrollBarVisibility="Auto">
+					<StackPanel
+						Orientation="Vertical">
+						<ItemsControl
+							FrameworkElement.Margin="0,10,0,0"
+							ItemsControl.ItemsSource="{Binding ChatHistoryItems, ElementName=TweaXRoot}">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate>
+									<CheckBox
+										FrameworkElement.Margin="2"
+										FrameworkElement.Style="{DynamicResource VioletTweakingIconToggleStyle}"
+										IsChecked="{Binding IsSelected, Mode=TwoWay}"
+										Checked="OnChecked"
+										Unchecked="OnUnchecked">
+										<Grid
+											FrameworkElement.Margin="10,10,10,10"
+											FrameworkElement.HorizontalAlignment="Stretch">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="auto" />
+											</Grid.ColumnDefinitions>
+											<Grid.RowDefinitions>
+												<RowDefinition
+													RowDefinition.Height="*" />
+												<RowDefinition
+													RowDefinition.Height="auto" />
+											</Grid.RowDefinitions>
+											<TextBlock
+												Grid.Row="0"
+												Grid.Column="0"
+												FrameworkElement.HorizontalAlignment="Left"
+												TextBlock.FontSize="16"
+												TextBlock.FontWeight="Medium"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextAlignment="Left"
+												TextBlock.TextTrimming="CharacterEllipsis"
+												TextBlock.Text="{Binding Title}" />
+											<TextBlock
+												Grid.Row="1"
+												Grid.Column="0"
+												FrameworkElement.Margin="0,4,0,0"
+												FrameworkElement.HorizontalAlignment="Left"
+												TextBlock.FontSize="16"
+												TextBlock.FontWeight="Regular"
+												TextAlignment="Left"
+												TextBlock.Text="{Binding Date}">
+												<FrameworkElement.Style>
+													<Style
+														TargetType="{x:Type TextBlock}">
+														<Style.Triggers>
+															<DataTrigger
+																Value="True"
+																Binding="{Binding IsSelected}">
+																<Setter
+																	Property="TextBlock.Foreground"
+																	Value="#FFFFFFFF" />
+																<Setter
+																	Property="UIElement.Opacity"
+																	Value="1" />
+															</DataTrigger>
+															<DataTrigger
+																Value="False"
+																Binding="{Binding IsSelected}">
+																<Setter
+																	Property="TextBlock.Foreground"
+																	Value="{x:Static ui:ThemeColors.mainColor3}" />
+																<Setter
+																	Property="UIElement.Opacity"
+																	Value="0.5" />
+															</DataTrigger>
+														</Style.Triggers>
+													</Style>
+												</FrameworkElement.Style>
+											</TextBlock>
+											<Button
+												Grid.Row="0"
+												Grid.RowSpan="2"
+												Grid.Column="1"
+												FrameworkElement.Width="24"
+												FrameworkElement.Height="24"
+												FrameworkElement.Margin="6,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												FrameworkElement.Style="{DynamicResource TrashButton}"
+												ToolTip="Delete"
+												Click="OnClick">
+												<mi:MaterialIcon
+													FrameworkElement.Height="20"
+													FrameworkElement.Margin="2,4,2,4"
+													FrameworkElement.HorizontalAlignment="Center"
+													FrameworkElement.VerticalAlignment="Center"
+													Control.Foreground="#FFFFFFFF"
+													Kind="TrashCanOutline" />
+											</Button>
+										</Grid>
+									</CheckBox>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</StackPanel>
+				</ScrollViewer>
+				<TextBlock
+					Grid.Row="2"
+					FrameworkElement.Margin="0,5,0,0"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="12"
+					TextBlock.FontWeight="Regular"
+					TextBlock.Foreground="#FFFFFFFF"
+					Opacity="0.6"
+					TextBlock.Text="{DynamicResource ChatSavedLocally}"
+					TextAlignment="Center"
+					TextBlock.TextWrapping="Wrap" />
+			</Grid>
+		</Grid>
+		<Grid
+			Column="2"
+			FrameworkElement.MaxWidth="890"
+			FrameworkElement.Margin="20,0,20,0">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+			</Grid.RowDefinitions>
+			<StackPanel
+				Grid.Row="0"
+				FrameworkElement.Margin="0,0,0,10"
+				Orientation="Horizontal">
+				<TextBlock
+					FrameworkElement.Margin="10,0,0,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="20"
+					TextBlock.FontWeight="SemiBold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource AiAssistant2}"
+					TextAlignment="Left" />
+				<Button
+					Name="OpenInNewWindowButton"
+					FrameworkElement.Height="20"
+					FrameworkElement.Margin="10,0,0,0"
+					RenderOptions.BitmapScalingMode="Fant"
+					FrameworkElement.Style="{DynamicResource VioletTextButtonStyle}"
+					ToolTip="{DynamicResource OpenInNewWindow}"
+					ToolTipService.BetweenShowDelay="50"
+					Click="OpenInNewWindowButton_Click">
+					<StackPanel
+						Orientation="Horizontal">
+						<Image
+							RenderOptions.BitmapScalingMode="Fant"
+							Image.Source="{DynamicResource OpenNewSvg}" />
+					</StackPanel>
+				</Button>
+				<controls:ArticlePathButton
+					ArticlePath="tweax" />
+				<TextBlock
+					FrameworkElement.Margin="10,0,0,0"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="12"
+					TextBlock.FontWeight="Regular"
+					TextBlock.Foreground="#FFFFFFFF"
+					Opacity="0.6"
+					TextBlock.Text="{DynamicResource AICanMistake}"
+					TextAlignment="Left" />
+			</StackPanel>
+			<Grid
+				Row="1">
+				<ScrollViewer
+					Name="ScrollViewerMain"
+					FrameworkElement.VerticalAlignment="Bottom"
+					Control.VerticalContentAlignment="Bottom">
+					<ItemsControl
+						Name="ChatItems">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<usercontrols:ChatUc
+									DataContext="{Binding}" />
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<StackPanel
+									FrameworkElement.HorizontalAlignment="Stretch" />
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+					</ItemsControl>
+				</ScrollViewer>
+			</Grid>
+			<Grid
+				Row="2"
+				FrameworkElement.Margin="0,5,0,0">
+				<WrapPanel
+					Orientation="Horizontal">
+					<ComboBox
+						Name="ModeCB"
+						FrameworkElement.Height="30"
+						FrameworkElement.FlowDirection="LeftToRight"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						FrameworkElement.Style="{DynamicResource AiComboBoxStyle}"
+						SelectionChanged="ModeCB_SelectionChanged">
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource Helper}">
+							<ContentControl.ContentTemplate>
+								<DataTemplate>
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{Binding}" />
+								</DataTemplate>
+							</ContentControl.ContentTemplate>
+						</ComboBoxItem>
+						<ComboBoxItem
+							ContentControl.Content="{DynamicResource Generation}">
+							<ContentControl.ContentTemplate>
+								<DataTemplate>
+									<StackPanel
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="16"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{Binding}" />
+										<Image
+											FrameworkElement.Height="20"
+											FrameworkElement.Margin="5,0,0,0"
+											Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/ProLabel.png" />
+									</StackPanel>
+								</DataTemplate>
+							</ContentControl.ContentTemplate>
+						</ComboBoxItem>
+					</ComboBox>
+					<ComboBox
+						Name="ModelCB"
+						FrameworkElement.Height="30"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.FlowDirection="LeftToRight"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						FrameworkElement.Style="{DynamicResource AiComboBoxStyle}"
+						SelectionChanged="ModelCB_SelectionChanged">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<StackPanel
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.Margin="0,0,5,0"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FF808080"
+										TextBlock.Text="{DynamicResource TweaXModelDisabled}">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type TextBlock}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+												<Style.Triggers>
+													<DataTrigger
+														Value="False"
+														Binding="{Binding Enabled}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Visible" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</TextBlock>
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.TextTrimming="CharacterEllipsis"
+										TextBlock.Text="{Binding DisplayName}" />
+									<Image
+										FrameworkElement.Height="20"
+										FrameworkElement.Margin="5,0,0,0"
+										Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/ProLabel.png">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type Image}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+												<Style.Triggers>
+													<DataTrigger
+														Value="True"
+														Binding="{Binding RequiresPro}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Visible" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</Image>
+								</StackPanel>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ComboBox>
+					<ComboBox
+						Name="ReasoningCB"
+						FrameworkElement.Height="30"
+						FrameworkElement.Margin="10,0,0,0"
+						AutomationProperties.Name="{DynamicResource TweaXThinkingLabel}"
+						FrameworkElement.FlowDirection="LeftToRight"
+						ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+						SelectedValuePath="Id"
+						FrameworkElement.Style="{DynamicResource AiComboBoxStyle}"
+						ToolTip="{DynamicResource TweaXThinkingHint}"
+						UIElement.Visibility="Collapsed"
+						SelectionChanged="ReasoningCB_SelectionChanged">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<StackPanel
+									Orientation="Horizontal">
+									<mi:MaterialIcon
+										FrameworkElement.Width="18"
+										FrameworkElement.Height="18"
+										FrameworkElement.Margin="0,0,7,0"
+										FrameworkElement.VerticalAlignment="Center"
+										Control.Foreground="#FFFFFFFF"
+										Kind="Brain" />
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{Binding DisplayName}" />
+								</StackPanel>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ComboBox>
+				</WrapPanel>
+			</Grid>
+			<Grid
+				Row="3"
+				FrameworkElement.Margin="0,5,0,0"
+				AllowDrop="True"
+				Drop="OnDrop">
+				<Border
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6">
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+						</Grid.ColumnDefinitions>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="auto" />
+							<RowDefinition
+								RowDefinition.Height="auto" />
+						</Grid.RowDefinitions>
+						<Button
+							Name="ImageButton"
+							Click="ImageButton_Click">
+							<FrameworkElement.Style>
+								<Style
+									BasedOn="{StaticResource InvisibleButton}"
+									TargetType="{x:Type Button}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="False"
+											Binding="{Binding SelectedItem.SupportsImages, ElementName=ModelCB}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Collapsed" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+							<mi:MaterialIcon
+								FrameworkElement.Margin="16,0,0,0"
+								Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								Kind="Image" />
+						</Button>
+						<TextBox
+							Name="lll"
+							Grid.Column="1"
+							FrameworkElement.Margin="10,13,10,13"
+							Control.VerticalContentAlignment="Center"
+							AcceptsReturn="False"
+							AcceptsTab="True"
+							AllowDrop="True"
+							Control.Background="#00FFFFFF"
+							CaretBrush="{x:Static ui:ThemeColors.mainColor3}"
+							Control.FontSize="18"
+							Control.FontWeight="Regular"
+							Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+							Control.Template="{StaticResource TextBoxTranparentControlTemplate}"
+							TextBox.Text="{DynamicResource AskSomething}"
+							TextWrapping="Wrap"
+							Drop="OnDrop"
+							GotFocus="lll_GotFocus"
+							LostFocus="lll_LostFocus"
+							MouseLeftButtonUp="lll_MouseLeftButtonUp"
+							PreviewKeyDown="lll_PreviewKeyDown" />
+						<Button
+							Name="SendButton"
+							Grid.Column="2"
+							FrameworkElement.Width="20"
+							FrameworkElement.Margin="10"
+							FrameworkElement.HorizontalAlignment="Right"
+							FrameworkElement.VerticalAlignment="Center"
+							Control.BorderThickness="3"
+							FrameworkElement.Style="{DynamicResource VioletTextButtonStyle}"
+							Click="SendButton_Click">
+							<Image
+								Image.Source="{StaticResource SamaletSvg}" />
+						</Button>
+						<Grid
+							Name="TempImageGrid"
+							Row="1"
+							Column="0"
+							ColumnSpan="3"
+							FrameworkElement.MaxWidth="320"
+							FrameworkElement.MaxHeight="180"
+							FrameworkElement.Margin="18,0,10,13"
+							FrameworkElement.HorizontalAlignment="Left"
+							UIElement.Visibility="Collapsed">
+							<Image
+								Name="TempImage"
+								Image.Stretch="Uniform" />
+							<Button
+								Name="TempImageClearButton"
+								FrameworkElement.HorizontalAlignment="Right"
+								FrameworkElement.VerticalAlignment="Top"
+								FrameworkElement.Style="{DynamicResource InvisibleButton}"
+								Click="TempImageClearButton_Click">
+								<mi:MaterialIcon
+									FrameworkElement.Width="16"
+									FrameworkElement.Height="16"
+									Control.Foreground="{x:Static ui:ThemeColors.redColor}"
+									Kind="CloseCircle" />
+							</Button>
+						</Grid>
+					</Grid>
+				</Border>
+			</Grid>
+		</Grid>
+	</Grid>
+</Page>

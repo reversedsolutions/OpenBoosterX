@@ -1,0 +1,1739 @@
+[
+  {
+    "Id": "b62013ab-f82b-5f90-95c7-55d434cb94a5",
+    "Name": "TaskFlighting",
+    "IconPath": "AbTesting",
+    "Description": "TaskFlightingDesc",
+    "Category": "TASKS_PRIVACY_TELEMETRY",
+    "Level": 5,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Flighting\\OneSettings\\RefreshCache",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Flighting\\FeatureConfig\\BootstrapUsageDataReporting",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataFlushing",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Flighting\\FeatureConfig\\ReconcileFeatures",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataReporting",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataReceiver",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "e7cc73a0-c41e-5def-af1a-4ec148705998",
+    "Name": "TaskAnalize",
+    "IconPath": "Update",
+    "Description": "TaskAnalizeDesc",
+    "Category": "TASKS_SYSTEM_DIAGNOSTICS",
+    "Level": 5,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\RAC\\RacTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\AppListBackup\\Backup",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Mobile Broadband Accounts\\MNO Metadata Parser",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "0a9f4eb5-7f07-59af-a276-91e7d7f54ad7",
+    "Name": "TaskDiagonsis",
+    "IconPath": "Wrench",
+    "Description": "TaskDiagonsisDesc",
+    "Category": "TASKS_SYSTEM_DIAGNOSTICS",
+    "Level": 5,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Chkdsk\\ProactiveScan",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Diagnosis\\RecommendedTroubleshootingScanner",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Diagnosis\\Scheduled",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticResolver",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\DiskFootprint\\Diagnostics",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\DiskFootprint\\StorageSense",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\MemoryDiagnostic\\RunFullMemoryDiagnostic",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\MemoryDiagnostic\\ProcessMemoryDiagnosticEvents",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\BrokerInfrastructure\\BgTaskRegistrationMaintenanceTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Server Manager\\ServerManager",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\ApplicationData\\appuriverifierdaily",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\ApplicationData\\appuriverifierinstall",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\WindowsColorSystem\\Calibration Loader",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "16991cbf-acf3-52ad-972f-b737b641ce6a",
+    "Name": "TaskProxy",
+    "IconPath": "ArrowDecision",
+    "Description": "TaskProxyDesc",
+    "Category": "TASKS_SYSTEM_DIAGNOSTICS",
+    "Level": 2,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Autochk\\Proxy",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "e3a49ee1-199f-5918-a2e6-568ff5a436eb",
+    "Name": "TaskLanguage",
+    "IconPath": "Translate",
+    "Description": "TaskLanguageDesc",
+    "Category": "TASKS_MICROSOFT_ECOSYSTEM",
+    "Level": 2,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\International\\Synchronize Language Settings",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\LanguageComponentsInstaller\\Installation",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\LanguageComponentsInstaller\\ReconcileLanguageResources",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\LanguageComponentsInstaller\\Uninstallation",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\MUI\\LPRemove",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "50a1f375-634a-568b-a13b-734827d3318e",
+    "Name": "TaskWinSAT",
+    "IconPath": "Poll",
+    "Description": "TaskWinSATDesc",
+    "Category": "TASKS_SYSTEM_DIAGNOSTICS",
+    "Level": 2,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Maintenance\\WinSAT",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "c3140436-232c-5b50-8485-78c3c5663911",
+    "Name": "TaskMaps",
+    "IconPath": "Map",
+    "Description": "TaskMapsDesc",
+    "Category": "TASKS_PRIVACY_TELEMETRY",
+    "Level": 2,
+    "RamUsageSources": {
+      "Services": [
+        "MapsBroker"
+      ],
+      "Processes": []
+    },
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Maps\\MapsToastTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Maps\\MapsUpdateTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Location\\Notifications",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Location\\WindowsActionDialog",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "6eacbf9e-b603-53d7-8106-51799b67e230",
+    "Name": "TaskRC",
+    "IconPath": "AccountHardHatOutline",
+    "Description": "TaskRCDesc",
+    "Category": "TASKS_NETWORK_ENTERPRISE",
+    "Level": 2,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\RemoteAssistance\\RemoteAssistanceTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "4bf75827-8768-5153-9164-feb0d39bf80c",
+    "Name": "TaskMicAccSync",
+    "IconPath": "Microsoft",
+    "Description": "TaskMicAccSyncDesc",
+    "Category": "TASKS_MICROSOFT_ECOSYSTEM",
+    "Level": 3,
+    "Arguments": [
+      "PRO",
+      "TRUSTED",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\SettingSync\\BackgroundUploadTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\SettingSync\\BackupTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\SettingSync\\NetworkStateChangeTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "4df95922-cb2f-53ce-9a2e-3d852f8f28e7",
+    "Name": "TaskClean",
+    "IconPath": "TrashCanOutline",
+    "Description": "TaskCleanDesc",
+    "Category": "TASKS_SYSTEM_MAINTENANCE",
+    "Level": 2,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\ApplicationData\\CleanupTemporaryState",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\ApplicationData\\DsSvcCleanup",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\DiskCleanup\\SilentCleanup",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\RetailDemo\\CleanupOfflineContent",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Setup\\SetupCleanupTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Server Manager\\CleanupOldPerfLogs",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Servicing\\StartComponentCleanup",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Wininet\\CacheTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "3b61f7fa-cf41-5030-a584-36821879a360",
+    "Name": "TaskStore",
+    "IconPath": "StorefrontOutline",
+    "Description": "TaskStoreDesc",
+    "Category": "TASKS_MICROSOFT_ECOSYSTEM",
+    "Level": 2,
+    "RamUsageSources": {
+      "Services": [
+        "InstallService",
+        "ClipSVC",
+        "AppXSvc",
+        "AppReadiness",
+        "PushToInstall"
+      ],
+      "Processes": [
+        "WinStore.App",
+        "StoreExperienceHost"
+      ]
+    },
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\WS\\License Validation",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\WS\\WSRefreshBannedAppsListTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\PushToInstall\\Registration",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\PushToInstall\\LoginCheck",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "143e52e5-19cc-5b99-b6eb-451a112e8bb6",
+    "Name": "TaskXBOX",
+    "IconPath": "MicrosoftXbox",
+    "Description": "TaskXBOXDesc",
+    "Category": "TASKS_MICROSOFT_ECOSYSTEM",
+    "Level": 2,
+    "RamUsageSources": {
+      "Services": [
+        "XblAuthManager",
+        "XblGameSave",
+        "XboxGipSvc",
+        "XboxNetApiSvc"
+      ],
+      "Processes": [
+        "GameBar",
+        "GameBarFTServer",
+        "GameBarPresenceWriter",
+        "XboxGameBarWidgets",
+        "XboxPcApp"
+      ]
+    },
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF",
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\XblGameSave\\XblGameSaveTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\XblGameSave\\XblGameSaveTaskLogon",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "c1c3ce67-9465-5c8e-8c50-ede7a258b54a",
+    "Name": "TaskLocalNetwork",
+    "IconPath": "Lan",
+    "Description": "TaskLocalNetworkDesc",
+    "Category": "TASKS_NETWORK_ENTERPRISE",
+    "Level": 2,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Active Directory Rights Management Services Client\\AD RMS Rights Policy Template Management (Automated)",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Active Directory Rights Management Services Client\\AD RMS Rights Policy Template Management (Manual)",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\User Profile Service\\HiveUploadTask",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Work Folders\\Work Folders Logon Synchronization",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "c5c272c5-fc93-596f-8215-cc8c213cde30",
+    "Name": "TaskHDD",
+    "IconPath": "Harddisk",
+    "Description": "TaskHDDDesc",
+    "Category": "TASKS_SYSTEM_MAINTENANCE",
+    "Level": 2,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Data Integrity Scan\\Data Integrity Scan",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Data Integrity Scan\\Data Integrity Scan for Crash Recovery",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Data Integrity Scan\\Data Integrity Check And Scan",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Defrag\\ScheduledDefrag",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "Id": "059a62b9-60c7-5509-a013-f64e8aa55fb3",
+    "Name": "TaskNotify",
+    "IconPath": "BellRing",
+    "Description": "TaskNotifyDesc",
+    "Category": "TASKS_SYSTEM_MAINTENANCE",
+    "Level": 2,
+    "Arguments": [
+      "PRO",
+      "VISIBLETWEAKS",
+      "LEVEL",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Setup\\EOSNotify",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\Setup\\EOSNotify2",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      },
+      {
+        "TweakType": "TASK",
+        "Path": "Microsoft\\Windows\\WindowsBackup\\ConfigNotification",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Enable"
+          },
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "Disable"
+          }
+        ]
+      }
+    ]
+  }
+]

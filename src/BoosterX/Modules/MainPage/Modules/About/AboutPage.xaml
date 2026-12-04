@@ -1,0 +1,759 @@
+<Page
+	x:Class="BoosterX.Modules.MainPage.Modules.About.AboutPage" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="AboutPage"
+	TextOptions.TextFormattingMode="Display">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="AboutCardStyle"
+				TargetType="{x:Type Border}">
+				<Setter
+					Property="Border.Background"
+					Value="#A6000000" />
+				<Setter
+					Property="Border.BorderBrush"
+					Value="#1FFFFFFF" />
+				<Setter
+					Property="Border.BorderThickness"
+					Value="1" />
+				<Setter
+					Property="Border.CornerRadius"
+					Value="20" />
+			</Style>
+			<Style
+				x:Key="AboutRoleCardStyle"
+				TargetType="{x:Type Border}">
+				<Setter
+					Property="Border.Padding"
+					Value="16" />
+				<Setter
+					Property="Border.Background"
+					Value="#0DFFFFFF" />
+				<Setter
+					Property="Border.BorderBrush"
+					Value="#16FFFFFF" />
+				<Setter
+					Property="Border.BorderThickness"
+					Value="1" />
+				<Setter
+					Property="Border.CornerRadius"
+					Value="14" />
+			</Style>
+			<Style
+				x:Key="AboutLinkButtonStyle"
+				TargetType="{x:Type Button}">
+				<Setter
+					Property="FrameworkElement.Height"
+					Value="68" />
+				<Setter
+					Property="Control.Padding"
+					Value="16,0" />
+				<Setter
+					Property="Control.HorizontalContentAlignment"
+					Value="Stretch" />
+				<Setter
+					Property="Control.Foreground"
+					Value="#FFFFFFFF" />
+				<Setter
+					Property="FrameworkElement.Cursor"
+					Value="Hand" />
+				<Setter
+					Property="Control.Template">
+					<Setter.Value>
+						<ControlTemplate
+							TargetType="{x:Type Button}">
+							<Border
+								Name="Root"
+								Border.Background="#0DFFFFFF"
+								Border.BorderBrush="#18FFFFFF"
+								Border.BorderThickness="1"
+								CornerRadius="14">
+								<ContentPresenter
+									FrameworkElement.Margin="{TemplateBinding Control.Padding}"
+									FrameworkElement.HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}"
+									FrameworkElement.VerticalAlignment="Center" />
+							</Border>
+							<ControlTemplate.Triggers>
+								<EventTrigger
+									RoutedEvent="MouseEnter">
+									<BeginStoryboard>
+										<Storyboard>
+											<ColorAnimation
+												Storyboard.TargetName="Root"
+												Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+												To="#1AFFFFFF"
+												Duration="0:0:0.16" />
+											<ColorAnimation
+												Storyboard.TargetName="Root"
+												Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+												To="#526D4AFF"
+												Duration="0:0:0.16" />
+										</Storyboard>
+									</BeginStoryboard>
+								</EventTrigger>
+								<EventTrigger
+									RoutedEvent="MouseLeave">
+									<BeginStoryboard>
+										<Storyboard>
+											<ColorAnimation
+												Storyboard.TargetName="Root"
+												Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+												To="#0DFFFFFF"
+												Duration="0:0:0.18" />
+											<ColorAnimation
+												Storyboard.TargetName="Root"
+												Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
+												To="#18FFFFFF"
+												Duration="0:0:0.18" />
+										</Storyboard>
+									</BeginStoryboard>
+								</EventTrigger>
+								<Trigger
+									Property="ButtonBase.IsPressed"
+									Value="True">
+									<Setter
+										TargetName="Root"
+										Property="UIElement.Opacity"
+										Value="0.74" />
+								</Trigger>
+							</ControlTemplate.Triggers>
+						</ControlTemplate>
+					</Setter.Value>
+				</Setter>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		FrameworkElement.Width="880"
+		FrameworkElement.Margin="0,20,20,20"
+		FrameworkElement.HorizontalAlignment="Center">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="Auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<StackPanel
+			Grid.Row="0"
+			Orientation="Horizontal">
+			<Button
+				Name="BackButton"
+				FrameworkElement.Width="30"
+				FrameworkElement.Height="30"
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+				ToolTip="{DynamicResource Back}"
+				ToolTipService.BetweenShowDelay="50"
+				ToolTipService.InitialShowDelay="50"
+				Click="BackButton_Click">
+				<mi:MaterialIcon
+					FrameworkElement.Width="25"
+					FrameworkElement.Height="25"
+					Control.Foreground="#FFFFFFFF"
+					Kind="ArrowLeft"
+					RenderOptions.BitmapScalingMode="Fant" />
+			</Button>
+			<TextBlock
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="20"
+				TextBlock.FontWeight="SemiBold"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource aboutbtn}" />
+		</StackPanel>
+		<ScrollViewer
+			Grid.Row="1"
+			FrameworkElement.Margin="0,20,0,0"
+			ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+			ScrollViewer.VerticalScrollBarVisibility="Auto">
+			<StackPanel
+				FrameworkElement.Margin="0,0,0,24">
+				<Border
+					FrameworkElement.Height="278"
+					Border.BorderBrush="#2FFFFFFF"
+					Border.BorderThickness="1"
+					UIElement.ClipToBounds="True"
+					CornerRadius="24">
+					<Border.Background>
+						<LinearGradientBrush
+							StartPoint="0,0"
+							EndPoint="1,1">
+							<GradientStop
+								Color="#FF17122C" />
+							<GradientStop
+								Offset="0.5"
+								Color="#FF11172D" />
+							<GradientStop
+								Offset="1"
+								Color="#FF0B2234" />
+						</LinearGradientBrush>
+					</Border.Background>
+					<Grid>
+						<Border
+							CornerRadius="24">
+							<Border.Background>
+								<RadialGradientBrush
+									Center="0.92,0.08"
+									GradientOrigin="0.92,0.08"
+									RadiusX="0.62"
+									RadiusY="1.15">
+									<GradientStop
+										Color="#7A4C42FF" />
+									<GradientStop
+										Offset="0.46"
+										Color="#26365DFF" />
+									<GradientStop
+										Offset="1"
+										Color="#00365DFF" />
+								</RadialGradientBrush>
+							</Border.Background>
+						</Border>
+						<Border
+							CornerRadius="24">
+							<Border.Background>
+								<RadialGradientBrush
+									Center="0.08,1"
+									GradientOrigin="0.08,1"
+									RadiusX="0.58"
+									RadiusY="1.08">
+									<GradientStop
+										Color="#5220A5FF" />
+									<GradientStop
+										Offset="0.48"
+										Color="#1620A5FF" />
+									<GradientStop
+										Offset="1"
+										Color="#0020A5FF" />
+								</RadialGradientBrush>
+							</Border.Background>
+						</Border>
+						<Grid
+							FrameworkElement.Margin="34,30">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="180" />
+							</Grid.ColumnDefinitions>
+							<StackPanel
+								Grid.Column="0"
+								FrameworkElement.VerticalAlignment="Center">
+								<Image
+									FrameworkElement.Width="208"
+									FrameworkElement.HorizontalAlignment="Left"
+									RenderOptions.BitmapScalingMode="Fant"
+									Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/BoostLogo.png"
+									Image.Stretch="Uniform" />
+								<TextBlock
+									FrameworkElement.MaxWidth="560"
+									FrameworkElement.Margin="0,22,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									TextBlock.FontSize="18"
+									TextBlock.Foreground="#E8FFFFFF"
+									LineHeight="27"
+									TextBlock.Text="{DynamicResource AboutHeroSubtitle}"
+									TextBlock.TextWrapping="Wrap" />
+								<StackPanel
+									FrameworkElement.Margin="0,24,0,0"
+									Orientation="Horizontal">
+									<Border
+										Padding="12,7"
+										Border.Background="#19FFFFFF"
+										Border.BorderBrush="#24FFFFFF"
+										Border.BorderThickness="1"
+										CornerRadius="16">
+										<StackPanel
+											Orientation="Horizontal">
+											<mi:MaterialIcon
+												FrameworkElement.Width="17"
+												FrameworkElement.Height="17"
+												Control.Foreground="#FFC8D3FF"
+												Kind="InformationOutline"
+												RenderOptions.BitmapScalingMode="Fant" />
+											<TextBlock
+												FrameworkElement.Margin="7,0,0,0"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="14"
+												TextBlock.Foreground="#FFFFFFFF">
+												<Run
+													Run.Text="{DynamicResource AboutVersionLabel}" /> <Run
+													Run.Text=" " /> <Run
+													Name="VersionRun"
+													TextElement.FontWeight="SemiBold" /></TextBlock>
+										</StackPanel>
+									</Border>
+									<Border
+										FrameworkElement.Margin="10,0,0,0"
+										Padding="12,7"
+										Border.Background="#19FFFFFF"
+										Border.BorderBrush="#24FFFFFF"
+										Border.BorderThickness="1"
+										CornerRadius="16">
+										<TextBlock
+											TextBlock.FontSize="14"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource AboutWindowsSupport}" />
+									</Border>
+								</StackPanel>
+							</StackPanel>
+							<Grid
+								Column="1"
+								FrameworkElement.VerticalAlignment="Center">
+								<Ellipse
+									FrameworkElement.Width="142"
+									FrameworkElement.Height="142"
+									Shape.Fill="#14FFFFFF" />
+								<Ellipse
+									FrameworkElement.Width="112"
+									FrameworkElement.Height="112"
+									Shape.Fill="#10000000"
+									Shape.Stroke="#26FFFFFF"
+									Shape.StrokeThickness="1" />
+								<Image
+									FrameworkElement.Width="76"
+									FrameworkElement.Height="76"
+									RenderOptions.BitmapScalingMode="Fant"
+									Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/BoosterX_logo.png"
+									Image.Stretch="Uniform" />
+							</Grid>
+						</Grid>
+					</Grid>
+				</Border>
+				<Grid
+					FrameworkElement.Margin="0,14,0,0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+					</Grid.ColumnDefinitions>
+					<Border
+						Grid.Column="0"
+						FrameworkElement.Margin="0,0,7,0"
+						Padding="24"
+						FrameworkElement.Style="{StaticResource AboutCardStyle}">
+						<StackPanel>
+							<Border
+								FrameworkElement.Width="42"
+								FrameworkElement.Height="42"
+								FrameworkElement.HorizontalAlignment="Left"
+								Border.Background="#1F6D4AFF"
+								CornerRadius="13">
+								<mi:MaterialIcon
+									FrameworkElement.Width="24"
+									FrameworkElement.Height="24"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									Control.Foreground="#FF937BFF"
+									Kind="TuneVariant"
+									RenderOptions.BitmapScalingMode="Fant" />
+							</Border>
+							<TextBlock
+								FrameworkElement.Margin="0,18,0,0"
+								TextBlock.FontSize="19"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AboutProductTitle}" />
+							<TextBlock
+								FrameworkElement.Margin="0,10,0,0"
+								TextBlock.FontSize="15"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								LineHeight="22"
+								TextBlock.Text="{DynamicResource AboutProductDescription}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Border>
+					<Border
+						Grid.Column="1"
+						FrameworkElement.Margin="7,0,0,0"
+						Padding="24"
+						FrameworkElement.Style="{StaticResource AboutCardStyle}">
+						<StackPanel>
+							<Border
+								FrameworkElement.Width="42"
+								FrameworkElement.Height="42"
+								FrameworkElement.HorizontalAlignment="Left"
+								Border.Background="#1F20A5FF"
+								CornerRadius="13">
+								<mi:MaterialIcon
+									FrameworkElement.Width="24"
+									FrameworkElement.Height="24"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									Control.Foreground="#FF58C8FF"
+									Kind="CodeBraces"
+									RenderOptions.BitmapScalingMode="Fant" />
+							</Border>
+							<TextBlock
+								FrameworkElement.Margin="0,18,0,0"
+								TextBlock.FontSize="19"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AboutDeveloperTitle}" />
+							<TextBlock
+								FrameworkElement.Margin="0,10,0,0"
+								TextBlock.FontSize="22"
+								TextBlock.FontWeight="Bold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="ios1ph" />
+							<TextBlock
+								FrameworkElement.Margin="0,4,0,0"
+								TextBlock.FontSize="15"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								TextBlock.Text="{DynamicResource AboutDeveloperRole}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Border>
+				</Grid>
+				<Border
+					FrameworkElement.Margin="0,14,0,0"
+					Padding="24"
+					FrameworkElement.Style="{StaticResource AboutCardStyle}">
+					<StackPanel>
+						<StackPanel
+							Orientation="Horizontal">
+							<mi:MaterialIcon
+								FrameworkElement.Width="26"
+								FrameworkElement.Height="26"
+								Control.Foreground="#FF937BFF"
+								Kind="AccountHeartOutline"
+								RenderOptions.BitmapScalingMode="Fant" />
+							<TextBlock
+								FrameworkElement.Margin="10,0,0,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="19"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AboutCreditsTitle}" />
+						</StackPanel>
+						<TextBlock
+							FrameworkElement.Margin="0,8,0,0"
+							TextBlock.FontSize="15"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+							TextBlock.Text="{DynamicResource AboutCreditsDescription}"
+							TextBlock.TextWrapping="Wrap" />
+						<Grid
+							FrameworkElement.Margin="0,18,0,0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<Border
+								Grid.Row="0"
+								Grid.Column="0"
+								FrameworkElement.Margin="0,0,6,6"
+								FrameworkElement.Style="{StaticResource AboutRoleCardStyle}">
+								<StackPanel>
+									<TextBlock
+										TextBlock.FontSize="13"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FF937BFF"
+										TextBlock.Text="{DynamicResource AboutCreditsDesignRole}" />
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.FontSize="15"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AboutCreditsDesignNames}"
+										TextBlock.TextWrapping="Wrap" />
+								</StackPanel>
+							</Border>
+							<Border
+								Grid.Row="0"
+								Grid.Column="1"
+								FrameworkElement.Margin="6,0,0,6"
+								FrameworkElement.Style="{StaticResource AboutRoleCardStyle}">
+								<StackPanel>
+									<TextBlock
+										TextBlock.FontSize="13"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FF58C8FF"
+										TextBlock.Text="{DynamicResource AboutCreditsCodeRole}" />
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.FontSize="15"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AboutCreditsCodeNames}"
+										TextBlock.TextWrapping="Wrap" />
+								</StackPanel>
+							</Border>
+							<Border
+								Grid.Row="1"
+								Grid.Column="0"
+								FrameworkElement.Margin="0,6,6,0"
+								FrameworkElement.Style="{StaticResource AboutRoleCardStyle}">
+								<StackPanel>
+									<TextBlock
+										TextBlock.FontSize="13"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FF58C8FF"
+										TextBlock.Text="{DynamicResource AboutCreditsIconRole}" />
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.FontSize="15"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource AboutCreditsIconNames}"
+										TextBlock.TextWrapping="Wrap" />
+								</StackPanel>
+							</Border>
+							<Border
+								Grid.Row="1"
+								Grid.Column="1"
+								FrameworkElement.Margin="6,6,0,0"
+								FrameworkElement.Style="{StaticResource AboutRoleCardStyle}">
+								<StackPanel>
+									<TextBlock
+										TextBlock.FontSize="13"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Foreground="#FF937BFF"
+										TextBlock.Text="{DynamicResource AboutCreditsIdeasRole}" />
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.FontSize="15"
+										TextBlock.Foreground="#FFFFFFFF"
+										LineHeight="21"
+										TextBlock.Text="{DynamicResource AboutCreditsIdeasNames}"
+										TextBlock.TextWrapping="Wrap" />
+								</StackPanel>
+							</Border>
+						</Grid>
+					</StackPanel>
+				</Border>
+				<Border
+					FrameworkElement.Margin="0,14,0,0"
+					Padding="24"
+					FrameworkElement.Style="{StaticResource AboutCardStyle}">
+					<StackPanel>
+						<StackPanel
+							Orientation="Horizontal">
+							<mi:MaterialIcon
+								FrameworkElement.Width="26"
+								FrameworkElement.Height="26"
+								Control.Foreground="#FF58C8FF"
+								Kind="ShieldCheckOutline"
+								RenderOptions.BitmapScalingMode="Fant" />
+							<TextBlock
+								FrameworkElement.Margin="10,0,0,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="19"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AboutLinksTitle}" />
+						</StackPanel>
+						<TextBlock
+							FrameworkElement.Margin="0,8,0,0"
+							TextBlock.FontSize="15"
+							TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+							TextBlock.Text="{DynamicResource AboutLinksDescription}"
+							TextBlock.TextWrapping="Wrap" />
+						<Grid
+							FrameworkElement.Margin="0,18,0,0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<Button
+								Grid.Row="0"
+								Grid.Column="0"
+								FrameworkElement.Margin="0,0,6,6"
+								FrameworkElement.Style="{StaticResource AboutLinkButtonStyle}"
+								Tag="https://boosterx.org/"
+								Click="OnClick">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="34" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<mi:MaterialIcon
+										FrameworkElement.Width="21"
+										FrameworkElement.Height="21"
+										Control.Foreground="#FF937BFF"
+										Kind="Web" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Text="{DynamicResource introsite}" />
+									<mi:MaterialIcon
+										Grid.Column="2"
+										FrameworkElement.Width="17"
+										FrameworkElement.Height="17"
+										Control.Foreground="#88FFFFFF"
+										Kind="OpenInNew" />
+								</Grid>
+							</Button>
+							<Button
+								Grid.Row="0"
+								Grid.Column="1"
+								FrameworkElement.Margin="6,0,0,6"
+								FrameworkElement.Style="{StaticResource AboutLinkButtonStyle}"
+								Tag="https://boosterx.org/contacts/"
+								Click="OnClick">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="34" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<mi:MaterialIcon
+										FrameworkElement.Width="21"
+										FrameworkElement.Height="21"
+										Control.Foreground="#FF58C8FF"
+										Kind="EmailOutline" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Text="{DynamicResource introcallback}" />
+									<mi:MaterialIcon
+										Grid.Column="2"
+										FrameworkElement.Width="17"
+										FrameworkElement.Height="17"
+										Control.Foreground="#88FFFFFF"
+										Kind="OpenInNew" />
+								</Grid>
+							</Button>
+							<Button
+								Grid.Row="1"
+								Grid.Column="0"
+								FrameworkElement.Margin="0,6,6,6"
+								FrameworkElement.Style="{StaticResource AboutLinkButtonStyle}"
+								Tag="https://boosterx.org/useragreement/"
+								Click="OnClick">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="34" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<mi:MaterialIcon
+										FrameworkElement.Width="21"
+										FrameworkElement.Height="21"
+										Control.Foreground="#FF937BFF"
+										Kind="FileDocumentOutline" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Text="{DynamicResource introsoglash}" />
+									<mi:MaterialIcon
+										Grid.Column="2"
+										FrameworkElement.Width="17"
+										FrameworkElement.Height="17"
+										Control.Foreground="#88FFFFFF"
+										Kind="OpenInNew" />
+								</Grid>
+							</Button>
+							<Button
+								Grid.Row="1"
+								Grid.Column="1"
+								FrameworkElement.Margin="6,6,0,6"
+								FrameworkElement.Style="{StaticResource AboutLinkButtonStyle}"
+								Tag="https://boosterx.org/privacypolicy/"
+								Click="OnClick">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="34" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<mi:MaterialIcon
+										FrameworkElement.Width="21"
+										FrameworkElement.Height="21"
+										Control.Foreground="#FF58C8FF"
+										Kind="ShieldLockOutline" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Text="{DynamicResource AboutPrivacyPolicy}" />
+									<mi:MaterialIcon
+										Grid.Column="2"
+										FrameworkElement.Width="17"
+										FrameworkElement.Height="17"
+										Control.Foreground="#88FFFFFF"
+										Kind="OpenInNew" />
+								</Grid>
+							</Button>
+							<Button
+								Grid.Row="2"
+								Grid.ColumnSpan="2"
+								FrameworkElement.Margin="0,6,0,0"
+								FrameworkElement.Style="{StaticResource AboutLinkButtonStyle}"
+								Tag="https://boosterx.org/refundpolicy/"
+								Click="OnClick">
+								<Grid>
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="34" />
+										<ColumnDefinition
+											ColumnDefinition.Width="*" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<mi:MaterialIcon
+										FrameworkElement.Width="21"
+										FrameworkElement.Height="21"
+										Control.Foreground="#FF937BFF"
+										Kind="CashRefund" />
+									<TextBlock
+										Grid.Column="1"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="SemiBold"
+										TextBlock.Text="{DynamicResource introrefund}" />
+									<mi:MaterialIcon
+										Grid.Column="2"
+										FrameworkElement.Width="17"
+										FrameworkElement.Height="17"
+										Control.Foreground="#88FFFFFF"
+										Kind="OpenInNew" />
+								</Grid>
+							</Button>
+						</Grid>
+					</StackPanel>
+				</Border>
+				<TextBlock
+					FrameworkElement.Margin="0,18,0,0"
+					FrameworkElement.HorizontalAlignment="Center"
+					TextBlock.FontSize="13"
+					TextBlock.Foreground="#72FFFFFF"
+					TextBlock.Text="{DynamicResource AboutCopyright}" />
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</Page>

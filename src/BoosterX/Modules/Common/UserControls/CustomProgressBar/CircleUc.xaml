@@ -1,0 +1,143 @@
+<controls:ArcThickUserControl
+	x:Class="BoosterX.Modules.Common.UserControls.CustomProgressBar.CircleUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:ed="clr-namespace:Microsoft.Expression.Shapes;assembly=Microsoft.Expression.Drawing" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	x:Name="MainELem"
+	ArcThick="3">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Storyboard
+				x:Key="ColorChangeToGray"
+				TargetName="progressPath">
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="(ed:Arc.Fill).(SolidColorBrush.Color)"
+					To="White"
+					Duration="0:0:0.25" />
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Color"
+					To="White"
+					Duration="0:0:0.25" />
+			</Storyboard>
+			<Storyboard
+				x:Key="HideShadow"
+				TargetName="progressPath">
+				<DoubleAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Opacity"
+					To="0"
+					Duration="0:0:0.25" />
+			</Storyboard>
+			<Storyboard
+				x:Key="ShowShadow"
+				TargetName="progressPath">
+				<DoubleAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Opacity"
+					To="1"
+					Duration="0:0:0.25" />
+			</Storyboard>
+			<Storyboard
+				x:Key="ColorChangeToGreen"
+				TargetName="progressPath">
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="(ed:Arc.Fill).(SolidColorBrush.Color)"
+					To="#31FF83"
+					Duration="0:0:0.25" />
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Color"
+					To="#31FF83"
+					Duration="0:0:0.25" />
+			</Storyboard>
+			<Storyboard
+				x:Key="ColorChangeToYellow"
+				TargetName="progressPath">
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="(ed:Arc.Fill).(SolidColorBrush.Color)"
+					To="#FFC93F"
+					Duration="0:0:0.25" />
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Color"
+					To="#FFC93F"
+					Duration="0:0:0.25" />
+			</Storyboard>
+			<Storyboard
+				x:Key="ColorChangeToOrange"
+				TargetName="progressPath">
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="(ed:Arc.Fill).(SolidColorBrush.Color)"
+					To="#F25E09"
+					Duration="0:0:0.25" />
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Color"
+					To="#F25E09"
+					Duration="0:0:0.25" />
+			</Storyboard>
+			<Storyboard
+				x:Key="ColorChangeToRed"
+				TargetName="progressPath">
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="(ed:Arc.Fill).(SolidColorBrush.Color)"
+					To="{x:Static ui:ThemeColors.redColorAsColor}"
+					Duration="0:0:0.25" />
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Color"
+					To="{x:Static ui:ThemeColors.redColorAsColor}"
+					Duration="0:0:0.25" />
+			</Storyboard>
+			<Storyboard
+				x:Key="ColorChangeToMainColor"
+				TargetName="progressPath">
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="(ed:Arc.Fill).(SolidColorBrush.Color)"
+					To="{x:Static ui:ThemeColors.mainColorAsColor}"
+					Duration="0:0:0.25" />
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Color"
+					To="{x:Static ui:ThemeColors.mainColorAsColor}"
+					Duration="0:0:0.25" />
+			</Storyboard>
+			<Storyboard
+				x:Key="ColorChangeToViloe"
+				TargetName="progressPath">
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="(ed:Arc.Fill).(SolidColorBrush.Color)"
+					To="{x:Static ui:ThemeColors.viloeColorAsColor}"
+					Duration="0:0:0.25" />
+				<ColorAnimation
+					DesiredFrameRate="24"
+					Storyboard.TargetProperty="Effect.Color"
+					To="{x:Static ui:ThemeColors.viloeColorAsColor}"
+					Duration="0:0:0.25" />
+			</Storyboard>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<ed:Arc
+			Name="progressPath"
+			ArcThicknessUnit="Pixel"
+			EndAngle="0"
+			Shape.Fill="#FFFFC93F"
+			Stretch="None"
+			ArcThickness="{Binding ElementName=MainELem, Path=ArcThick}">
+			<UIElement.Effect>
+				<DropShadowEffect
+					x:Name="DropShadowColor"
+					BlurRadius="8"
+					Direction="0"
+					ShadowDepth="0"
+					Color="#FFC93F" />
+			</UIElement.Effect>
+		</ed:Arc>
+	</Grid>
+</controls:ArcThickUserControl>

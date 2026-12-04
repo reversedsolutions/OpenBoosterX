@@ -1,0 +1,190 @@
+[
+  {
+    "Id": "9848f0ce-7987-51e8-b0d7-468ee3018e59",
+    "Name": "MSTeamsPrevent",
+    "Description": "MSTeamsPreventDesc",
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "ms-teams",
+        "MSTeams",
+        "Teams"
+      ]
+    },
+    "Arguments": [
+      "VISIBLETWEAKS",
+      "TRUSTED",
+      "FUTUREPROOF"
+    ],
+    "NoSupport": [],
+    "Type": "DOUBLE",
+    "Tweaks": [
+      {
+        "TweakType": "REG",
+        "Path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Communications",
+        "Key": "ConfigureChatAutoInstall",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF",
+              "OPTIMAL"
+            ],
+            "Value": "0"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "Null"
+          }
+        ]
+      }
+    ],
+    "IconPath": "MicrosoftTeams"
+  }
+  /*{*/
+  /*  "Name": "DefenderAndSmartScreenDebloat",*/
+  /*  "IconPath": "ShieldOff",*/
+  /*  "Description": "DefenderAndSmartScreenDebloatDesc2",*/
+  /*  "Level": 1,*/
+  /*  "Arguments": [*/
+  /*    "TRUSTED"*/
+  /*  ],*/
+  /*  "NoSupport": [ "EXPERIMENTAL" ],*/
+  /*  "Type": "DEBLOAT",*/
+  /*  "Tweaks": [*/
+  /*    {*/
+  /*      "TweakType": "CHECK",*/
+  /*      "Path": "DEFENDERDEBLOATTWEAK",*/
+  /*      "Key": "",*/
+  /*      "Values": []*/
+  /*    },*/
+  /*    {*/
+  /*      "TweakType": "EMBEDDEDTWEAK",*/
+  /*      "Path": "DEFENDERDEBLOAT",*/
+  /*      "Key": "",*/
+  /*      "Values": [*/
+  /*        {*/
+  /*          "ValueTypes": [*/
+  /*            "BEST",*/
+  /*            "ON"*/
+  /*          ],*/
+  /*          "Value": "JustForCheck"*/
+  /*        }*/
+  /*      ]*/
+  /*    }*/
+  /*  ]*/
+  /*},*/,
+  {
+    "Id": "08a8cf3a-41bb-5b21-8af4-8da089424c70",
+    "Name": "OneDriveNew",
+    "IconPath": "MicrosoftOnedrive",
+    "Description": "OneDriveNewDesc",
+    "Level": 3,
+    "RamInMB": 50,
+    "RamUsageSources": {
+      "Services": [],
+      "Processes": [
+        "OneDrive",
+        "FileSyncHelper"
+      ]
+    },
+    "Arguments": [
+      "TRUSTED",
+      "LEVEL",
+      "FUTUREPROOF",
+      "EXPERT"
+    ],
+    "Type": "DEBLOAT",
+    "Tweaks": [
+      {
+        "TweakType": "EMBEDDED_FILE",
+        "Path": "Resources.Embedded.Tweaks.Debloat",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "DeleteOneDrive.bat"
+          }
+        ]
+      },
+      {
+        "TweakType": "CHECK",
+        "Path": "ONEDRIVEDEBLOAT",
+        "Key": "",
+        "Values": []
+      }
+    ]
+  },
+  {
+    "Id": "14831a6d-0a12-5803-8bf1-8049e846ddaf",
+    "Name": "RemoveEdge",
+    "ControlledServices": [
+      "MicrosoftEdgeElevationService",
+      "edgeupdate",
+      "edgeupdatem"
+    ],
+    "IconPath": "MicrosoftEdge",
+    "Description": "RemoveEdgeDesc",
+    "Level": 3,
+    "RamUsageSources": {
+      "Services": [
+        "edgeupdate",
+        "edgeupdatem"
+      ],
+      "Processes": [
+        "msedge",
+        "MicrosoftEdgeUpdate"
+      ],
+      "ChildProcesses": [
+        {
+          "ParentProcesses": [
+            "msedge"
+          ],
+          "Processes": [
+            "msedgewebview2"
+          ]
+        }
+      ]
+    },
+    "Arguments": [
+      "ADVANCED"
+    ],
+    "NoSupport": [],
+    "Type": "DEBLOAT",
+    "Tweaks": [
+      {
+        "TweakType": "CHECK",
+        "Path": "EDGEDEBLOAT",
+        "Key": "",
+        "Values": []
+      },
+      {
+        "TweakType": "EMBEDDEDTWEAK",
+        "Path": "DEBLOATEDGE",
+        "Key": "",
+        "Values": [
+          {
+            "ValueTypes": [
+              "BEST",
+              "OFF"
+            ],
+            "Value": "JustForCheck"
+          },
+          {
+            "ValueTypes": [
+              "DEFAULT",
+              "ON"
+            ],
+            "Value": "JustForCheck"
+          }
+        ]
+      }
+    ]
+  }
+]

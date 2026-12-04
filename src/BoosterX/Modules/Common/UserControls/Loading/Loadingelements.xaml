@@ -1,0 +1,32 @@
+<UserControl
+	x:Class="BoosterX.Modules.Common.UserControls.Loading.Loadingelements" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loading="clr-namespace:BoosterX.Modules.Common.UserControls.Loading" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<Grid
+		Name="PulseRoot">
+		<ItemsControl
+			Name="ItemsCon"
+			FrameworkElement.Margin="0,10,0,0"
+			ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+			ScrollViewer.VerticalScrollBarVisibility="Disabled"
+			VirtualizingPanel.ScrollUnit="Pixel"
+			VirtualizingPanel.VirtualizationMode="Standard">
+			<ItemsControl.ItemsPanel>
+				<ItemsPanelTemplate>
+					<VirtualizingStackPanel />
+				</ItemsPanelTemplate>
+			</ItemsControl.ItemsPanel>
+			<Control.Template>
+				<ControlTemplate>
+					<ScrollViewer>
+						<ItemsPresenter />
+					</ScrollViewer>
+				</ControlTemplate>
+			</Control.Template>
+			<ItemsControl.ItemTemplate>
+				<DataTemplate>
+					<loading:LoadingUc
+						FrameworkElement.Margin="0,0,0,5" />
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
+	</Grid>
+</UserControl>

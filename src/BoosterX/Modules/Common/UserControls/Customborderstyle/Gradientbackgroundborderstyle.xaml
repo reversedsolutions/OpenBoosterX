@@ -1,0 +1,52 @@
+<Border
+	x:Class="BoosterX.Modules.Common.UserControls.Customborderstyle.Gradientbackgroundborderstyle" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	x:Name="EffectBorder"
+	FrameworkElement.HorizontalAlignment="Center"
+	FrameworkElement.VerticalAlignment="Center"
+	CornerRadius="20"
+	Opacity="0.6"
+	MouseMove="EffectBorder_MouseMove">
+	<Border.Background>
+		<RadialGradientBrush
+			x:Name="BorderGradient"
+			Center="200,200"
+			GradientOrigin="200,200"
+			MappingMode="Absolute"
+			RadiusX="100"
+			RadiusY="100">
+			<GradientStop
+				x:Name="BorderMouseTrackColor"
+				Color="Black" />
+			<GradientStop
+				x:Name="BorderBackColor"
+				Offset="0.7"
+				Color="Black" />
+		</RadialGradientBrush>
+	</Border.Background>
+	<FrameworkElement.Triggers>
+		<EventTrigger
+			RoutedEvent="MouseLeave">
+			<BeginStoryboard>
+				<Storyboard>
+					<ColorAnimation
+						Storyboard.TargetName="BorderMouseTrackColor"
+						Storyboard.TargetProperty="Color"
+						To="Black"
+						Duration="0:0:0.2" />
+				</Storyboard>
+			</BeginStoryboard>
+		</EventTrigger>
+		<EventTrigger
+			RoutedEvent="MouseEnter">
+			<BeginStoryboard>
+				<Storyboard>
+					<ColorAnimation
+						Storyboard.TargetName="BorderMouseTrackColor"
+						Storyboard.TargetProperty="Color"
+						To="#FF0B0E29"
+						Duration="0:0:0.3" />
+				</Storyboard>
+			</BeginStoryboard>
+		</EventTrigger>
+	</FrameworkElement.Triggers>
+</Border>

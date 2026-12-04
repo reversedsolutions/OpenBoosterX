@@ -1,0 +1,128 @@
+<UserControl
+	x:Class="BoosterX.Modules.Tweaking.Modules.CleanUp.UserControls.Deviceremoveucs" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<Grid
+		FrameworkElement.Margin="0,0,0,5">
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Grid
+			FrameworkElement.Margin="15"
+			FrameworkElement.VerticalAlignment="Center">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+				<ColumnDefinition
+					ColumnDefinition.Width="auto" />
+				<ColumnDefinition
+					ColumnDefinition.Width="auto" />
+			</Grid.ColumnDefinitions>
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+			</Grid.RowDefinitions>
+			<StackPanel
+				Grid.Row="0"
+				Grid.Column="0"
+				Orientation="Horizontal">
+				<Image
+					FrameworkElement.Width="23"
+					FrameworkElement.Height="23"
+					FrameworkElement.Margin="0,0,5,0"
+					RenderOptions.BitmapScalingMode="Fant"
+					Image.Source="{Binding Icon}" />
+				<CheckBox
+					Name="NameCheckBox"
+					Control.Foreground="#FFFFFFFF"
+					FrameworkElement.Style="{DynamicResource TweakOptionToggleStyle}"
+					ContentControl.Content="{Binding Name}" />
+			</StackPanel>
+			<TextBlock
+				Grid.Row="0"
+				Grid.Column="1"
+				FrameworkElement.Margin="10,0,10,0"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="14"
+				TextBlock.FontWeight="Medium"
+				TextAlignment="Right"
+				TextBlock.Foreground="{Binding StatusForeground}"
+				Opacity="{Binding StatusOpacity}"
+				TextBlock.Text="{Binding Status}" />
+			<CheckBox
+				Grid.Row="0"
+				Grid.Column="2"
+				FrameworkElement.Height="30"
+				FrameworkElement.Margin="0,-5,-2,-5"
+				IsChecked="{Binding ToDelete, Mode=TwoWay}">
+				<FrameworkElement.Style>
+					<Style
+						BasedOn="{StaticResource OutlinedStateToggleStyle}"
+						TargetType="{x:Type CheckBox}">
+						<Style.Triggers>
+							<Trigger
+								Property="ToggleButton.IsChecked"
+								Value="True">
+								<Setter
+									Property="ContentControl.Content"
+									Value="{StaticResource cancel}" />
+							</Trigger>
+							<Trigger
+								Property="ToggleButton.IsChecked"
+								Value="False">
+								<Setter
+									Property="ContentControl.Content"
+									Value="{StaticResource cleantxt}" />
+							</Trigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</CheckBox>
+			<TextBlock
+				Name="antivirus3"
+				Grid.Row="1"
+				Grid.Column="0"
+				Grid.ColumnSpan="3"
+				FrameworkElement.Margin="0,10,0,0"
+				TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+				TextBlock.FontSize="16"
+				TextBlock.FontWeight="Regular"
+				TextBlock.Foreground="#FFDDDDDD"
+				Opacity="0"
+				TextBlock.TextWrapping="Wrap"
+				UIElement.Visibility="Collapsed"
+				TextBlock.Text="{Binding Description}">
+				<FrameworkElement.Style>
+					<Style
+						TargetType="{x:Type TextBlock}">
+						<Setter
+							Property="UIElement.ClipToBounds"
+							Value="True" />
+						<Setter
+							Property="FrameworkElement.Height"
+							Value="0" />
+						<Setter
+							Property="UIElement.Opacity"
+							Value="0" />
+						<Setter
+							Property="UIElement.Visibility"
+							Value="Collapsed" />
+						<Setter
+							Property="ui:CurrentAnimationHelper.IsExpanded"
+							Value="False" />
+						<Style.Triggers>
+							<DataTrigger
+								Value="True"
+								Binding="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+								<Setter
+									Property="ui:CurrentAnimationHelper.IsExpanded"
+									Value="True" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</TextBlock>
+		</Grid>
+	</Grid>
+</UserControl>

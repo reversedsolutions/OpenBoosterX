@@ -1,0 +1,143 @@
+<UserControl
+	x:Class="BoosterX.Modules.Tweaking.Modules.Debloat.UserControls.AppxdebloatitemUc" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	FrameworkElement.Margin="0 0 0 5">
+	<Grid>
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<StackPanel>
+			<Grid
+				FrameworkElement.VerticalAlignment="Center">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+				</Grid.ColumnDefinitions>
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+				</Grid.RowDefinitions>
+				<Grid
+					Row="0"
+					Column="0"
+					FrameworkElement.Margin="5,5,10,5">
+					<Border
+						FrameworkElement.Width="44"
+						FrameworkElement.Height="44"
+						Border.Background="#FF0078D4"
+						CornerRadius="15" />
+					<Image
+						FrameworkElement.Width="44"
+						FrameworkElement.Height="44"
+						RenderOptions.BitmapScalingMode="Fant"
+						SnapsToDevicePixels="True"
+						Image.Source="{Binding AppxIcon}">
+						<UIElement.Clip>
+							<RectangleGeometry
+								RadiusX="15"
+								RadiusY="15"
+								Rect="0,0,44,44" />
+						</UIElement.Clip>
+					</Image>
+				</Grid>
+				<TextBlock
+					Grid.Row="0"
+					Grid.Column="1"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Regular"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.TextTrimming="CharacterEllipsis"
+					TextBlock.Text="{Binding AppxFriendlyName}" />
+				<TextBlock
+					Grid.Row="1"
+					Grid.Column="1"
+					FrameworkElement.Margin="0,0,0,6"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="12"
+					TextBlock.FontWeight="SemiBold"
+					TextBlock.Foreground="#FFEF9A9A"
+					TextBlock.Text="{DynamicResource NonRemovableLabel}"
+					UIElement.Visibility="Collapsed">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type TextBlock}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding IsNonRemovable}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+				</TextBlock>
+				<TextBlock
+					Grid.Row="0"
+					Grid.Column="2"
+					FrameworkElement.Width="205"
+					FrameworkElement.Margin="10,0,10,0"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="15"
+					TextBlock.FontWeight="Medium"
+					TextAlignment="Right"
+					TextBlock.Foreground="{Binding StatusForeground}"
+					Opacity="{Binding StatusOpacity}"
+					TextBlock.Text="{Binding Status}" />
+				<CheckBox
+					Grid.Row="0"
+					Grid.Column="3"
+					FrameworkElement.Height="30"
+					FrameworkElement.Margin="0,0,10,0"
+					IsChecked="{Binding ToDelete, Mode=TwoWay}">
+					<FrameworkElement.Style>
+						<Style
+							BasedOn="{StaticResource OutlinedStateToggleStyle}"
+							TargetType="{x:Type CheckBox}">
+							<Setter
+								Property="ContentControl.Content"
+								Value="{StaticResource delete}" />
+							<Style.Triggers>
+								<Trigger
+									Property="ToggleButton.IsChecked"
+									Value="True">
+									<Setter
+										Property="ContentControl.Content"
+										Value="{StaticResource cancel}" />
+								</Trigger>
+								<MultiDataTrigger>
+									<MultiDataTrigger.Conditions>
+										<Condition
+											Value="False"
+											Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" />
+										<Condition
+											Value="True"
+											Binding="{Binding IsNonRemovable}" />
+									</MultiDataTrigger.Conditions>
+									<Setter
+										Property="ContentControl.Content"
+										Value="{DynamicResource HardDelete}" />
+								</MultiDataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+				</CheckBox>
+			</Grid>
+		</StackPanel>
+	</Grid>
+</UserControl>

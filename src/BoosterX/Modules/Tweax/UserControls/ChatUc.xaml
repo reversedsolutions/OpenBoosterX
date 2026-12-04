@@ -1,0 +1,770 @@
+<UserControl
+	x:Class="BoosterX.Modules.Tweax.UserControls.ChatUc" xmlns:core="clr-namespace:BoosterX.Core" xmlns:usercontrols="clr-namespace:BoosterX.Modules.Common.JsonTweak.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:md="clr-namespace:Markdig.Wpf;assembly=Markdig.Wpf">
+	<UIElement.CommandBindings>
+		<CommandBinding
+			Command="{x:Static md:Commands.Hyperlink}"
+			Executed="OnExecuted" />
+		<CommandBinding
+			Command="{x:Static md:Commands.Image}"
+			Executed="OnExecuted_2" />
+	</UIElement.CommandBindings>
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<DataTemplate
+				x:Key="TweaXActivityAnimationTemplate">
+				<StackPanel
+					Orientation="Horizontal">
+					<Image
+						FrameworkElement.Width="7"
+						Opacity="0.1"
+						Image.Source="{DynamicResource WhiteCircle}">
+						<FrameworkElement.Triggers>
+							<EventTrigger
+								RoutedEvent="Loaded">
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimationUsingKeyFrames
+											RepeatBehavior="Forever"
+											Storyboard.TargetProperty="Opacity">
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:0.0"
+												Value="0.1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:0.5"
+												Value="1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:1"
+												Value="0.1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:2"
+												Value="0.1" />
+										</DoubleAnimationUsingKeyFrames>
+									</Storyboard>
+								</BeginStoryboard>
+							</EventTrigger>
+						</FrameworkElement.Triggers>
+					</Image>
+					<Image
+						FrameworkElement.Width="7"
+						FrameworkElement.Margin="5,0,0,0"
+						Opacity="0.1"
+						Image.Source="{DynamicResource WhiteCircle}">
+						<FrameworkElement.Triggers>
+							<EventTrigger
+								RoutedEvent="Loaded">
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimationUsingKeyFrames
+											BeginTime="0:0:0.3"
+											RepeatBehavior="Forever"
+											Storyboard.TargetProperty="Opacity">
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:0.0"
+												Value="0.1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:0.5"
+												Value="1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:1"
+												Value="0.1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:2"
+												Value="0.1" />
+										</DoubleAnimationUsingKeyFrames>
+									</Storyboard>
+								</BeginStoryboard>
+							</EventTrigger>
+						</FrameworkElement.Triggers>
+					</Image>
+					<Image
+						FrameworkElement.Width="7"
+						FrameworkElement.Margin="5,0,0,0"
+						Opacity="0.1"
+						Image.Source="{DynamicResource WhiteCircle}">
+						<FrameworkElement.Triggers>
+							<EventTrigger
+								RoutedEvent="Loaded">
+								<BeginStoryboard>
+									<Storyboard>
+										<DoubleAnimationUsingKeyFrames
+											BeginTime="0:0:0.6"
+											RepeatBehavior="Forever"
+											Storyboard.TargetProperty="Opacity">
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:0.0"
+												Value="0.1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:0.5"
+												Value="1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:1"
+												Value="0.1" />
+											<LinearDoubleKeyFrame
+												KeyTime="0:0:2"
+												Value="0.1" />
+										</DoubleAnimationUsingKeyFrames>
+									</Storyboard>
+								</BeginStoryboard>
+							</EventTrigger>
+						</FrameworkElement.Triggers>
+					</Image>
+				</StackPanel>
+			</DataTemplate>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		Name="MessageRoot"
+		FrameworkElement.MinWidth="200"
+		FrameworkElement.Margin="{StaticResource TweaXChatMessageMargin}"
+		Opacity="1">
+		<FrameworkElement.Style>
+			<Style
+				TargetType="{x:Type Grid}">
+				<Setter
+					Property="FrameworkElement.MaxWidth"
+					Value="{StaticResource TweaXChatMessageMaxWidth}" />
+				<Setter
+					Property="FrameworkElement.HorizontalAlignment"
+					Value="Left" />
+				<Style.Triggers>
+					<EventTrigger
+						RoutedEvent="Loaded">
+						<BeginStoryboard>
+							<Storyboard>
+								<DoubleAnimation
+									Storyboard.TargetProperty="Opacity"
+									To="1"
+									Duration="0:0:0.18" />
+							</Storyboard>
+						</BeginStoryboard>
+					</EventTrigger>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding IsUser}">
+						<Setter
+							Property="FrameworkElement.HorizontalAlignment"
+							Value="Right" />
+						<Setter
+							Property="FrameworkElement.MaxWidth"
+							Value="{StaticResource TweaXUserMessageMaxWidth}" />
+					</DataTrigger>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding IsSystemMessage}">
+						<Setter
+							Property="FrameworkElement.HorizontalAlignment"
+							Value="Center" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</FrameworkElement.Style>
+		<Border
+			CornerRadius="{StaticResource TweaXChatMessageCornerRadius}">
+			<FrameworkElement.Style>
+				<Style
+					TargetType="{x:Type Border}">
+					<Style.Triggers>
+						<DataTrigger
+							Value="True"
+							Binding="{Binding IsUser}">
+							<DataTrigger.Setters>
+								<Setter
+									Property="Border.Background"
+									Value="#FF000000" />
+								<Setter
+									Property="UIElement.Opacity"
+									Value="0.6" />
+							</DataTrigger.Setters>
+						</DataTrigger>
+						<DataTrigger
+							Value="False"
+							Binding="{Binding IsUser}">
+							<DataTrigger.Setters>
+								<Setter
+									Property="Border.Background"
+									Value="{x:Static ui:ThemeColors.mainColor2}" />
+								<Setter
+									Property="UIElement.Opacity"
+									Value="0.1" />
+							</DataTrigger.Setters>
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</FrameworkElement.Style>
+		</Border>
+		<StackPanel
+			FrameworkElement.Margin="{StaticResource TweaXChatMessagePadding}">
+			<StackPanel
+				Orientation="Horizontal">
+				<TextBlock
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="18"
+					TextBlock.FontWeight="Medium"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextAlignment="Left">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type TextBlock}">
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding IsUser}">
+									<DataTrigger.Setters>
+										<Setter
+											Property="TextBlock.Text"
+											Value="{x:Static core:BackEndService.Text4}" />
+									</DataTrigger.Setters>
+								</DataTrigger>
+								<DataTrigger
+									Value="False"
+									Binding="{Binding IsUser}">
+									<DataTrigger.Setters>
+										<Setter
+											Property="TextBlock.Text"
+											Value="{StaticResource AiAssistant}" />
+									</DataTrigger.Setters>
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+				</TextBlock>
+				<Image
+					FrameworkElement.Width="16"
+					FrameworkElement.Margin="5,0,0,0"
+					Image.Source="{DynamicResource TweaXBlue}">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type Image}">
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding IsUser}">
+									<DataTrigger.Setters>
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Collapsed" />
+									</DataTrigger.Setters>
+								</DataTrigger>
+								<DataTrigger
+									Value="False"
+									Binding="{Binding IsUser}">
+									<DataTrigger.Setters>
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Visible" />
+									</DataTrigger.Setters>
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+				</Image>
+			</StackPanel>
+			<Grid
+				FrameworkElement.Margin="0,5,0,0">
+				<StackPanel>
+					<ContentControl
+						ContentControl.Content="{Binding}">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type ContentControl}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Collapsed" />
+								<Setter
+									Property="ContentControl.ContentTemplate">
+									<Setter.Value>
+										<DataTemplate>
+											<TextBlock
+												TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+												TextBlock.FontSize="16"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.TextWrapping="Wrap"
+												TextBlock.Text="{Binding Message}" />
+										</DataTemplate>
+									</Setter.Value>
+								</Setter>
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding IsUser}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Visible" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</ContentControl>
+					<ItemsControl
+						ItemsControl.ItemsSource="{Binding Modules}">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type ItemsControl}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Visible" />
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding IsUser}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+						<ItemsControl.ItemContainerStyle>
+							<Style
+								TargetType="{x:Type ContentPresenter}">
+								<Setter
+									Property="FrameworkElement.HorizontalAlignment"
+									Value="Stretch" />
+							</Style>
+						</ItemsControl.ItemContainerStyle>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Grid
+									FrameworkElement.Margin="0,0,0,8">
+									<md:MarkdownViewer
+										Name="ModuleMarkdown"
+										Control.Padding="0"
+										FrameworkElement.HorizontalAlignment="Stretch"
+										ui:DependencyObjectHelper2.Enabled="True"
+										Control.FontFamily="{DynamicResource GlobalFontFamily}"
+										Control.FontSize="16"
+										Control.Foreground="#FFFFFFFF"
+										ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+										ScrollViewer.VerticalScrollBarVisibility="Disabled"
+										Markdown="{Binding Content}"
+										Hyperlink.Click="ModuleMarkdown_Click">
+										<FrameworkElement.Style>
+											<Style
+												BasedOn="{StaticResource {x:Type md:MarkdownViewer}}"
+												TargetType="{x:Type md:MarkdownViewer}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+												<Style.Triggers>
+													<DataTrigger
+														Value="Markdown"
+														Binding="{Binding Kind}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Visible" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</md:MarkdownViewer>
+									<Grid>
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type Grid}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+												<Style.Triggers>
+													<DataTrigger
+														Value="Reasoning"
+														Binding="{Binding Kind}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Visible" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+										<Grid.RowDefinitions>
+											<RowDefinition
+												RowDefinition.Height="Auto" />
+											<RowDefinition
+												RowDefinition.Height="Auto" />
+										</Grid.RowDefinitions>
+										<StackPanel
+											Orientation="Horizontal">
+											<ContentControl
+												FrameworkElement.Margin="0,0,8,0"
+												ContentControl.ContentTemplate="{StaticResource TweaXActivityAnimationTemplate}"
+												ContentControl.Content="{Binding}">
+												<FrameworkElement.Style>
+													<Style
+														TargetType="{x:Type ContentControl}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Collapsed" />
+														<Style.Triggers>
+															<DataTrigger
+																Value="True"
+																Binding="{Binding IsActive}">
+																<Setter
+																	Property="UIElement.Visibility"
+																	Value="Visible" />
+															</DataTrigger>
+														</Style.Triggers>
+													</Style>
+												</FrameworkElement.Style>
+											</ContentControl>
+											<CheckBox
+												Name="ReasoningCheckBox"
+												FrameworkElement.VerticalAlignment="Center"
+												ContentControl.Content="Reasoning"
+												Control.Foreground="#FFFFFFFF"
+												FrameworkElement.Style="{DynamicResource TweakOptionToggleStyle}"
+												IsChecked="{Binding IsExpanded, Mode=TwoWay}" />
+										</StackPanel>
+										<Grid
+											Row="1"
+											FrameworkElement.Height="0"
+											FrameworkElement.Margin="0,7,0,0"
+											UIElement.ClipToBounds="True"
+											Opacity="0"
+											UIElement.Visibility="Collapsed"
+											ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=ReasoningCheckBox, Path=IsChecked}">
+											<TextBlock
+												TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+												TextBlock.FontSize="14"
+												TextBlock.Foreground="#FFD6D6D6"
+												Opacity="0.8"
+												TextBlock.TextWrapping="Wrap"
+												TextBlock.Text="{Binding Content}" />
+										</Grid>
+									</Grid>
+									<StackPanel
+										FrameworkElement.HorizontalAlignment="Left"
+										Orientation="Horizontal">
+										<FrameworkElement.Style>
+											<Style
+												TargetType="{x:Type StackPanel}">
+												<Setter
+													Property="UIElement.Visibility"
+													Value="Collapsed" />
+												<Style.Triggers>
+													<DataTrigger
+														Value="Generation"
+														Binding="{Binding Kind}">
+														<Setter
+															Property="UIElement.Visibility"
+															Value="Visible" />
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+										<ContentControl
+											ContentControl.ContentTemplate="{StaticResource TweaXActivityAnimationTemplate}"
+											ContentControl.Content="{Binding}" />
+										<TextBlock
+											FrameworkElement.Margin="8,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+											TextBlock.FontSize="14"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource GeneratingTweak}" />
+									</StackPanel>
+								</Grid>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+					<Image
+						FrameworkElement.MaxHeight="360"
+						Image.Stretch="Uniform"
+						FrameworkElement.MaxWidth="{Binding ActualWidth, ElementName=MessageRoot}"
+						Image.Source="{Binding MessageImage}"
+						UIElement.Visibility="{Binding HasMessageImage}" />
+				</StackPanel>
+				<StackPanel
+					FrameworkElement.Margin="0,5,0,5"
+					Orientation="Horizontal">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type StackPanel}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Style.Triggers>
+								<MultiDataTrigger>
+									<MultiDataTrigger.Conditions>
+										<Condition
+											Value="True"
+											Binding="{Binding IsAwaitingResponse}" />
+										<Condition
+											Value="False"
+											Binding="{Binding IsUser}" />
+										<Condition
+											Value="False"
+											Binding="{Binding IsSystemMessage}" />
+										<Condition
+											Value="True"
+											Binding="{Binding IsMessageOnWrite}" />
+										<Condition
+											Value="False"
+											Binding="{Binding IsGenerating}" />
+									</MultiDataTrigger.Conditions>
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</MultiDataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+					<Image
+						FrameworkElement.Width="7"
+						Opacity="0.1"
+						Image.Source="{DynamicResource WhiteCircle}"
+						UIElement.Visibility="Visible">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type Image}">
+								<Style.Triggers>
+									<Trigger
+										Property="UIElement.Visibility"
+										Value="Visible">
+										<TriggerBase.EnterActions>
+											<BeginStoryboard
+												Name="typingOpacityAnimation1">
+												<Storyboard>
+													<DoubleAnimationUsingKeyFrames
+														BeginTime="0:0:0"
+														RepeatBehavior="Forever"
+														Storyboard.TargetProperty="Opacity">
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:0.0"
+															Value="0.1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:0.5"
+															Value="1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:1"
+															Value="0.1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:2"
+															Value="0.1" />
+													</DoubleAnimationUsingKeyFrames>
+												</Storyboard>
+											</BeginStoryboard>
+										</TriggerBase.EnterActions>
+										<TriggerBase.ExitActions>
+											<StopStoryboard
+												BeginStoryboardName="typingOpacityAnimation1" />
+										</TriggerBase.ExitActions>
+									</Trigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</Image>
+					<Image
+						FrameworkElement.Width="7"
+						FrameworkElement.Margin="5,0,0,0"
+						Opacity="0.1"
+						Image.Source="{DynamicResource WhiteCircle}"
+						UIElement.Visibility="Visible">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type Image}">
+								<Style.Triggers>
+									<Trigger
+										Property="UIElement.Visibility"
+										Value="Visible">
+										<TriggerBase.EnterActions>
+											<BeginStoryboard
+												Name="typingOpacityAnimation2">
+												<Storyboard>
+													<DoubleAnimationUsingKeyFrames
+														BeginTime="0:0:0.3"
+														RepeatBehavior="Forever"
+														Storyboard.TargetProperty="Opacity">
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:0.0"
+															Value="0.1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:0.5"
+															Value="1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:1"
+															Value="0.1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:2"
+															Value="0.1" />
+													</DoubleAnimationUsingKeyFrames>
+												</Storyboard>
+											</BeginStoryboard>
+										</TriggerBase.EnterActions>
+										<TriggerBase.ExitActions>
+											<StopStoryboard
+												BeginStoryboardName="typingOpacityAnimation2" />
+										</TriggerBase.ExitActions>
+									</Trigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</Image>
+					<Image
+						FrameworkElement.Width="7"
+						FrameworkElement.Margin="5,0,0,0"
+						Opacity="0.1"
+						Image.Source="{DynamicResource WhiteCircle}"
+						UIElement.Visibility="Visible">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type Image}">
+								<Style.Triggers>
+									<Trigger
+										Property="UIElement.Visibility"
+										Value="Visible">
+										<TriggerBase.EnterActions>
+											<BeginStoryboard
+												Name="typingOpacityAnimation3">
+												<Storyboard>
+													<DoubleAnimationUsingKeyFrames
+														BeginTime="0:0:0.6"
+														RepeatBehavior="Forever"
+														Storyboard.TargetProperty="Opacity">
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:0.0"
+															Value="0.1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:0.5"
+															Value="1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:1"
+															Value="0.1" />
+														<LinearDoubleKeyFrame
+															KeyTime="0:0:2"
+															Value="0.1" />
+													</DoubleAnimationUsingKeyFrames>
+												</Storyboard>
+											</BeginStoryboard>
+										</TriggerBase.EnterActions>
+										<TriggerBase.ExitActions>
+											<StopStoryboard
+												BeginStoryboardName="typingOpacityAnimation3" />
+										</TriggerBase.ExitActions>
+									</Trigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</Image>
+				</StackPanel>
+			</Grid>
+			<StackPanel
+				FrameworkElement.Margin="0,20,0,0"
+				UIElement.Visibility="{Binding HasTweak}">
+				<ItemsControl
+					ItemsControl.ItemsSource="{Binding Tweaks}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<usercontrols:MaintweakUc
+								DataContext="{Binding}" />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</StackPanel>
+		</StackPanel>
+		<StackPanel
+			FrameworkElement.Margin="0,10,10,0"
+			FrameworkElement.HorizontalAlignment="Right"
+			FrameworkElement.VerticalAlignment="Top"
+			Orientation="Horizontal">
+			<Button
+				Name="RenewButton"
+				Click="RenewButton_Click">
+				<Image
+					FrameworkElement.Width="14"
+					Image.Source="{DynamicResource RenewSvg}" />
+				<FrameworkElement.Style>
+					<Style
+						BasedOn="{StaticResource AIButtonStyle}"
+						TargetType="{x:Type Button}">
+						<Style.Triggers>
+							<DataTrigger
+								Value="False"
+								Binding="{Binding IsMessageOnWrite}">
+								<DataTrigger.Setters>
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger.Setters>
+							</DataTrigger>
+							<DataTrigger
+								Value="True"
+								Binding="{Binding IsMessageOnWrite}">
+								<DataTrigger.Setters>
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+								</DataTrigger.Setters>
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</Button>
+			<Button
+				Name="StopButton"
+				Click="StopButton_Click">
+				<Image
+					FrameworkElement.Width="10"
+					Image.Source="{DynamicResource StopSvg}" />
+				<FrameworkElement.Style>
+					<Style
+						BasedOn="{StaticResource AIButtonStyle}"
+						TargetType="{x:Type Button}">
+						<Style.Triggers>
+							<DataTrigger
+								Value="True"
+								Binding="{Binding IsMessageOnWrite}">
+								<DataTrigger.Setters>
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger.Setters>
+							</DataTrigger>
+							<DataTrigger
+								Value="False"
+								Binding="{Binding IsMessageOnWrite}">
+								<DataTrigger.Setters>
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+								</DataTrigger.Setters>
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</Button>
+			<FrameworkElement.Style>
+				<Style
+					TargetType="{x:Type StackPanel}">
+					<Style.Triggers>
+						<DataTrigger
+							Value="False"
+							Binding="{Binding IsUser}">
+							<DataTrigger.Setters>
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Visible" />
+							</DataTrigger.Setters>
+						</DataTrigger>
+						<DataTrigger
+							Value="True"
+							Binding="{Binding IsUser}">
+							<DataTrigger.Setters>
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Collapsed" />
+							</DataTrigger.Setters>
+						</DataTrigger>
+						<DataTrigger
+							Value="True"
+							Binding="{Binding IsSystemMessage}">
+							<DataTrigger.Setters>
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Collapsed" />
+							</DataTrigger.Setters>
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</FrameworkElement.Style>
+		</StackPanel>
+	</Grid>
+</UserControl>

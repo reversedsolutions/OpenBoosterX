@@ -1,0 +1,244 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.Cs2.UserControls.CsgoSettingsCommandsUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Grid
+		FrameworkElement.Margin="0,0,0,5">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.Margin="10">
+				<Grid
+					FrameworkElement.VerticalAlignment="Center">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<StackPanel
+						Grid.Row="0"
+						Grid.Column="0"
+						Orientation="Horizontal">
+						<CheckBox
+							Name="NameCheckBox"
+							Control.Foreground="#FFFFFFFF"
+							RenderOptions.BitmapScalingMode="Fant"
+							FrameworkElement.Style="{DynamicResource CopyableTweakOptionToggleStyle}"
+							ContentControl.Content="{Binding Command, Mode=OneWay}" />
+					</StackPanel>
+					<TextBlock
+						Name="StatusTextBlock"
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Margin="5,0,5,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="15"
+						TextBlock.FontWeight="Medium"
+						Opacity="0"
+						TextAlignment="Right" />
+					<StackPanel
+						Grid.Row="0"
+						Grid.Column="1"
+						Orientation="Horizontal">
+						<Border
+							Grid.Row="0"
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							Border.Background="{x:Static ui:ThemeColors.greenColor}"
+							CornerRadius="5">
+							<TextBlock
+								FrameworkElement.Margin="5,0,5,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="Medium"
+								TextBlock.Foreground="#FF000000"
+								TextBlock.Text="CL"
+								ToolTip="{DynamicResource ClDesc}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50" />
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type Border}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="False"
+											Binding="{Binding IsClient}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Collapsed" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</Border>
+						<Border
+							Grid.Row="0"
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							Border.Background="{x:Static ui:ThemeColors.darkComboColor}"
+							CornerRadius="5">
+							<TextBlock
+								FrameworkElement.Margin="5,0,5,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="Medium"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="SV"
+								ToolTip="{DynamicResource SvDesc}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50" />
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type Border}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="False"
+											Binding="{Binding IsServer}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Collapsed" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</Border>
+						<Border
+							Grid.Row="0"
+							Grid.Column="0"
+							FrameworkElement.Margin="0,0,5,0"
+							Border.Background="{x:Static ui:ThemeColors.redColor}"
+							CornerRadius="5">
+							<TextBlock
+								FrameworkElement.Margin="5,0,5,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="Medium"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="CHEAT"
+								ToolTip="{DynamicResource CheatDesc}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50" />
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type Border}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="False"
+											Binding="{Binding IsCheat}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Collapsed" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</Border>
+					</StackPanel>
+					<StackPanel
+						Grid.Row="0"
+						Grid.Column="3"
+						Orientation="Horizontal">
+						<TextBox
+							Name="OwnValue"
+							Control.Padding="5,0,5,0"
+							FrameworkElement.HorizontalAlignment="Right"
+							Control.FontSize="14"
+							Control.FontWeight="Medium"
+							Control.Foreground="#FF1E1E1E"
+							MaxLines="1"
+							Control.Template="{StaticResource TextBoxBaseControlTemplateForCS}"
+							TextBox.Text="{DynamicResource EnterOwnValue}"
+							TextAlignment="Center"
+							GotFocus="OwnValue_GotFocus"
+							LostFocus="OwnValue_LostFocus" />
+						<Button
+							Name="DefaultCheckBox"
+							FrameworkElement.Height="24"
+							FrameworkElement.Margin="10,0,0,0"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							ContentControl.Content="{DynamicResource AddToAutoexec}"
+							FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+							Click="DefaultCheckBox_Click" />
+					</StackPanel>
+					<StackPanel
+						Grid.Row="2"
+						Grid.Column="0"
+						Grid.ColumnSpan="3"
+						FrameworkElement.Margin="10,5,10,0"
+						Opacity="0"
+						UIElement.Visibility="Collapsed">
+						<StackPanel
+							FrameworkElement.Height="0"
+							FrameworkElement.Margin="0,0,0,5"
+							UIElement.ClipToBounds="True"
+							Opacity="0"
+							Orientation="Horizontal"
+							UIElement.Visibility="Collapsed"
+							ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+							<TextBlock
+								Grid.Row="1"
+								Grid.Column="0"
+								FrameworkElement.Margin="0,5,5,0"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="Medium"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource default}" />
+							<TextBox
+								Grid.Row="1"
+								Grid.Column="1"
+								FrameworkElement.Margin="10,5,5,0"
+								Control.Padding="5,2,5,2"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								Control.VerticalContentAlignment="Center"
+								Control.FontSize="14"
+								Control.FontWeight="Medium"
+								Control.Foreground="#FFDDDDDD"
+								IsReadOnly="True"
+								Control.Template="{DynamicResource ComboColoredTextBoxTemplate}"
+								TextAlignment="Left"
+								TextWrapping="NoWrap"
+								TextBox.Text="{Binding DefaultValue, Mode=OneWay}" />
+						</StackPanel>
+						<TextBlock
+							Grid.Row="1"
+							Grid.Column="0"
+							FrameworkElement.Margin="0,5,0,5"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="Medium"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource Description}" />
+						<TextBlock
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFDDDDDD"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding Description, Mode=OneWay}" />
+					</StackPanel>
+				</Grid>
+			</StackPanel>
+		</Grid>
+	</Grid>
+</UserControl>

@@ -1,0 +1,436 @@
+<UserControl
+	x:Class="BoosterX.Modules.MainPage.UserControls.Todo.TodoUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="WelcomeTodoIconStyle"
+				TargetType="{x:Type mi:MaterialIcon}">
+				<Setter
+					Property="FrameworkElement.Width"
+					Value="22" />
+				<Setter
+					Property="FrameworkElement.Height"
+					Value="22" />
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,2,12,0" />
+				<Setter
+					Property="FrameworkElement.VerticalAlignment"
+					Value="Top" />
+				<Setter
+					Property="Control.Foreground"
+					Value="{x:Static ui:ThemeColors.grayColor}" />
+				<Setter
+					Property="mi:MaterialIcon.Kind"
+					Value="CheckboxBlankCircleOutline" />
+			</Style>
+			<Style
+				x:Key="WelcomeTodoCompletedIconStyle"
+				BasedOn="{StaticResource WelcomeTodoIconStyle}"
+				TargetType="{x:Type mi:MaterialIcon}">
+				<Style.Triggers>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding}">
+						<Setter
+							Property="Control.Foreground"
+							Value="{x:Static ui:ThemeColors.mainColor2}" />
+						<Setter
+							Property="mi:MaterialIcon.Kind"
+							Value="CheckCircle" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Grid
+			FrameworkElement.Margin="20">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+			</Grid.RowDefinitions>
+			<StackPanel
+				Grid.Row="0"
+				Orientation="Horizontal">
+				<TextBlock
+					TextBlock.FontSize="20"
+					TextBlock.FontWeight="SemiBold"
+					TextBlock.Foreground="#FFFFFFFF"
+					TextBlock.Text="{DynamicResource WelcomeTodoTitle}"
+					TextBlock.TextWrapping="Wrap" />
+				<Image
+					FrameworkElement.Margin="10 0 0 0"
+					FrameworkElement.Width="18"
+					FrameworkElement.Height="18"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					RenderOptions.BitmapScalingMode="Fant"
+					ToolTip="{DynamicResource WelcomeTodoDesc}"
+					ToolTipService.BetweenShowDelay="50"
+					ToolTipService.InitialShowDelay="50">
+					<Image.Source>
+						<DrawingImage>
+							<DrawingImage.Drawing>
+								<DrawingGroup
+									ClipGeometry="M0,0 L0,16 L16,16 L16,0 L0,0 Z">
+									<GeometryDrawing
+										Brush="#FFFFFFFF"
+										Geometry="F1 M16,16 M0,0 M8.8,5.6 L7.2,5.6 L7.2,4 L8.8,4 M8.8,12 L7.2,12 L7.2,7.2 L8.8,7.2 M8,0 C6.94943,0 5.90914,0.206926 4.93853,0.608964 C3.96793,1.011 3.08601,1.60028 2.34315,2.34315 C0.842855,3.84344 0,5.87827 0,8 C0,10.1217 0.842855,12.1566 2.34315,13.6569 C3.08601,14.3997 3.96793,14.989 4.93853,15.391 C5.90914,15.7931 6.94943,16 8,16 C10.1217,16 12.1566,15.1571 13.6569,13.6569 C15.1571,12.1566 16,10.1217 16,8 C16,6.94943 15.7931,5.90914 15.391,4.93853 C14.989,3.96793 14.3997,3.08601 13.6569,2.34315 C12.914,1.60028 12.0321,1.011 11.0615,0.608964 C10.0909,0.206926 9.05058,0 8,0 Z" />
+								</DrawingGroup>
+							</DrawingImage.Drawing>
+						</DrawingImage>
+					</Image.Source>
+				</Image>
+			</StackPanel>
+			<ScrollViewer
+				FrameworkElement.Margin="0 15 0 0"
+				Grid.Row="2"
+				ScrollViewer.VerticalScrollBarVisibility="Auto">
+				<StackPanel>
+					<Grid
+						FrameworkElement.Margin="0,0,0,14">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<mi:MaterialIcon
+							Grid.Column="0"
+							FrameworkElement.Style="{StaticResource WelcomeTodoCompletedIconStyle}"
+							DataContext="{Binding StartedOptimization}" />
+						<StackPanel
+							Grid.Column="1">
+							<TextBlock
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource WelcomeTodoStep1Title}"
+								TextBlock.TextWrapping="Wrap" />
+							<TextBlock
+								FrameworkElement.Margin="0,4,0,0"
+								TextBlock.FontSize="13"
+								TextBlock.Foreground="#FFFFFFFF"
+								Opacity="0.65"
+								TextBlock.Text="{DynamicResource WelcomeTodoStep1Desc}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Grid>
+					<Grid
+						FrameworkElement.Margin="0,0,0,14">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<mi:MaterialIcon
+							Grid.Column="0"
+							FrameworkElement.Style="{StaticResource WelcomeTodoCompletedIconStyle}"
+							DataContext="{Binding AppliedOptimization}" />
+						<StackPanel
+							Grid.Column="1">
+							<TextBlock
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource WelcomeTodoStep2Title}"
+								TextBlock.TextWrapping="Wrap" />
+							<TextBlock
+								FrameworkElement.Margin="0,4,0,0"
+								TextBlock.FontSize="13"
+								TextBlock.Foreground="#FFFFFFFF"
+								Opacity="0.65"
+								TextBlock.Text="{DynamicResource WelcomeTodoStep2Desc}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Grid>
+					<Grid
+						FrameworkElement.Margin="0,0,0,14">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<mi:MaterialIcon
+							Grid.Column="0"
+							FrameworkElement.Style="{StaticResource WelcomeTodoCompletedIconStyle}"
+							DataContext="{Binding VisitedBackUp}" />
+						<StackPanel
+							Grid.Column="1">
+							<TextBlock
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource WelcomeTodoStep3Title}"
+								TextBlock.TextWrapping="Wrap" />
+							<TextBlock
+								FrameworkElement.Margin="0,4,0,0"
+								TextBlock.FontSize="13"
+								TextBlock.Foreground="#FFFFFFFF"
+								Opacity="0.65"
+								TextBlock.Text="{DynamicResource WelcomeTodoStep3Desc}"
+								TextBlock.TextWrapping="Wrap" />
+							<Button
+								FrameworkElement.Margin="0,8,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								ContentControl.Content="{DynamicResource WelcomeTodoGoBackUp}"
+								FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+								ButtonBase.Command="{Binding GoToBackUpCommand}" />
+						</StackPanel>
+					</Grid>
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<mi:MaterialIcon
+							Grid.Column="0"
+							FrameworkElement.Style="{StaticResource WelcomeTodoCompletedIconStyle}"
+							DataContext="{Binding VisitedApps}" />
+						<StackPanel
+							Grid.Column="1">
+							<TextBlock
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource WelcomeTodoStep4Title}"
+								TextBlock.TextWrapping="Wrap" />
+							<TextBlock
+								FrameworkElement.Margin="0,4,0,0"
+								TextBlock.FontSize="13"
+								TextBlock.Foreground="#FFFFFFFF"
+								Opacity="0.65"
+								TextBlock.Text="{DynamicResource WelcomeTodoStep4Desc}"
+								TextBlock.TextWrapping="Wrap" />
+							<Button
+								FrameworkElement.Margin="0,8,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								ContentControl.Content="{DynamicResource WelcomeTodoGoApps}"
+								FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+								ButtonBase.Command="{Binding GoToAppsCommand}" />
+						</StackPanel>
+					</Grid>
+					<Grid
+						FrameworkElement.Margin="0,16,0,0"
+						UIElement.Visibility="{Binding ComparisonStepVisibility}">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+						</Grid.ColumnDefinitions>
+						<mi:MaterialIcon
+							Grid.Column="0"
+							FrameworkElement.Width="22"
+							FrameworkElement.Height="22"
+							FrameworkElement.Margin="0,2,12,0"
+							FrameworkElement.VerticalAlignment="Top">
+							<FrameworkElement.Style>
+								<Style
+									TargetType="{x:Type mi:MaterialIcon}">
+									<Setter
+										Property="Control.Foreground"
+										Value="#FFFFCC8A" />
+									<Setter
+										Property="mi:MaterialIcon.Kind"
+										Value="AlertCircleOutline" />
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding ComparisonCompleted}">
+											<Setter
+												Property="Control.Foreground"
+												Value="#FF8DE0A5" />
+											<Setter
+												Property="mi:MaterialIcon.Kind"
+												Value="CheckCircle" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</mi:MaterialIcon>
+						<StackPanel
+							Grid.Column="1">
+							<TextBlock
+								TextBlock.FontSize="15"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource WelcomeTodoComparisonTitle}"
+								TextBlock.TextWrapping="Wrap" />
+							<TextBlock
+								FrameworkElement.Margin="0,4,0,0"
+								TextBlock.FontSize="13"
+								TextBlock.Foreground="#FFFFFFFF"
+								Opacity="0.65"
+								TextBlock.Text="{DynamicResource WelcomeTodoComparisonDesc}"
+								TextBlock.TextWrapping="Wrap" />
+							<StackPanel
+								FrameworkElement.Margin="0,10,0,0"
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									FrameworkElement.Margin="0,0,7,0"
+									FrameworkElement.VerticalAlignment="Center">
+									<FrameworkElement.Style>
+										<Style
+											TargetType="{x:Type mi:MaterialIcon}">
+											<Setter
+												Property="Control.Foreground"
+												Value="#FFFFCC8A" />
+											<Setter
+												Property="mi:MaterialIcon.Kind"
+												Value="AlertCircleOutline" />
+											<Style.Triggers>
+												<DataTrigger
+													Value="True"
+													Binding="{Binding ComparisonRebooted}">
+													<Setter
+														Property="Control.Foreground"
+														Value="#FF8DE0A5" />
+													<Setter
+														Property="mi:MaterialIcon.Kind"
+														Value="CheckCircle" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</FrameworkElement.Style>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="13"
+									TextBlock.Text="{Binding ComparisonRebootStatus}">
+									<FrameworkElement.Style>
+										<Style
+											TargetType="{x:Type TextBlock}">
+											<Setter
+												Property="TextBlock.Foreground"
+												Value="#FFFFCC8A" />
+											<Style.Triggers>
+												<DataTrigger
+													Value="True"
+													Binding="{Binding ComparisonRebooted}">
+													<Setter
+														Property="TextBlock.Foreground"
+														Value="#FF8DE0A5" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</FrameworkElement.Style>
+								</TextBlock>
+							</StackPanel>
+							<StackPanel
+								FrameworkElement.Margin="0,6,0,0"
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									FrameworkElement.Margin="0,0,7,0"
+									FrameworkElement.VerticalAlignment="Center">
+									<FrameworkElement.Style>
+										<Style
+											TargetType="{x:Type mi:MaterialIcon}">
+											<Setter
+												Property="Control.Foreground"
+												Value="#FFFFCC8A" />
+											<Setter
+												Property="mi:MaterialIcon.Kind"
+												Value="AlertCircleOutline" />
+											<Style.Triggers>
+												<DataTrigger
+													Value="True"
+													Binding="{Binding ComparisonDelayElapsed}">
+													<Setter
+														Property="Control.Foreground"
+														Value="#FF8DE0A5" />
+													<Setter
+														Property="mi:MaterialIcon.Kind"
+														Value="CheckCircle" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</FrameworkElement.Style>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="13"
+									TextBlock.Text="{Binding ComparisonDelayStatus}">
+									<FrameworkElement.Style>
+										<Style
+											TargetType="{x:Type TextBlock}">
+											<Setter
+												Property="TextBlock.Foreground"
+												Value="#FFFFCC8A" />
+											<Style.Triggers>
+												<DataTrigger
+													Value="True"
+													Binding="{Binding ComparisonDelayElapsed}">
+													<Setter
+														Property="TextBlock.Foreground"
+														Value="#FF8DE0A5" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</FrameworkElement.Style>
+								</TextBlock>
+							</StackPanel>
+							<TextBlock
+								FrameworkElement.Margin="0,6,0,0"
+								TextBlock.FontSize="13"
+								TextBlock.Foreground="#FF8DE0A5"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Text="{Binding ComparisonResultStatus}"
+								UIElement.Visibility="{Binding ComparisonResultVisibility}" />
+							<Button
+								FrameworkElement.Margin="0,10,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								ContentControl.Content="{DynamicResource WelcomeTodoComparisonRun}"
+								FrameworkElement.Style="{DynamicResource MediumRoundedButtonDarkBlue}"
+								ButtonBase.Command="{Binding RunComparisonBenchmarkCommand}"
+								UIElement.Visibility="{Binding ComparisonRunButtonVisibility}" />
+						</StackPanel>
+					</Grid>
+				</StackPanel>
+			</ScrollViewer>
+			<Grid
+				Row="3"
+				FrameworkElement.Margin="0,16,0,0">
+				<Button
+					FrameworkElement.Height="40"
+					ContentControl.Content="{DynamicResource WelcomeTodoFinish}"
+					Control.FontSize="15"
+					Control.Foreground="#FFFFFFFF"
+					FrameworkElement.Style="{DynamicResource RoundedApplyButtonStyle}"
+					ButtonBase.Command="{Binding FinishCommand}"
+					UIElement.Visibility="{Binding FinishButtonVisibility}" />
+				<Button
+					FrameworkElement.Height="24"
+					FrameworkElement.HorizontalAlignment="Right"
+					FrameworkElement.VerticalAlignment="Bottom"
+					FrameworkElement.Style="{DynamicResource InvisibleButton}"
+					ButtonBase.Command="{Binding SkipCommand}"
+					UIElement.Visibility="{Binding SkipButtonVisibility}">
+					<TextBlock
+						TextBlock.FontSize="13"
+						TextBlock.Foreground="{x:Static ui:ThemeColors.grayColor}"
+						TextBlock.Text="{DynamicResource WelcomeTodoSkip}" />
+				</Button>
+			</Grid>
+		</Grid>
+	</Grid>
+</UserControl>

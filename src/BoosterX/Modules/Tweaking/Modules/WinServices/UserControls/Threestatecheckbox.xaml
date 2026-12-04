@@ -1,0 +1,47 @@
+<UserControl
+	x:Class="BoosterX.Modules.Tweaking.Modules.WinServices.UserControls.Threestatecheckbox" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	FrameworkElement.Height="25"
+	KeyDown="OnKeyDown"
+	KeyUp="OnKeyUp">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="GroupThreeStateSwitchStyle"
+				BasedOn="{StaticResource InitialDashLeftONSwitchStyle}"
+				TargetType="{x:Type CheckBox}" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		FrameworkElement.HorizontalAlignment="Right">
+		<CheckBox
+			Name="Blocked"
+			UIElement.Visibility="Collapsed"
+			Control.Foreground="{Binding IsRed}" />
+		<CheckBox
+			Name="ChBx"
+			Grid.Column="2"
+			FrameworkElement.Margin="0,0,0,0"
+			FrameworkElement.HorizontalAlignment="Center"
+			FrameworkElement.VerticalAlignment="Center"
+			FrameworkElement.Style="{StaticResource GroupThreeStateSwitchStyle}"
+			IsChecked="{Binding IsDisabled}" />
+		<Button
+			FrameworkElement.Width="23"
+			FrameworkElement.Height="20"
+			FrameworkElement.HorizontalAlignment="Left"
+			FrameworkElement.Style="{DynamicResource InvisibleButton}"
+			Click="OnClick" />
+		<Button
+			FrameworkElement.Width="23"
+			FrameworkElement.Height="20"
+			FrameworkElement.HorizontalAlignment="Right"
+			FrameworkElement.Style="{DynamicResource InvisibleButton}"
+			Click="OnClick_2" />
+		<Button
+			FrameworkElement.Width="15"
+			FrameworkElement.Height="20"
+			FrameworkElement.HorizontalAlignment="Center"
+			FrameworkElement.Style="{DynamicResource InvisibleButton}"
+			Click="OnClick_3" />
+	</Grid>
+</UserControl>

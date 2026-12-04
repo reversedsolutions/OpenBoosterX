@@ -1,0 +1,986 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.Ifeo.IfeoPage" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns:conv="clr-namespace:BoosterX.UI.Converters" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Loaded="OnLoaded">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<conv:DebuggerSummaryConverter
+				x:Key="DebuggerSummaryConverter" />
+			<conv:GlobalFlagSummaryConverter
+				x:Key="GlobalFlagSummaryConverter" />
+			<conv:MitigationSummaryConverter
+				x:Key="MitigationSummaryConverter" />
+			<BooleanToVisibilityConverter
+				x:Key="BoolToVisibilityConverter" />
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid
+		FrameworkElement.MaxWidth="890"
+		FrameworkElement.Margin="0,20,20,20">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+			<RowDefinition
+				RowDefinition.Height="Auto" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="Auto" />
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<StackPanel
+			Grid.Row="0"
+			Grid.Column="0"
+			Grid.ColumnSpan="2"
+			FrameworkElement.VerticalAlignment="Center"
+			Orientation="Horizontal">
+			<Button
+				Name="BackButton"
+				FrameworkElement.Width="30"
+				FrameworkElement.Height="30"
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+				ToolTip="{DynamicResource Back}"
+				ToolTipService.BetweenShowDelay="50"
+				ToolTipService.InitialShowDelay="50"
+				Click="BackButton_Click">
+				<mi:MaterialIcon
+					FrameworkElement.Width="25"
+					FrameworkElement.Height="25"
+					Control.Foreground="#FFFFFFFF"
+					Kind="ArrowLeft"
+					RenderOptions.BitmapScalingMode="Fant" />
+			</Button>
+			<TextBlock
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="23"
+				TextBlock.FontWeight="SemiBold"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource IFEO_ManagerTitle}"
+				TextAlignment="Left" />
+			<controls:ArticlePathButton
+				ArticlePath="addons/ifeo-manager" />
+		</StackPanel>
+		<Grid
+			Row="1"
+			Column="0"
+			FrameworkElement.Width="250"
+			FrameworkElement.MaxWidth="250"
+			FrameworkElement.Margin="0,0,20,0">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="Auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+			</Grid.RowDefinitions>
+			<Border
+				Grid.RowSpan="2"
+				FrameworkElement.MaxWidth="250"
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				Grid.Row="0"
+				FrameworkElement.Margin="10,10,10,0">
+				<Button
+					Grid.Row="0"
+					FrameworkElement.Height="30"
+					FrameworkElement.Style="{DynamicResource DarkGrayApplyButtonStyle}"
+					ButtonBase.Command="{Binding CreateCommand}">
+					<TextBlock
+						FrameworkElement.Margin="20,0,20,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource Create}"
+						TextAlignment="Left" />
+				</Button>
+				<Grid
+					FrameworkElement.Margin="0,10,0,0">
+					<TextBox
+						Name="SearchTextBox"
+						Control.FontSize="10"
+						Control.FontWeight="Medium"
+						FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+						ToolTip="{DynamicResource IFEO_SearchTooltip}"
+						TextBox.Text="{Binding ListViewModel.SearchText, UpdateSourceTrigger=PropertyChanged}" />
+					<TextBlock
+						FrameworkElement.Margin="8,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.Foreground="{x:Static ui:ThemeColors.darkComboColor2}"
+						IsHitTestVisible="False"
+						Opacity="0.5"
+						TextBlock.Text="{DynamicResource IFEO_SearchPlaceholder}">
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type TextBlock}">
+								<Setter
+									Property="UIElement.Visibility"
+									Value="Collapsed" />
+								<Style.Triggers>
+									<MultiDataTrigger>
+										<MultiDataTrigger.Conditions>
+											<Condition
+												Value=""
+												Binding="{Binding Text, ElementName=SearchTextBox}" />
+											<Condition
+												Value="False"
+												Binding="{Binding IsKeyboardFocused, ElementName=SearchTextBox}" />
+										</MultiDataTrigger.Conditions>
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Visible" />
+									</MultiDataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+					</TextBlock>
+				</Grid>
+				<CheckBox
+					FrameworkElement.Margin="0,10,0,0"
+					ContentControl.Content="{DynamicResource IFEO_HideDefaultExe}"
+					FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+					ToolTip="{DynamicResource IFEO_HideDefaultExeTooltip}"
+					ButtonBase.Command="{Binding ListViewModel.ToggleHideDefaultExecutablesCommand}"
+					ButtonBase.CommandParameter="{Binding IsChecked, RelativeSource={RelativeSource Self}}"
+					IsChecked="{Binding ListViewModel.HideDefaultExecutables, Mode=TwoWay}" />
+			</StackPanel>
+			<ListBox
+				Grid.Row="1"
+				FrameworkElement.Margin="10"
+				Control.Background="#00FFFFFF"
+				Control.BorderThickness="0"
+				Control.Foreground="#FFFFFFFF"
+				ItemsControl.ItemContainerStyle="{StaticResource VioletListBoxItemStyle}"
+				ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+				ItemsControl.ItemsSource="{Binding ListViewModel.EntriesView}"
+				SelectedItem="{Binding ListViewModel.SelectedEntry}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate
+						DataType="{x:Type ui:ExecutableNameModel}">
+						<Grid
+							FrameworkElement.Margin="10">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+							</Grid.ColumnDefinitions>
+							<StackPanel
+								Grid.Column="0">
+								<TextBlock
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Medium"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.TextTrimming="CharacterEllipsis"
+									TextBlock.Text="{Binding ExecutableName}" />
+								<StackPanel
+									FrameworkElement.Margin="0,4,0,0"
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.Margin="0,0,5,0"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FFBBBBBB"
+										TextBlock.Text="{Binding Debugger, Converter='{StaticResource DebuggerSummaryConverter}'}" />
+									<TextBlock
+										FrameworkElement.Margin="0,0,5,0"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FFBBBBBB"
+										TextBlock.Text="{Binding GlobalFlag, Converter='{StaticResource GlobalFlagSummaryConverter}'}" />
+									<TextBlock
+										FrameworkElement.Margin="0,0,5,0"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FFBBBBBB"
+										TextBlock.Text="{Binding Mitigations, Converter='{StaticResource MitigationSummaryConverter}'}" />
+								</StackPanel>
+							</StackPanel>
+							<Button
+								Grid.Column="1"
+								FrameworkElement.Width="24"
+								FrameworkElement.Height="24"
+								FrameworkElement.HorizontalAlignment="Right"
+								FrameworkElement.VerticalAlignment="Center"
+								FrameworkElement.Style="{DynamicResource TrashButton}"
+								ButtonBase.Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+								ButtonBase.CommandParameter="{Binding}">
+								<mi:MaterialIcon
+									FrameworkElement.Height="20"
+									FrameworkElement.Margin="2,4,2,4"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									Control.Foreground="#FFFFFFFF"
+									Kind="TrashCanOutline" />
+							</Button>
+						</Grid>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ListBox>
+		</Grid>
+		<Grid
+			Row="1"
+			Column="1">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="Auto" />
+				<RowDefinition
+					RowDefinition.Height="*" />
+			</Grid.RowDefinitions>
+			<Grid
+				Row="0"
+				Column="0"
+				FrameworkElement.Margin="0,0,0,10">
+				<Border
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Grid
+					FrameworkElement.Margin="6.5"
+					FrameworkElement.HorizontalAlignment="Stretch"
+					FrameworkElement.VerticalAlignment="Center">
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="auto" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<Grid
+						Row="0">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+						</Grid.ColumnDefinitions>
+						<Button
+							Grid.Column="0"
+							FrameworkElement.Height="36"
+							FrameworkElement.HorizontalAlignment="Right"
+							Control.Background="{x:Static ui:ThemeColors.mainColor}"
+							FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+							ButtonBase.Command="{Binding ApplyCommand}">
+							<ContentControl.Content>
+								<StackPanel
+									FrameworkElement.Margin="10,0,10,0"
+									Orientation="Horizontal">
+									<mi:MaterialIcon
+										Grid.Column="0"
+										FrameworkElement.Width="20"
+										FrameworkElement.Margin="0,0,8,0"
+										Control.Foreground="#FFFFFFFF"
+										Kind="ContentSaveAddOutline" />
+									<TextBlock
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource save}" />
+								</StackPanel>
+							</ContentControl.Content>
+						</Button>
+						<TextBlock
+							Grid.Column="1"
+							FrameworkElement.Margin="10,0,0,0"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="14"
+							TextBlock.Foreground="#FFDDDDDD"
+							TextAlignment="Left"
+							TextBlock.TextWrapping="Wrap"
+							TextBlock.Text="{Binding StatusMessage}" />
+						<Button
+							Grid.Column="2"
+							FrameworkElement.Height="36"
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.HorizontalAlignment="Right"
+							Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+							FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+							ButtonBase.Command="{Binding RefreshCommand}">
+							<ContentControl.Content>
+								<StackPanel
+									FrameworkElement.Margin="10,0,10,0"
+									Orientation="Horizontal">
+									<Image
+										FrameworkElement.Width="15"
+										FrameworkElement.Margin="0,0,8,0"
+										Image.Source="{StaticResource RefreshIcon}" />
+									<TextBlock
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource Update}" />
+								</StackPanel>
+							</ContentControl.Content>
+						</Button>
+					</Grid>
+				</Grid>
+			</Grid>
+			<Grid
+				Row="1">
+				<Border
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<ScrollViewer
+					ScrollViewer.VerticalScrollBarVisibility="Auto">
+					<Border
+						CornerRadius="10">
+						<StackPanel>
+							<Grid
+								FrameworkElement.Margin="20">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="3*" />
+									<ColumnDefinition
+										ColumnDefinition.Width="2*" />
+								</Grid.ColumnDefinitions>
+								<Grid.RowDefinitions>
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+									<RowDefinition
+										RowDefinition.Height="Auto" />
+								</Grid.RowDefinitions>
+								<TextBlock
+									Grid.Row="0"
+									Grid.Column="0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+									TextBlock.Text="{DynamicResource IFEO_GeneralInfo}" />
+								<StackPanel
+									Grid.Row="1"
+									Grid.Column="0">
+									<TextBlock
+										TextBlock.Foreground="#FFBBBBBB"
+										TextBlock.Text="{DynamicResource IFEO_ExecutableNameLabel}" />
+									<TextBox
+										FrameworkElement.Margin="0,5,0,0"
+										Control.FontSize="14"
+										Control.FontWeight="Medium"
+										FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+										ToolTip="{DynamicResource IFEO_ExecutableNameTooltip}"
+										TextBox.Text="{Binding DetailViewModel.EditableEntry.ExecutableName, UpdateSourceTrigger=PropertyChanged}" />
+									<StackPanel
+										FrameworkElement.Margin="0,10,0,0">
+										<StackPanel
+											Orientation="Horizontal">
+											<TextBlock
+												TextBlock.Foreground="#FFBBBBBB"
+												TextBlock.Text="{DynamicResource IFEO_RegistryPathLabel}" />
+											<Image
+												FrameworkElement.Height="16"
+												FrameworkElement.Margin="6,0,0,0"
+												Cursor="Help"
+												Image.Source="{DynamicResource InfoSvg}"
+												ToolTipService.BetweenShowDelay="50"
+												ToolTipService.InitialShowDelay="50">
+												<FrameworkElement.ToolTip>
+													<StackPanel
+														FrameworkElement.MaxWidth="320">
+														<TextBlock
+															TextBlock.Foreground="#FFFFFFFF"
+															TextBlock.Text="{DynamicResource IFEO_RegistryPathInfo}"
+															TextBlock.TextWrapping="Wrap" />
+													</StackPanel>
+												</FrameworkElement.ToolTip>
+											</Image>
+										</StackPanel>
+										<Grid
+											FrameworkElement.Margin="0,5,0,0">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition
+													ColumnDefinition.Width="*" />
+												<ColumnDefinition
+													ColumnDefinition.Width="Auto" />
+											</Grid.ColumnDefinitions>
+											<TextBox
+												Grid.Column="0"
+												Control.FontSize="14"
+												Control.FontWeight="Medium"
+												IsReadOnly="True"
+												FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+												ToolTip="{DynamicResource IFEO_RegistryPathTooltip}"
+												TextBox.Text="{Binding DetailViewModel.RegistryPath, Mode=OneWay}" />
+											<Button
+												Grid.Column="1"
+												FrameworkElement.Margin="6,0,0,0"
+												Control.Padding="10,6"
+												FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+												ButtonBase.Command="{Binding OpenRegistryCommand}">
+												<StackPanel
+													Orientation="Horizontal">
+													<mi:MaterialIcon
+														FrameworkElement.Width="18"
+														FrameworkElement.Height="18"
+														Control.Foreground="#FFFFFFFF"
+														Kind="OpenInNew" />
+												</StackPanel>
+												<FrameworkElement.ToolTip>
+													<ToolTip>
+														<TextBlock
+															TextBlock.Text="{DynamicResource IFEO_OpenRegedit}" />
+													</ToolTip>
+												</FrameworkElement.ToolTip>
+											</Button>
+										</Grid>
+									</StackPanel>
+								</StackPanel>
+								<StackPanel
+									Grid.Row="1"
+									Grid.Column="1"
+									FrameworkElement.Margin="10,0,0,0">
+									<TextBlock
+										TextBlock.Foreground="#FFBBBBBB"
+										TextBlock.Text="{DynamicResource IFEO_TargetBranch}" />
+									<CheckBox
+										ContentControl.Content="WOW6432Node (32-bit)"
+										FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+										IsChecked="{Binding DetailViewModel.EditableEntry.IsFromWow6432Node}" />
+								</StackPanel>
+							</Grid>
+							<Border
+								FrameworkElement.Height="1"
+								FrameworkElement.VerticalAlignment="Top"
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								UIElement.ClipToBounds="False"
+								Opacity="0.5" />
+							<Border
+								FrameworkElement.Margin="20"
+								CornerRadius="20">
+								<StackPanel>
+									<StackPanel
+										FrameworkElement.HorizontalAlignment="Left"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.HorizontalAlignment="Left"
+											FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+											TextBlock.Text="{DynamicResource IFEO_DebuggerTitle}" />
+										<Image
+											FrameworkElement.Height="20"
+											FrameworkElement.Margin="10,0,0,0"
+											Cursor="Help"
+											Image.Source="{DynamicResource InfoSvg}"
+											ToolTipService.BetweenShowDelay="50"
+											ToolTipService.InitialShowDelay="50">
+											<FrameworkElement.ToolTip>
+												<StackPanel
+													FrameworkElement.MaxWidth="320">
+													<TextBlock
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.Text="{DynamicResource IFEO_DebuggerDescription}"
+														TextBlock.TextWrapping="Wrap" />
+												</StackPanel>
+											</FrameworkElement.ToolTip>
+										</Image>
+									</StackPanel>
+									<TextBox
+										FrameworkElement.Margin="0,10,0,0"
+										Control.FontSize="14"
+										Control.FontWeight="Medium"
+										FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+										ToolTip="{DynamicResource IFEO_DebuggerCommandTooltip}"
+										TextBox.Text="{Binding DetailViewModel.EditableEntry.Debugger, UpdateSourceTrigger=PropertyChanged}" />
+									<StackPanel
+										FrameworkElement.Margin="0,8,0,0"
+										Orientation="Horizontal">
+										<CheckBox
+											ContentControl.Content="{DynamicResource IFEO_BlockExecutionPreset}"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.BlockExecutionPreset}" />
+									</StackPanel>
+									<TextBlock
+										FrameworkElement.Margin="0,5,0,0"
+										TextBlock.FontSize="12"
+										TextBlock.Foreground="#FF66B5FF"
+										TextBlock.Text="{Binding DetailViewModel.DebuggerValidationMessage}" />
+									<Grid
+										FrameworkElement.Margin="0,5,0,0"
+										FrameworkElement.VerticalAlignment="Center">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="auto" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<Image
+											Grid.Column="0"
+											FrameworkElement.Height="14"
+											FrameworkElement.HorizontalAlignment="Left"
+											FrameworkElement.VerticalAlignment="Center"
+											Opacity="0.5"
+											Image.Source="{DynamicResource iSvgColor2}" />
+										<TextBlock
+											Grid.Column="1"
+											FrameworkElement.Margin="5,0,0,0"
+											FrameworkElement.HorizontalAlignment="Left"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+											Opacity="0.5"
+											TextBlock.Text="{DynamicResource IFEO_DebuggerHint}"
+											TextBlock.TextWrapping="Wrap" />
+									</Grid>
+								</StackPanel>
+							</Border>
+							<Border
+								FrameworkElement.Height="1"
+								FrameworkElement.VerticalAlignment="Top"
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								UIElement.ClipToBounds="False"
+								Opacity="0.5" />
+							<Border
+								FrameworkElement.Margin="20"
+								CornerRadius="20">
+								<StackPanel>
+									<StackPanel
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.HorizontalAlignment="Left"
+											FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+											TextBlock.Text="{DynamicResource IFEO_PriorityAffinityTitle}" />
+										<Image
+											FrameworkElement.Height="16"
+											FrameworkElement.Margin="6,0,0,0"
+											Cursor="Help"
+											Image.Source="{DynamicResource InfoSvg}"
+											ToolTipService.BetweenShowDelay="50"
+											ToolTipService.InitialShowDelay="50">
+											<FrameworkElement.ToolTip>
+												<StackPanel
+													FrameworkElement.MaxWidth="320">
+													<TextBlock
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.Text="{DynamicResource IFEO_PriorityAffinityDescription}"
+														TextBlock.TextWrapping="Wrap" />
+												</StackPanel>
+											</FrameworkElement.ToolTip>
+										</Image>
+									</StackPanel>
+									<Grid
+										FrameworkElement.Margin="0,10,0,0">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<StackPanel
+											Grid.Column="0">
+											<TextBlock
+												TextBlock.FontSize="14"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="CPU Priority" />
+											<ComboBox
+												FrameworkElement.Height="30"
+												FrameworkElement.Margin="0,5,0,0"
+												DisplayMemberPath="DisplayName"
+												ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+												FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+												ItemsControl.ItemsSource="{Binding DetailViewModel.CpuPriorityOptions}"
+												SelectedItem="{Binding DetailViewModel.SelectedCpuPriority}" />
+										</StackPanel>
+										<StackPanel
+											Grid.Column="1"
+											FrameworkElement.Margin="10,0,0,0">
+											<TextBlock
+												TextBlock.FontSize="14"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="I/O Priority" />
+											<ComboBox
+												FrameworkElement.Height="30"
+												FrameworkElement.Margin="0,5,0,0"
+												DisplayMemberPath="DisplayName"
+												ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+												FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+												ItemsControl.ItemsSource="{Binding DetailViewModel.IoPriorityOptions}"
+												SelectedItem="{Binding DetailViewModel.SelectedIoPriority}" />
+										</StackPanel>
+										<StackPanel
+											Grid.Column="2"
+											FrameworkElement.Margin="10,0,0,0">
+											<TextBlock
+												TextBlock.FontSize="14"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="Page Priority" />
+											<ComboBox
+												FrameworkElement.Height="30"
+												FrameworkElement.Margin="0,5,0,0"
+												DisplayMemberPath="DisplayName"
+												ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+												FrameworkElement.Style="{DynamicResource DefaultComboBoxStyle}"
+												ItemsControl.ItemsSource="{Binding DetailViewModel.PagePriorityOptions}"
+												SelectedItem="{Binding DetailViewModel.SelectedPagePriority}" />
+										</StackPanel>
+									</Grid>
+								</StackPanel>
+							</Border>
+							<Border
+								FrameworkElement.Height="1"
+								FrameworkElement.VerticalAlignment="Top"
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								UIElement.ClipToBounds="False"
+								Opacity="0.5" />
+							<Border
+								FrameworkElement.Margin="20"
+								CornerRadius="20">
+								<StackPanel>
+									<StackPanel
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.HorizontalAlignment="Left"
+											FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+											TextBlock.Text="{DynamicResource IFEO_GlobalFlagTitle}" />
+										<Image
+											FrameworkElement.Height="16"
+											FrameworkElement.Margin="6,0,0,0"
+											Cursor="Help"
+											Image.Source="{DynamicResource InfoSvg}"
+											ToolTipService.BetweenShowDelay="50"
+											ToolTipService.InitialShowDelay="50">
+											<FrameworkElement.ToolTip>
+												<StackPanel
+													FrameworkElement.MaxWidth="320">
+													<TextBlock
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.Text="{DynamicResource IFEO_GlobalFlagDescription}"
+														TextBlock.TextWrapping="Wrap" />
+												</StackPanel>
+											</FrameworkElement.ToolTip>
+										</Image>
+									</StackPanel>
+									<TextBox
+										FrameworkElement.Margin="0,10,0,0"
+										Control.FontSize="14"
+										Control.FontWeight="Medium"
+										FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+										ToolTip="{DynamicResource IFEO_GlobalFlagTooltip}"
+										TextBox.Text="{Binding DetailViewModel.GlobalFlagText, UpdateSourceTrigger=PropertyChanged}" />
+									<ItemsControl
+										FrameworkElement.Margin="0,8,0,0"
+										ItemsControl.ItemsSource="{Binding DetailViewModel.GlobalFlagOptions}">
+										<ItemsControl.ItemsPanel>
+											<ItemsPanelTemplate>
+												<WrapPanel />
+											</ItemsPanelTemplate>
+										</ItemsControl.ItemsPanel>
+										<ItemsControl.ItemTemplate>
+											<DataTemplate>
+												<CheckBox
+													FrameworkElement.Margin="0,0,10,0"
+													FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+													ContentControl.Content="{Binding Name}"
+													IsChecked="{Binding IsChecked, Mode=TwoWay}"
+													ToolTip="{Binding Description}" />
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+									<Grid
+										FrameworkElement.Margin="0,8,0,0">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<Image
+											Grid.Column="0"
+											FrameworkElement.Height="14"
+											FrameworkElement.VerticalAlignment="Top"
+											Image.Source="{DynamicResource iSvgColor2}" />
+										<TextBlock
+											Grid.Column="1"
+											FrameworkElement.Margin="6,0,0,0"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+											Opacity="0.5"
+											TextBlock.Text="{DynamicResource IFEO_GlobalFlagHint}"
+											TextBlock.TextWrapping="Wrap" />
+									</Grid>
+								</StackPanel>
+							</Border>
+							<Border
+								FrameworkElement.Height="1"
+								FrameworkElement.VerticalAlignment="Top"
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								UIElement.ClipToBounds="False"
+								Opacity="0.5" />
+							<Border
+								FrameworkElement.Margin="20"
+								CornerRadius="20">
+								<StackPanel>
+									<StackPanel
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.HorizontalAlignment="Left"
+											FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+											TextBlock.Text="{DynamicResource IFEO_MitigationOptionsTitle}" />
+										<Image
+											FrameworkElement.Height="16"
+											FrameworkElement.Margin="6,0,0,0"
+											Cursor="Help"
+											Image.Source="{DynamicResource InfoSvg}"
+											ToolTipService.BetweenShowDelay="50"
+											ToolTipService.InitialShowDelay="50">
+											<FrameworkElement.ToolTip>
+												<StackPanel
+													FrameworkElement.MaxWidth="320">
+													<TextBlock
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.Text="{DynamicResource IFEO_MitigationDescription}"
+														TextBlock.TextWrapping="Wrap" />
+												</StackPanel>
+											</FrameworkElement.ToolTip>
+										</Image>
+									</StackPanel>
+									<WrapPanel
+										FrameworkElement.Margin="0,10,0,0">
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="DEP"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.DepEnable}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="DEP ATL"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.DepAtlThunkDisable}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="SEHOP"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.SehopEnable}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="Force relocate"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.ForceRelocateImages}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="Bottom-up ASLR"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.BottomUpAslr}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="High entropy"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.HighEntropyAslr}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="CFG"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.ControlFlowGuard}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="Strict handles"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.StrictHandleChecks}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="Win32k disable"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.DisableWin32k}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="No dynamic code"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.DisableDynamicCode}" />
+										<CheckBox
+											FrameworkElement.Margin="0,0,10,0"
+											ContentControl.Content="Extension points"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.Mitigations.DisableExtensionPoints}" />
+									</WrapPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,8,0,0"
+										Orientation="Horizontal">
+										<CheckBox
+											ContentControl.Content="{DynamicResource IFEO_AuditOnlyLabel}"
+											FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+											IsChecked="{Binding DetailViewModel.ShowAuditOnly}" />
+									</StackPanel>
+									<Grid
+										FrameworkElement.Margin="0,5,0,0">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<Image
+											Grid.Column="0"
+											FrameworkElement.Height="14"
+											FrameworkElement.VerticalAlignment="Top"
+											Image.Source="{DynamicResource iSvgColor2}" />
+										<TextBlock
+											Grid.Column="1"
+											FrameworkElement.Margin="6,0,0,0"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+											Opacity="0.5"
+											TextBlock.Text="{DynamicResource IFEO_MitigationAuditHint}"
+											TextBlock.TextWrapping="Wrap" />
+									</Grid>
+								</StackPanel>
+							</Border>
+							<Border
+								FrameworkElement.Height="1"
+								FrameworkElement.VerticalAlignment="Top"
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								UIElement.ClipToBounds="False"
+								Opacity="0.5" />
+							<Border
+								FrameworkElement.Margin="20"
+								CornerRadius="20">
+								<StackPanel>
+									<StackPanel
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.HorizontalAlignment="Left"
+											FrameworkElement.Style="{StaticResource CompactCenteredTitleTextStyle}"
+											TextBlock.Text="{DynamicResource IFEO_SilentExitTitle}" />
+										<Image
+											FrameworkElement.Height="16"
+											FrameworkElement.Margin="6,0,0,0"
+											Cursor="Help"
+											Image.Source="{DynamicResource InfoSvg}"
+											ToolTipService.BetweenShowDelay="50"
+											ToolTipService.InitialShowDelay="50">
+											<FrameworkElement.ToolTip>
+												<StackPanel
+													FrameworkElement.MaxWidth="320">
+													<TextBlock
+														TextBlock.Foreground="#FFFFFFFF"
+														TextBlock.Text="{DynamicResource IFEO_SilentExitDescription}"
+														TextBlock.TextWrapping="Wrap" />
+												</StackPanel>
+											</FrameworkElement.ToolTip>
+										</Image>
+									</StackPanel>
+									<CheckBox
+										FrameworkElement.Margin="0,10,0,0"
+										ContentControl.Content="{DynamicResource IFEO_EnableMonitoring}"
+										FrameworkElement.Style="{StaticResource SmallCheckBoxStyle}"
+										IsChecked="{Binding DetailViewModel.SilentExit.IsEnabled}" />
+									<Grid
+										FrameworkElement.Margin="0,6,0,0">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<StackPanel
+											Grid.Column="0">
+											<TextBlock
+												TextBlock.Foreground="#FFBBBBBB"
+												TextBlock.Text="{DynamicResource IFEO_ReportingModeLabel}" />
+											<TextBox
+												FrameworkElement.Margin="0,5,0,0"
+												Control.FontSize="14"
+												Control.FontWeight="Medium"
+												FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+												ToolTip="{DynamicResource IFEO_ReportingModeTooltip}"
+												TextBox.Text="{Binding DetailViewModel.SilentExit.ReportingMode}" />
+											<TextBlock
+												FrameworkElement.Margin="0,10,0,0"
+												TextBlock.Foreground="#FFBBBBBB"
+												TextBlock.Text="{DynamicResource IFEO_MonitorProcessLabel}" />
+											<TextBox
+												FrameworkElement.Margin="0,5,0,0"
+												Control.FontSize="14"
+												Control.FontWeight="Medium"
+												FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+												ToolTip="{DynamicResource IFEO_MonitorProcessTooltip}"
+												TextBox.Text="{Binding DetailViewModel.SilentExit.MonitorProcess}" />
+										</StackPanel>
+										<StackPanel
+											Grid.Column="1"
+											FrameworkElement.Margin="10,0,0,0">
+											<TextBlock
+												TextBlock.Foreground="#FFBBBBBB"
+												TextBlock.Text="{DynamicResource IFEO_DebuggerTitle}" />
+											<TextBox
+												FrameworkElement.Margin="0,5,0,0"
+												Control.FontSize="14"
+												Control.FontWeight="Medium"
+												FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+												ToolTip="{DynamicResource IFEO_SilentExitDebuggerTooltip}"
+												TextBox.Text="{Binding DetailViewModel.SilentExit.Debugger}" />
+											<TextBlock
+												FrameworkElement.Margin="0,10,0,0"
+												TextBlock.Foreground="#FFBBBBBB"
+												TextBlock.Text="{DynamicResource IFEO_DumpFolderLabel}" />
+											<TextBox
+												FrameworkElement.Margin="0,5,0,0"
+												Control.FontSize="14"
+												Control.FontWeight="Medium"
+												FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+												ToolTip="{DynamicResource IFEO_DumpFolderTooltip}"
+												TextBox.Text="{Binding DetailViewModel.SilentExit.DumpFolder}" />
+											<TextBlock
+												FrameworkElement.Margin="0,10,0,0"
+												TextBlock.Foreground="#FFBBBBBB"
+												TextBlock.Text="{DynamicResource IFEO_TimeoutLabel}" />
+											<TextBox
+												FrameworkElement.Margin="0,5,0,0"
+												Control.FontSize="14"
+												Control.FontWeight="Medium"
+												FrameworkElement.Style="{DynamicResource DarkRoundedTextBoxStyle}"
+												ToolTip="{DynamicResource IFEO_TimeoutTooltip}"
+												TextBox.Text="{Binding DetailViewModel.SilentExit.TimeoutSeconds}" />
+										</StackPanel>
+									</Grid>
+									<Grid
+										FrameworkElement.Margin="0,10,0,0">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+										</Grid.ColumnDefinitions>
+										<Image
+											Grid.Column="0"
+											FrameworkElement.Height="14"
+											FrameworkElement.VerticalAlignment="Top"
+											Image.Source="{DynamicResource iSvgColor2}" />
+										<TextBlock
+											Grid.Column="1"
+											FrameworkElement.Margin="6,0,0,0"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+											Opacity="0.5"
+											TextBlock.Text="{DynamicResource IFEO_SilentExitHint}"
+											TextBlock.TextWrapping="Wrap" />
+									</Grid>
+								</StackPanel>
+							</Border>
+							<Border
+								FrameworkElement.Height="1"
+								FrameworkElement.VerticalAlignment="Top"
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								UIElement.ClipToBounds="False"
+								Opacity="0.5" />
+							<Border
+								FrameworkElement.Margin="20"
+								Padding="10"
+								Border.Background="#FF442222"
+								CornerRadius="10"
+								UIElement.Visibility="{Binding DetailViewModel.IsCriticalExecutable, Converter='{StaticResource BoolToVisibilityConverter}'}">
+								<TextBlock
+									TextBlock.Foreground="#FFFFB3B3"
+									TextBlock.Text="{DynamicResource IFEO_CriticalWarning}"
+									TextBlock.TextWrapping="Wrap" />
+							</Border>
+						</StackPanel>
+					</Border>
+				</ScrollViewer>
+			</Grid>
+		</Grid>
+	</Grid>
+</Page>

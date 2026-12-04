@@ -1,0 +1,361 @@
+<Page
+	x:Class="BoosterX.Modules.Tweaking.Modules.Nvidia.NvidiaPage" xmlns:loading="clr-namespace:BoosterX.Modules.Common.UserControls.Loading" xmlns:views="clr-namespace:BoosterX.Modules.Tweaking.Modules.Nvidia.Views" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:b="clr-namespace:Microsoft.Xaml.Behaviors;assembly=Microsoft.Xaml.Behaviors" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	Title="NvidiaPage">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<Grid
+			Row="0"
+			Column="0"
+			FrameworkElement.Width="625"
+			FrameworkElement.HorizontalAlignment="Left">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.Margin="6.5">
+				<StackPanel
+					FrameworkElement.Margin="0,0,0,0"
+					FrameworkElement.HorizontalAlignment="Stretch"
+					FrameworkElement.VerticalAlignment="Center"
+					Orientation="Horizontal">
+					<Button
+						Name="RevertButton"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="0,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						ToolTip="{DynamicResource NvDefDesc}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50"
+						ButtonBase.Command="{Binding ResetProfileClickCommand}">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource SpeedometerLow}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource default}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+					<Button
+						Name="OptimalButton"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						Control.Background="{x:Static ui:ThemeColors.mainColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						ButtonBase.Command="{Binding OptimalClickCommand}">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource SpeedometerMiddle}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource optimal}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+					<Border
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						Border.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						CornerRadius="14">
+						<StackPanel
+							FrameworkElement.HorizontalAlignment="Center"
+							Orientation="Horizontal">
+							<Button
+								Name="ImportButton"
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="0,0,28,0"
+								FrameworkElement.Style="{DynamicResource InvisibleButton}"
+								ToolTip="{DynamicResource Import}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ButtonBase.Command="{Binding ImportClickCommand}">
+								<Image
+									Image.Source="{DynamicResource ImportSvg}" />
+							</Button>
+							<Border
+								FrameworkElement.Width="2"
+								FrameworkElement.Height="30"
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								CornerRadius="1"
+								Opacity="0.5" />
+							<Button
+								Name="ExportButton"
+								FrameworkElement.Width="15"
+								FrameworkElement.Margin="28,0,0,0"
+								FrameworkElement.Style="{DynamicResource InvisibleButton}"
+								ToolTip="{DynamicResource Export}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50"
+								ButtonBase.Command="{Binding ExportClickCommand}">
+								<Image
+									Image.Source="{DynamicResource ExportSvg}" />
+							</Button>
+						</StackPanel>
+					</Border>
+					<Button
+						Name="RefreshButton"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="4,0,0,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						Click="RefreshButton_Click">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource RefreshIcon}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource update}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+				</StackPanel>
+				<Grid
+					FrameworkElement.Margin="0,6.5,0,0">
+					<StackPanel>
+						<Grid
+							FrameworkElement.VerticalAlignment="Center">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="300" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<Grid
+								FrameworkElement.Margin="0,0,5,0">
+								<ComboBox
+									Name="GamesCombo"
+									FrameworkElement.Width="300"
+									FrameworkElement.Height="0"
+									FrameworkElement.Margin="0,0,0,0"
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Bottom"
+									UIElement.Focusable="False"
+									Control.Foreground="#00FFFFFF"
+									IsTextSearchEnabled="True"
+									ItemsControl.ItemContainerStyle="{DynamicResource DefaultComboBoxItemStyle}"
+									MaxDropDownHeight="200"
+									FrameworkElement.Style="{DynamicResource TransparentComboBoxStyle}"
+									SelectedItem="{Binding CurrentProfile, Mode=OneWay}"
+									SelectionChanged="GamesCombo_SelectionChanged">
+									<ItemsControl.ItemsPanel>
+										<ItemsPanelTemplate>
+											<VirtualizingStackPanel />
+										</ItemsPanelTemplate>
+									</ItemsControl.ItemsPanel>
+									<ItemsControl.ItemTemplate>
+										<DataTemplate>
+											<TextBlock
+												UIElement.Focusable="False"
+												TextBlock.FontSize="16"
+												TextBlock.FontWeight="Medium"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{Binding}" />
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+									<b:Interaction.Triggers>
+										<b:EventTrigger
+											EventName="SelectionChanged">
+											<b:InvokeCommandAction
+												Command="{Binding OnProfileChangedCommand}"
+												CommandParameter="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=ComboBox, Mode=FindAncestor}}" />
+										</b:EventTrigger>
+									</b:Interaction.Triggers>
+								</ComboBox>
+								<Border
+									Border.Background="#FF508BFF"
+									CornerRadius="15"
+									Opacity="0.15" />
+								<TextBox
+									Name="lll"
+									FrameworkElement.Width="300"
+									FrameworkElement.Height="36"
+									Control.Padding="12,0,0,0"
+									Control.HorizontalContentAlignment="Left"
+									Control.VerticalContentAlignment="Center"
+									Control.Background="#00FFFFFF"
+									CaretBrush="{x:Static ui:ThemeColors.mainColor3}"
+									Control.FontSize="16"
+									Control.FontWeight="Regular"
+									Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									Control.Template="{StaticResource ComboColoredTextBoxTemplate2}"
+									TextBox.Text="{DynamicResource SearchGameForSetup}"
+									GotFocus="lll_GotFocus"
+									LostFocus="lll_LostFocus"
+									MouseLeftButtonUp="lll_MouseLeftButtonUp"
+									TextChanged="lll_TextChanged" />
+							</Grid>
+							<TextBlock
+								Grid.Column="1"
+								FrameworkElement.MaxWidth="320"
+								FrameworkElement.Margin="0,0,0,0"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Medium"
+								TextBlock.TextTrimming="CharacterEllipsis"
+								TextBlock.TextWrapping="Wrap"
+								TextBlock.Foreground="{Binding StatusColor}"
+								Opacity="{Binding StatusOpacity}"
+								TextBlock.Text="{Binding StatusText}" />
+						</Grid>
+					</StackPanel>
+				</Grid>
+			</StackPanel>
+		</Grid>
+		<loading:Loadingelements
+			Grid.Row="2"
+			FrameworkElement.VerticalAlignment="Top"
+			Opacity="{Binding AnimationOpacity}"
+			UIElement.Visibility="{Binding AnimationVisibility}" />
+		<Grid
+			Row="1"
+			FrameworkElement.Margin="0,10,0,0"
+			FrameworkElement.HorizontalAlignment="Left">
+			<Border
+				Border.Background="{x:Static ui:ThemeColors.inactiveColor}"
+				CornerRadius="15"
+				Opacity="0.2"
+				RenderOptions.BitmapScalingMode="Fant"
+				ui:IsEnabledHelper.CornerRadius="15"
+				ui:IsEnabledHelper.InvertedRadius="10"
+				ui:IsEnabledHelper.IsEnabled="True"
+				ui:IsEnabledHelper.MainPadding="10,5,10,5"
+				ui:IsEnabledHelper.TopPadding="10,5,10,5"
+				ui:IsEnabledHelper.IsConnected="{Binding ElementName=TipCheckBox, Path=IsChecked}"
+				ui:IsEnabledHelper.MainElement="{Binding ElementName=SingleTipBody}"
+				ui:IsEnabledHelper.TopElement="{Binding ElementName=SingleTipBadge}" />
+			<Grid
+				FrameworkElement.Margin="10,5,10,5">
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+				</Grid.RowDefinitions>
+				<Grid
+					Name="SingleTipBadge"
+					Row="0"
+					FrameworkElement.HorizontalAlignment="Left">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+					</Grid.ColumnDefinitions>
+					<mi:MaterialIcon
+						Grid.Column="0"
+						FrameworkElement.Height="20"
+						Control.Foreground="#FFFFFFFF"
+						Kind="Idea" />
+					<Grid
+						Column="1">
+						<StackPanel
+							Orientation="Horizontal"
+							FrameworkElement.Margin="5,0,15,0">
+							<TextBlock
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource RecommendedToClick}" />
+							<TextBlock
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.HorizontalAlignment="Center"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="14"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+								TextBlock.Text="{DynamicResource optimal}" />
+						</StackPanel>
+						<CheckBox
+							Name="TipCheckBox"
+							Grid.Column="1"
+							IsHitTestVisible="True"
+							FrameworkElement.Style="{DynamicResource EmptyTweaksToggleStyle}" />
+					</Grid>
+				</Grid>
+				<StackPanel
+					Name="SingleTipBody"
+					Grid.Row="1"
+					FrameworkElement.Margin="0,10,0,0"
+					Opacity="0"
+					UIElement.Visibility="Collapsed">
+					<TextBlock
+						FrameworkElement.HorizontalAlignment="Left"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="14"
+						TextBlock.FontWeight="Regular"
+						TextBlock.Foreground="#FFFFFFFF"
+						Opacity="0.9"
+						TextBlock.Text="{DynamicResource NvidiaRecommendation}"
+						TextBlock.TextWrapping="Wrap" />
+					<FrameworkElement.Style>
+						<Style
+							BasedOn="{StaticResource SmoothCollapsibleStackPanelBaseStyle}"
+							TargetType="{x:Type StackPanel}">
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding ElementName=TipCheckBox, Path=IsChecked}">
+									<Setter
+										Property="ui:CurrentAnimationHelper.IsExpanded"
+										Value="True" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+				</StackPanel>
+			</Grid>
+		</Grid>
+		<views:NvListView
+			Grid.Row="2"
+			FrameworkElement.MaxHeight="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=Grid}}"
+			DataContext="{Binding}"
+			Opacity="{Binding MainOpacity}" />
+	</Grid>
+</Page>

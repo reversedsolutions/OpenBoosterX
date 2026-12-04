@@ -1,0 +1,657 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.ProcessX.UserControls.ProcessXAddProcessOverlay" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="Auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid
+			FrameworkElement.Margin="0,0,0,8">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="Auto" />
+				<ColumnDefinition
+					ColumnDefinition.Width="Auto" />
+				<ColumnDefinition
+					ColumnDefinition.Width="Auto" />
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+				<ColumnDefinition
+					ColumnDefinition.Width="Auto" />
+			</Grid.ColumnDefinitions>
+			<RadioButton
+				Grid.Column="0"
+				FrameworkElement.Height="34"
+				ButtonBase.CommandParameter="{x:Static ui:FoundGamesMode.FoundGames}"
+				ButtonBase.Command="{Binding SetAddModeCommand}">
+				<StackPanel
+					FrameworkElement.Margin="5,0,5,0"
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						Control.Foreground="#FFFFFFFF"
+						Kind="Controller" />
+					<TextBlock
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="14"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource ProcessX_AddModeFoundGames}" />
+				</StackPanel>
+				<FrameworkElement.Style>
+					<Style
+						BasedOn="{StaticResource ModeRadioButtonStyle}"
+						TargetType="{x:Type RadioButton}">
+						<Style.Triggers>
+							<DataTrigger
+								Value="{x:Static ui:FoundGamesMode.FoundGames}"
+								Binding="{Binding AddMode}">
+								<Setter
+									Property="ToggleButton.IsChecked"
+									Value="True" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</RadioButton>
+			<RadioButton
+				Grid.Column="1"
+				FrameworkElement.Height="34"
+				ButtonBase.CommandParameter="{x:Static ui:FoundGamesMode.RunningProcesses}"
+				ButtonBase.Command="{Binding SetAddModeCommand}">
+				<StackPanel
+					FrameworkElement.Margin="5,0,5,0"
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						Control.Foreground="#FFFFFFFF"
+						Kind="ListBox" />
+					<TextBlock
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="14"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource ProcessX_AddModeRunning}" />
+				</StackPanel>
+				<FrameworkElement.Style>
+					<Style
+						BasedOn="{StaticResource ModeRadioButtonStyle}"
+						TargetType="{x:Type RadioButton}">
+						<Style.Triggers>
+							<DataTrigger
+								Value="{x:Static ui:FoundGamesMode.RunningProcesses}"
+								Binding="{Binding AddMode}">
+								<Setter
+									Property="ToggleButton.IsChecked"
+									Value="True" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</RadioButton>
+			<RadioButton
+				Grid.Column="2"
+				FrameworkElement.Height="34"
+				ButtonBase.CommandParameter="{x:Static ui:FoundGamesMode.Manual}"
+				ButtonBase.Command="{Binding SetAddModeCommand}">
+				<StackPanel
+					FrameworkElement.Margin="5,0,5,0"
+					Orientation="Horizontal">
+					<mi:MaterialIcon
+						FrameworkElement.Width="16"
+						FrameworkElement.Height="16"
+						Control.Foreground="#FFFFFFFF"
+						Kind="Set" />
+					<TextBlock
+						FrameworkElement.Margin="6"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontSize="14"
+						TextBlock.FontWeight="SemiBold"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource ProcessX_AddModeManual}" />
+				</StackPanel>
+				<FrameworkElement.Style>
+					<Style
+						BasedOn="{StaticResource ModeRadioButtonStyle}"
+						TargetType="{x:Type RadioButton}">
+						<Style.Triggers>
+							<DataTrigger
+								Value="{x:Static ui:FoundGamesMode.Manual}"
+								Binding="{Binding AddMode}">
+								<Setter
+									Property="ToggleButton.IsChecked"
+									Value="True" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</RadioButton>
+			<Button
+				Grid.Column="4"
+				FrameworkElement.Height="34"
+				FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+				ButtonBase.Command="{Binding RefreshAllCommand}">
+				<Grid>
+					<Border
+						Border.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						CornerRadius="10" />
+					<StackPanel
+						FrameworkElement.Margin="8,0,8,0"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							FrameworkElement.Width="16"
+							FrameworkElement.Height="16"
+							Control.Foreground="#FFFFFFFF"
+							Kind="Refresh" />
+						<TextBlock
+							FrameworkElement.Margin="6,0,0,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="14"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource Update}" />
+					</StackPanel>
+				</Grid>
+			</Button>
+		</Grid>
+		<Border
+			Grid.Row="1"
+			FrameworkElement.Margin="0,10,0,0">
+			<Grid>
+				<ScrollViewer
+					ScrollViewer.VerticalScrollBarVisibility="Auto">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type ScrollViewer}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="{x:Static ui:FoundGamesMode.FoundGames}"
+									Binding="{Binding AddMode}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+					<ItemsControl
+						ItemsControl.ItemsSource="{Binding FoundGames}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel />
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Button
+									FrameworkElement.Width="170"
+									FrameworkElement.Height="210"
+									FrameworkElement.Margin="0,0,8,8"
+									Cursor="Hand"
+									ButtonBase.Command="{Binding AddCommand}">
+									<FrameworkElement.Style>
+										<Style
+											BasedOn="{StaticResource InvisibleButton}"
+											TargetType="{x:Type Button}">
+											<Setter
+												Property="Control.Template">
+												<Setter.Value>
+													<ControlTemplate
+														TargetType="{x:Type Button}">
+														<Grid>
+															<Border
+																Border.Background="#FF000000"
+																CornerRadius="20"
+																Opacity="0.6" />
+															<Border
+																Name="BackgroundBorder"
+																FrameworkElement.Width="170"
+																FrameworkElement.Height="210"
+																CornerRadius="16">
+																<Border.Background>
+																	<ImageBrush
+																		Stretch="UniformToFill"
+																		ImageSource="{Binding Icon}" />
+																</Border.Background>
+																<UIElement.Clip>
+																	<RectangleGeometry
+																		RadiusX="16"
+																		RadiusY="16"
+																		Rect="0 0 170 210" />
+																</UIElement.Clip>
+																<UIElement.Effect>
+																	<BlurEffect
+																		x:Name="BlurEffect"
+																		Radius="0" />
+																</UIElement.Effect>
+															</Border>
+															<Border
+																FrameworkElement.Width="170"
+																FrameworkElement.Height="210"
+																CornerRadius="16">
+																<Border.Background>
+																	<LinearGradientBrush
+																		StartPoint="0.5,0"
+																		EndPoint="0.5,1">
+																		<GradientStop
+																			Offset="1"
+																			Color="#FF05070F" />
+																		<GradientStop
+																			Offset="0.8"
+																			Color="#CC05070F" />
+																		<GradientStop
+																			Offset="0.6"
+																			Color="#00000000" />
+																	</LinearGradientBrush>
+																</Border.Background>
+															</Border>
+															<StackPanel
+																FrameworkElement.Margin="15"
+																FrameworkElement.HorizontalAlignment="Left"
+																FrameworkElement.VerticalAlignment="Bottom"
+																Orientation="Vertical">
+																<TextBlock
+																	FrameworkElement.VerticalAlignment="Center"
+																	TextBlock.FontSize="16"
+																	TextBlock.FontWeight="Medium"
+																	TextBlock.Foreground="#FFFFFFFF"
+																	TextAlignment="Left"
+																	TextBlock.TextTrimming="CharacterEllipsis"
+																	TextBlock.Text="{Binding Name}" />
+																<TextBlock
+																	FrameworkElement.HorizontalAlignment="Left"
+																	FrameworkElement.VerticalAlignment="Center"
+																	TextBlock.FontSize="14"
+																	TextBlock.FontWeight="Regular"
+																	TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+																	Opacity="0.8"
+																	TextAlignment="Left"
+																	TextBlock.TextTrimming="CharacterEllipsis"
+																	TextBlock.Text="{Binding FoundIn}" />
+																<TextBlock
+																	FrameworkElement.Margin="0,2,0,0"
+																	TextBlock.FontSize="12"
+																	TextBlock.Foreground="#80FFFFFF"
+																	TextBlock.TextTrimming="CharacterEllipsis"
+																	TextBlock.Text="{Binding ProcessPath}" />
+															</StackPanel>
+															<StackPanel
+																Name="AddButton"
+																FrameworkElement.Margin="0,0,0,50"
+																FrameworkElement.HorizontalAlignment="Center"
+																FrameworkElement.VerticalAlignment="Center"
+																Opacity="0">
+																<TextBlock
+																	Name="AddGameTextBlock"
+																	FrameworkElement.VerticalAlignment="Center"
+																	TextBlock.FontSize="16"
+																	TextBlock.FontWeight="SemiBold"
+																	TextBlock.Foreground="#FFFFFFFF"
+																	TextBlock.Text="{DynamicResource add}"
+																	TextAlignment="Left" />
+																<Image
+																	FrameworkElement.Width="26"
+																	FrameworkElement.Margin="0,5,0,0"
+																	RenderOptions.BitmapScalingMode="Fant"
+																	Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/Plus.png" />
+															</StackPanel>
+														</Grid>
+														<ControlTemplate.Triggers>
+															<DataTrigger
+																Value="True"
+																Binding="{Binding IsAdded}">
+																<Setter
+																	TargetName="AddGameTextBlock"
+																	Value="{StaticResource added}"
+																	Property="TextBlock.Text" />
+																<Setter
+																	Property="UIElement.IsEnabled"
+																	Value="False" />
+															</DataTrigger>
+															<EventTrigger
+																RoutedEvent="MouseEnter">
+																<BeginStoryboard>
+																	<Storyboard>
+																		<DoubleAnimation
+																			Storyboard.TargetName="AddButton"
+																			Storyboard.TargetProperty="Opacity"
+																			To="1"
+																			Duration="0:0:0.2" />
+																		<DoubleAnimation
+																			Storyboard.TargetName="BackgroundBorder"
+																			Storyboard.TargetProperty="Opacity"
+																			To="0.4"
+																			Duration="0:0:0.2" />
+																		<DoubleAnimation
+																			Storyboard.TargetName="BlurEffect"
+																			Storyboard.TargetProperty="Radius"
+																			To="10"
+																			Duration="0:0:0.2" />
+																	</Storyboard>
+																</BeginStoryboard>
+															</EventTrigger>
+															<EventTrigger
+																RoutedEvent="MouseLeave">
+																<BeginStoryboard>
+																	<Storyboard>
+																		<DoubleAnimation
+																			Storyboard.TargetName="AddButton"
+																			Storyboard.TargetProperty="Opacity"
+																			To="0"
+																			Duration="0:0:0.2" />
+																		<DoubleAnimation
+																			Storyboard.TargetName="BackgroundBorder"
+																			Storyboard.TargetProperty="Opacity"
+																			To="1"
+																			Duration="0:0:0.2" />
+																		<DoubleAnimation
+																			Storyboard.TargetName="BlurEffect"
+																			Storyboard.TargetProperty="Radius"
+																			To="0"
+																			Duration="0:0:0.2" />
+																	</Storyboard>
+																</BeginStoryboard>
+															</EventTrigger>
+														</ControlTemplate.Triggers>
+													</ControlTemplate>
+												</Setter.Value>
+											</Setter>
+										</Style>
+									</FrameworkElement.Style>
+								</Button>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+				<ScrollViewer
+					ScrollViewer.VerticalScrollBarVisibility="Auto">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type ScrollViewer}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="{x:Static ui:FoundGamesMode.RunningProcesses}"
+									Binding="{Binding AddMode}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+					<ItemsControl
+						ItemsControl.ItemsSource="{Binding RunningProcesses}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Grid
+									FrameworkElement.Margin="0,0,0,10">
+									<Border
+										Border.Background="#FF000000"
+										CornerRadius="12"
+										Opacity="0.6" />
+									<Grid
+										FrameworkElement.Margin="10">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<Border
+											FrameworkElement.Width="36"
+											FrameworkElement.Height="36"
+											FrameworkElement.HorizontalAlignment="Center"
+											FrameworkElement.VerticalAlignment="Center"
+											Border.Background="#22FFFFFF"
+											CornerRadius="6">
+											<UIElement.Clip>
+												<RectangleGeometry
+													RadiusX="6"
+													RadiusY="6"
+													Rect="0 0 36 36" />
+											</UIElement.Clip>
+											<Image
+												FrameworkElement.Width="36"
+												FrameworkElement.Height="36"
+												RenderOptions.BitmapScalingMode="Fant"
+												Image.Stretch="Uniform"
+												Image.Source="{Binding Icon}" />
+										</Border>
+										<StackPanel
+											Grid.Column="1"
+											FrameworkElement.Margin="10,0,0,0">
+											<TextBlock
+												TextBlock.FontSize="16"
+												TextBlock.FontWeight="SemiBold"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{Binding ExeName}" />
+											<TextBlock
+												FrameworkElement.Margin="0,2,0,0"
+												TextBlock.FontSize="12"
+												TextBlock.Foreground="#80FFFFFF"
+												TextBlock.TextTrimming="CharacterEllipsis"
+												TextBlock.Text="{Binding ProcessPath}" />
+										</StackPanel>
+										<Button
+											Name="AddButton"
+											Grid.Column="2"
+											Opacity="0"
+											FrameworkElement.Style="{StaticResource InvisibleButton}"
+											ButtonBase.Command="{Binding AddCommand}">
+											<StackPanel
+												FrameworkElement.Margin="10,0,10,0"
+												FrameworkElement.HorizontalAlignment="Right"
+												FrameworkElement.VerticalAlignment="Center"
+												Orientation="Horizontal">
+												<Image
+													FrameworkElement.Width="23"
+													FrameworkElement.Margin="0,0,5,0"
+													RenderOptions.BitmapScalingMode="Fant"
+													Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/Plus.png" />
+												<TextBlock
+													Name="AddGameTextBlock"
+													FrameworkElement.VerticalAlignment="Center"
+													TextBlock.FontSize="16"
+													TextBlock.FontWeight="SemiBold"
+													TextBlock.Foreground="#FFFFFFFF"
+													TextBlock.Text="{DynamicResource add}"
+													TextAlignment="Left" />
+											</StackPanel>
+										</Button>
+									</Grid>
+								</Grid>
+								<DataTemplate.Triggers>
+									<EventTrigger
+										RoutedEvent="MouseEnter">
+										<BeginStoryboard>
+											<Storyboard>
+												<DoubleAnimation
+													Storyboard.TargetName="AddButton"
+													Storyboard.TargetProperty="Opacity"
+													To="1"
+													Duration="0:0:0.2" />
+											</Storyboard>
+										</BeginStoryboard>
+									</EventTrigger>
+									<EventTrigger
+										RoutedEvent="MouseLeave">
+										<BeginStoryboard>
+											<Storyboard>
+												<DoubleAnimation
+													Storyboard.TargetName="AddButton"
+													Storyboard.TargetProperty="Opacity"
+													To="0"
+													Duration="0:0:0.2" />
+											</Storyboard>
+										</BeginStoryboard>
+									</EventTrigger>
+								</DataTemplate.Triggers>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+				<Grid
+					FrameworkElement.Margin="0,15,0,0"
+					FrameworkElement.VerticalAlignment="Top">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type Grid}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="{x:Static ui:FoundGamesMode.Manual}"
+									Binding="{Binding AddMode}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+					<Grid>
+						<Border
+							Border.Background="#FF000000"
+							CornerRadius="15"
+							Opacity="0.6" />
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+								<RowDefinition
+									RowDefinition.Height="Auto" />
+							</Grid.RowDefinitions>
+							<Grid
+								FrameworkElement.Margin="10">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+								</Grid.ColumnDefinitions>
+								<mi:MaterialIcon
+									Grid.Column="0"
+									FrameworkElement.Height="16"
+									FrameworkElement.Margin="5,0,0,0"
+									Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									Kind="ApplicationBracesOutline" />
+								<TextBox
+									Name="ManualExeTextBox"
+									Grid.Column="1"
+									FrameworkElement.Margin="10,0,0,0"
+									Control.HorizontalContentAlignment="Left"
+									Control.VerticalContentAlignment="Center"
+									ui:DependencyObjectHelper.Enabled="True"
+									Control.Background="#00FFFFFF"
+									CaretBrush="{x:Static ui:ThemeColors.mainColor3}"
+									Control.FontSize="18"
+									Control.FontWeight="Regular"
+									Control.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									Opacity="0.5"
+									Control.Template="{StaticResource TextBoxTranparentControlTemplate}"
+									TextBox.Text="{Binding ManualExeNameOrPath, UpdateSourceTrigger=PropertyChanged}"
+									GotFocus="ManualExeTextBox_GotFocus"
+									LostFocus="ManualExeTextBox_LostFocus" />
+								<Button
+									Grid.Column="2"
+									FrameworkElement.Height="20"
+									FrameworkElement.Margin="15,0,0,0"
+									FrameworkElement.HorizontalAlignment="Center"
+									Control.Foreground="#FFFFFFFF"
+									RenderOptions.BitmapScalingMode="Fant"
+									FrameworkElement.Style="{DynamicResource ActivateButtonStyle}"
+									ButtonBase.Command="{Binding AddManualCommand}">
+									<TextBlock
+										FrameworkElement.Margin="10,0,10,0"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource add}"
+										TextBlock.TextWrapping="Wrap" />
+								</Button>
+							</Grid>
+							<Border
+								Grid.Row="1"
+								FrameworkElement.Height="1"
+								FrameworkElement.VerticalAlignment="Top"
+								Border.Background="{x:Static ui:ThemeColors.inactiveColor2}"
+								UIElement.ClipToBounds="False"
+								Cursor="Hand"
+								Opacity="0.5" />
+							<Grid
+								Row="2"
+								Column="0"
+								ColumnSpan="3"
+								FrameworkElement.Margin="10">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+									<ColumnDefinition
+										ColumnDefinition.Width="auto" />
+								</Grid.ColumnDefinitions>
+								<mi:MaterialIcon
+									Grid.Row="1"
+									Grid.Column="0"
+									FrameworkElement.Height="16"
+									FrameworkElement.Margin="5,0,0,0"
+									Control.Foreground="#FFFFFFFF"
+									Kind="FolderFileOutline" />
+								<TextBlock
+									Grid.Row="1"
+									Grid.Column="1"
+									FrameworkElement.Margin="12,0,0,0"
+									FrameworkElement.VerticalAlignment="Bottom"
+									TextBlock.FontSize="18"
+									TextBlock.Foreground="#FFDDDDDD"
+									TextBlock.Text="{DynamicResource ProcessX_ManualBrowseHint}"
+									TextBlock.TextWrapping="Wrap" />
+								<Button
+									Grid.Row="1"
+									Grid.Column="2"
+									FrameworkElement.Height="20"
+									FrameworkElement.Margin="15,0,0,0"
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Bottom"
+									Control.Foreground="#FFFFFFFF"
+									RenderOptions.BitmapScalingMode="Fant"
+									FrameworkElement.Style="{DynamicResource ActivateButtonStyle}"
+									ButtonBase.Command="{Binding ChooseManually}">
+									<TextBlock
+										FrameworkElement.Margin="10,0,10,0"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="14"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource choose}"
+										TextBlock.TextWrapping="Wrap" />
+								</Button>
+							</Grid>
+						</Grid>
+					</Grid>
+				</Grid>
+			</Grid>
+		</Border>
+	</Grid>
+</UserControl>

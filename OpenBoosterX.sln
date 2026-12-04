@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoosterX", "src\BoosterX\BoosterX.csproj", "{5A80F2A3-2DF9-48A7-886C-5684CA8E20E3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NvNative", "src\NvNative\NvNative.csproj", "{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34147}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PIManagerX", "src\PIManagerX\PIManagerX.csproj", "{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34148}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5A80F2A3-2DF9-48A7-886C-5684CA8E20E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A80F2A3-2DF9-48A7-886C-5684CA8E20E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A80F2A3-2DF9-48A7-886C-5684CA8E20E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A80F2A3-2DF9-48A7-886C-5684CA8E20E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34147}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34147}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34147}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34147}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34148}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34148}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34148}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9D5FE40-49CC-4E8E-BFA3-7D0E75A34148}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,156 @@
+<Page
+	x:Class="BoosterX.Modules.AppFeatures.Modules.InternetTest.Pages.InternetFirstPage" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	Title="InternetFirstPage">
+	<Grid
+		Row="1"
+		FrameworkElement.Width="880"
+		FrameworkElement.Height="650"
+		FrameworkElement.HorizontalAlignment="Center"
+		FrameworkElement.VerticalAlignment="Center">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="*" />
+			<RowDefinition
+				RowDefinition.Height="auto" />
+		</Grid.RowDefinitions>
+		<Border
+			Grid.Row="0"
+			Grid.RowSpan="1"
+			Grid.Column="0"
+			Grid.ColumnSpan="2"
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Border
+			Grid.Row="1"
+			Grid.RowSpan="1"
+			Grid.Column="0"
+			Grid.ColumnSpan="2"
+			FrameworkElement.Margin="0,20,0,0"
+			CornerRadius="20" />
+		<Image
+			Grid.Row="1"
+			Grid.RowSpan="1"
+			Grid.Column="0"
+			Grid.ColumnSpan="2"
+			FrameworkElement.Margin="0,20,0,0"
+			SnapsToDevicePixels="True"
+			Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images/InternetTest/InternetTestBackground.jpeg"
+			Image.Stretch="Fill">
+			<UIElement.Clip>
+				<RectangleGeometry
+					x:Name="RectangeForCorner"
+					RadiusX="20"
+					RadiusY="20"
+					Rect="0,0,880,314" />
+			</UIElement.Clip>
+		</Image>
+		<Grid
+			Row="1"
+			RowSpan="1"
+			Column="0"
+			ColumnSpan="2"
+			FrameworkElement.Margin="0,20,0,0">
+			<Grid
+				FrameworkElement.Width="144"
+				FrameworkElement.Margin="79,84,0,0"
+				FrameworkElement.HorizontalAlignment="Left">
+				<TextBlock
+					FrameworkElement.Margin="0,0,0,0"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Medium"
+					TextBlock.Foreground="#FFFFFFFF"
+					RenderOptions.BitmapScalingMode="Fant"
+					SnapsToDevicePixels="True"
+					TextBlock.Text="{DynamicResource Client}"
+					TextAlignment="Center"
+					TextBlock.TextWrapping="Wrap" />
+			</Grid>
+			<Grid
+				FrameworkElement.Width="147"
+				FrameworkElement.Margin="664,84,0,0"
+				FrameworkElement.HorizontalAlignment="Left">
+				<TextBlock
+					FrameworkElement.Margin="0,0,0,0"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Medium"
+					TextBlock.Foreground="#FFFFFFFF"
+					SnapsToDevicePixels="True"
+					TextBlock.Text="{DynamicResource Server}"
+					TextAlignment="Center"
+					TextBlock.TextWrapping="Wrap" />
+			</Grid>
+			<Grid
+				FrameworkElement.Margin="12,84,0,0"
+				FrameworkElement.HorizontalAlignment="Center">
+				<TextBlock
+					FrameworkElement.Margin="0,0,0,0"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Medium"
+					TextBlock.Foreground="#FFFFFFFF"
+					SnapsToDevicePixels="True"
+					TextBlock.Text="{DynamicResource DataExchange}"
+					TextAlignment="Center"
+					TextBlock.TextWrapping="Wrap" />
+			</Grid>
+		</Grid>
+		<StackPanel
+			Grid.Row="0"
+			Grid.Column="0"
+			FrameworkElement.Margin="20"
+			FrameworkElement.HorizontalAlignment="Left"
+			FrameworkElement.VerticalAlignment="Top"
+			Orientation="Vertical">
+			<TextBlock
+				TextBlock.FontSize="20"
+				TextBlock.FontWeight="SemiBold"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource InternetTestDesc}"
+				TextAlignment="Left"
+				TextBlock.TextWrapping="Wrap" />
+			<TextBlock
+				FrameworkElement.Margin="0,20,0,0"
+				TextBlock.FontSize="16"
+				TextBlock.FontWeight="Regular"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource InternetTestDesc2}"
+				TextAlignment="Left"
+				TextBlock.TextWrapping="Wrap" />
+		</StackPanel>
+		<StackPanel
+			Grid.Row="0"
+			Grid.Column="0"
+			FrameworkElement.Margin="20"
+			FrameworkElement.HorizontalAlignment="Left"
+			FrameworkElement.VerticalAlignment="Bottom"
+			Orientation="Horizontal">
+			<Button
+				FrameworkElement.Height="40"
+				FrameworkElement.Style="{StaticResource ApplyButtonStyle}"
+				Click="OnClick">
+				<StackPanel
+					FrameworkElement.Margin="20,0,20,0"
+					Orientation="Horizontal">
+					<TextBlock
+						TextBlock.FontSize="16"
+						TextBlock.FontWeight="Medium"
+						TextBlock.Foreground="#FFFFFFFF"
+						TextBlock.Text="{DynamicResource continue}"
+						TextAlignment="Left"
+						TextBlock.TextWrapping="Wrap" />
+				</StackPanel>
+			</Button>
+			<CheckBox
+				FrameworkElement.Margin="10,0,0,0"
+				ContentControl.Content="{DynamicResource DoNotShow}"
+				IsChecked="False"
+				FrameworkElement.Style="{StaticResource StandardCheckBoxStyle}"
+				Checked="OnChecked"
+				Unchecked="OnUnchecked" />
+		</StackPanel>
+	</Grid>
+</Page>

@@ -1,0 +1,309 @@
+<UserControl
+	x:Class="BoosterX.Modules.Backup.Views.WindowshistoryView" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="50" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid>
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<Grid
+				FrameworkElement.Margin="7">
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						ColumnDefinition.Width="Auto" />
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="Auto" />
+				</Grid.ColumnDefinitions>
+				<Button
+					FrameworkElement.Height="36"
+					Control.Background="{x:Static ui:ThemeColors.mainColor}"
+					ButtonBase.Command="{Binding CreateWindowsRestorePoint}">
+					<FrameworkElement.Style>
+						<Style
+							BasedOn="{StaticResource TweakingTopButton}"
+							TargetType="{x:Type Button}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding IsSystemRestoreReady}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding IsWindowsRestoreLoading}">
+									<Setter
+										Property="UIElement.IsEnabled"
+										Value="False" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+					<StackPanel
+						FrameworkElement.Margin="10,0"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							FrameworkElement.Width="15"
+							FrameworkElement.Margin="0,0,8,0"
+							Control.Foreground="#FFFFFFFF"
+							Kind="Restore" />
+						<TextBlock
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource WindowsRestoreCreatePoint}" />
+					</StackPanel>
+				</Button>
+				<TextBlock
+					Grid.Column="1"
+					FrameworkElement.Margin="7,0"
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Medium"
+					TextBlock.TextTrimming="CharacterEllipsis"
+					TextBlock.TextWrapping="Wrap"
+					TextBlock.Foreground="{Binding StatusColor}"
+					Opacity="{Binding StatusOpacity}"
+					TextBlock.Text="{Binding StatusText}" />
+				<Button
+					Grid.Column="2"
+					FrameworkElement.Height="36"
+					Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+					ButtonBase.Command="{Binding RefreshWindowsRestorePoints}">
+					<FrameworkElement.Style>
+						<Style
+							BasedOn="{StaticResource TweakingTopButton}"
+							TargetType="{x:Type Button}">
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding IsWindowsRestoreLoading}">
+									<Setter
+										Property="UIElement.IsEnabled"
+										Value="False" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+					<StackPanel
+						FrameworkElement.Margin="10,0"
+						Orientation="Horizontal">
+						<Image
+							FrameworkElement.Width="15"
+							FrameworkElement.Margin="0,0,8,0"
+							Image.Source="{DynamicResource RefreshIcon}" />
+						<TextBlock
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource Update}" />
+					</StackPanel>
+				</Button>
+			</Grid>
+		</Grid>
+		<ScrollViewer
+			Grid.Row="1"
+			FrameworkElement.Margin="0,10,0,0"
+			ScrollViewer.VerticalScrollBarVisibility="Auto">
+			<StackPanel>
+				<Grid
+					FrameworkElement.Margin="0,0,0,10">
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type Grid}">
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding IsSystemRestoreReady}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Collapsed" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+					<Border
+						Border.Background="#FF000000"
+						CornerRadius="20"
+						Opacity="0.6" />
+					<Grid
+						FrameworkElement.Margin="20">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="Auto" />
+						</Grid.ColumnDefinitions>
+						<StackPanel>
+							<TextBlock
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource WindowsRestoreUnavailableTitle}" />
+							<TextBlock
+								FrameworkElement.Margin="0,7,20,0"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								Opacity="0.5"
+								TextBlock.Text="{DynamicResource WindowsRestoreUnavailableDesc}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+						<Button
+							Grid.Column="1"
+							FrameworkElement.Height="36"
+							FrameworkElement.MinWidth="160"
+							ContentControl.Content="{DynamicResource WindowsRestoreConfigure}"
+							ButtonBase.Command="{Binding EnableWindowsSystemRestore}">
+							<FrameworkElement.Style>
+								<Style
+									BasedOn="{StaticResource MediumRoundedButtonBlue}"
+									TargetType="{x:Type Button}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding IsWindowsRestoreLoading}">
+											<Setter
+												Property="UIElement.IsEnabled"
+												Value="False" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</Button>
+					</Grid>
+				</Grid>
+				<StackPanel>
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type StackPanel}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding IsSystemRestoreReady}">
+									<Setter
+										Property="UIElement.Visibility"
+										Value="Visible" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+					<ItemsControl
+						Name="WindowsRestoreItems"
+						ItemsControl.ItemsSource="{Binding WindowsRestorePoints}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Grid
+									FrameworkElement.Margin="0,0,0,10">
+									<Border
+										Border.Background="#FF000000"
+										CornerRadius="20"
+										Opacity="0.6" />
+									<Grid
+										FrameworkElement.Margin="15">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition
+												ColumnDefinition.Width="*" />
+											<ColumnDefinition
+												ColumnDefinition.Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<StackPanel>
+											<TextBlock
+												TextBlock.FontSize="16"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.TextWrapping="Wrap"
+												TextBlock.Text="{Binding Description}" />
+											<StackPanel
+												FrameworkElement.Margin="0,6,0,0"
+												Orientation="Horizontal">
+												<TextBlock
+													TextBlock.FontSize="16"
+													TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+													Opacity="0.5"
+													TextBlock.Text="{Binding DateCreated}" />
+												<TextBlock
+													FrameworkElement.Margin="10,0,0,0"
+													TextBlock.FontSize="16"
+													TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+													Opacity="0.5"
+													TextBlock.Text="{Binding RestorePointType}" />
+											</StackPanel>
+										</StackPanel>
+										<StackPanel
+											Grid.Column="1"
+											FrameworkElement.Height="40"
+											FrameworkElement.VerticalAlignment="Center"
+											Orientation="Horizontal">
+											<Button
+												FrameworkElement.Margin="10,0"
+												FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+												ToolTip="{DynamicResource Delete}"
+												ButtonBase.Command="{Binding Delete}">
+												<mi:MaterialIcon
+													FrameworkElement.Margin="5"
+													Control.Foreground="#FFFFFFFF"
+													Kind="TrashCanOutline" />
+											</Button>
+											<Button
+												FrameworkElement.Height="30"
+												FrameworkElement.MinWidth="100"
+												FrameworkElement.Margin="10,5,0,5"
+												ContentControl.Content="{DynamicResource WindowsRestoreAction}"
+												FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+												ButtonBase.Command="{Binding Restore}" />
+										</StackPanel>
+									</Grid>
+								</Grid>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+					<Grid>
+						<FrameworkElement.Style>
+							<Style
+								TargetType="{x:Type Grid}">
+								<Style.Triggers>
+									<DataTrigger
+										Value="True"
+										Binding="{Binding ElementName=WindowsRestoreItems, Path=HasItems}">
+										<Setter
+											Property="UIElement.Visibility"
+											Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</FrameworkElement.Style>
+						<Border
+							Border.Background="#FF000000"
+							CornerRadius="20"
+							Opacity="0.6" />
+						<StackPanel
+							FrameworkElement.Margin="18">
+							<TextBlock
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource WindowsRestoreEmptyTitle}" />
+							<TextBlock
+								FrameworkElement.Margin="0,5,0,0"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								TextBlock.Text="{DynamicResource WindowsRestoreEmptyDesc}" />
+						</StackPanel>
+					</Grid>
+				</StackPanel>
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</UserControl>

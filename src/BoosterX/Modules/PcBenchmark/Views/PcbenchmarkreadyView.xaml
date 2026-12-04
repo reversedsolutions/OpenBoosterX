@@ -1,0 +1,471 @@
+<UserControl
+	x:Class="BoosterX.Modules.PcBenchmark.Views.PcbenchmarkreadyView" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	Control.HorizontalContentAlignment="Stretch"
+	Control.VerticalContentAlignment="Stretch"
+	Control.FontFamily="{DynamicResource GlobalFontFamily}">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<BooleanToVisibilityConverter
+				x:Key="BoolToVisibility" />
+			<FontFamily
+				x:Key="PcBenchmarkMetricFontFamily">Consolas, Courier New, /BoosterX;component/Resources/Assets/Fonts/#Jost</FontFamily>
+			<Style
+				x:Key="PcBenchmarkCard"
+				TargetType="{x:Type Border}">
+				<Setter
+					Property="Border.Padding"
+					Value="18" />
+				<Setter
+					Property="Border.Background"
+					Value="#99000000" />
+				<Setter
+					Property="Border.CornerRadius"
+					Value="20" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkSectionTitle"
+				BasedOn="{StaticResource CompactCenteredTitleTextStyle}"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.HorizontalAlignment"
+					Value="Left" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="18" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Bold" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFFFFFFF" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkMetricLabel"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="13" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="SemiBold" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFAFC0FF" />
+				<Setter
+					Property="UIElement.Opacity"
+					Value="0.82" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="Wrap" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkMetricValue"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="FrameworkElement.Margin"
+					Value="0,6,0,0" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{StaticResource PcBenchmarkMetricFontFamily}" />
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="18" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="SemiBold" />
+				<Setter
+					Property="TextBlock.Foreground"
+					Value="#FFF3F7FF" />
+				<Setter
+					Property="TextBlock.TextWrapping"
+					Value="NoWrap" />
+				<Setter
+					Property="TextBlock.TextTrimming"
+					Value="CharacterEllipsis" />
+			</Style>
+			<Style
+				x:Key="PcBenchmarkTextBox"
+				TargetType="{x:Type TextBox}">
+				<Setter
+					Property="ui:DependencyObjectHelper.Enabled"
+					Value="True" />
+				<Setter
+					Property="Control.Padding"
+					Value="10,6" />
+				<Setter
+					Property="Control.Background"
+					Value="{x:Static ui:ThemeColors.darkComboColor}" />
+				<Setter
+					Property="Control.BorderThickness"
+					Value="0" />
+				<Setter
+					Property="TextBoxBase.CaretBrush"
+					Value="#FFFFFFFF" />
+				<Setter
+					Property="Control.Foreground"
+					Value="#FFFFFFFF" />
+				<Setter
+					Property="Control.Template"
+					Value="{StaticResource TextBoxBaseControlTemplateForLauchOptions}" />
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="Auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Border
+			Grid.Row="0"
+			FrameworkElement.Margin="0,10,0,0"
+			Padding="18"
+			Border.Background="#99000000"
+			CornerRadius="20"
+			UIElement.Visibility="{Binding IsCustomProfile, Converter='{StaticResource BoolToVisibility}'}">
+			<StackPanel>
+				<ComboBox
+					Control.FontSize="15"
+					Control.Foreground="#FFFFFFFF"
+					FrameworkElement.Style="{DynamicResource GameComboBoxStyle}"
+					ToolTipService.InitialShowDelay="50"
+					ToolTipService.BetweenShowDelay="50"
+					ToolTip="{DynamicResource PcBenchmarkProfileTests}"
+					ItemsControl.ItemsSource="{Binding CustomTestSelections}"
+					SelectedItem="{Binding SelectedCustomTestSelection}">
+					<ItemsControl.ItemContainerStyle>
+						<Style
+							BasedOn="{StaticResource DefaultComboBoxItemStyle}"
+							TargetType="{x:Type ComboBoxItem}">
+							<Setter
+								Property="FrameworkElement.ToolTip"
+								Value="{Binding Description}" />
+							<Setter
+								Property="ToolTipService.InitialShowDelay"
+								Value="50" />
+							<Setter
+								Property="ToolTipService.BetweenShowDelay"
+								Value="50" />
+						</Style>
+					</ItemsControl.ItemContainerStyle>
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="18"
+									FrameworkElement.Height="18"
+									FrameworkElement.Margin="0,0,7,0"
+									Control.Foreground="#FFFFFFFF"
+									Kind="{Binding Icon}" />
+								<TextBlock
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{Binding Name}" />
+							</StackPanel>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ComboBox>
+				<UniformGrid
+					FrameworkElement.Margin="-4,12,-4,0"
+					Columns="3">
+					<StackPanel
+						FrameworkElement.Margin="4">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationTransition}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationTransitionTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomTransition, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="4">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationWarmup}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationWarmupTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomWarmup, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="4"
+						UIElement.Visibility="{Binding IsCpuDurationVisible, Converter='{StaticResource BoolToVisibility}'}">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationCpu}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationCpuTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomCpu, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="4"
+						UIElement.Visibility="{Binding IsGpuDurationVisible, Converter='{StaticResource BoolToVisibility}'}">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationGpu}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationGpuTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomGpu, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="4"
+						UIElement.Visibility="{Binding IsCombinedDurationVisible, Converter='{StaticResource BoolToVisibility}'}">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationCombined}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationCombinedTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomCombined, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="4">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationCalibration}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationCalibrationTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomCalibration, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="4"
+						UIElement.Visibility="{Binding AreLatencyDurationsVisible, Converter='{StaticResource BoolToVisibility}'}">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationLatencyWarmup}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationLatencyWarmupTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomLatencyWarmup, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="4"
+						UIElement.Visibility="{Binding AreLatencyDurationsVisible, Converter='{StaticResource BoolToVisibility}'}">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationLatencyBaseline}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationLatencyBaselineTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomLatencyBaseline, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+					<StackPanel
+						FrameworkElement.Margin="4"
+						UIElement.Visibility="{Binding AreLatencyDurationsVisible, Converter='{StaticResource BoolToVisibility}'}">
+						<StackPanel
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{StaticResource PcBenchmarkMetricLabel}"
+								TextBlock.Text="{DynamicResource PcBenchmarkDurationLatencyLoaded}" />
+							<mi:MaterialIcon
+								FrameworkElement.Width="14"
+								FrameworkElement.Height="14"
+								FrameworkElement.Margin="5,0,0,0"
+								Control.Foreground="#FF91A8FF"
+								Kind="InformationOutline"
+								ToolTipService.InitialShowDelay="50"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTip="{DynamicResource PcBenchmarkDurationLatencyLoadedTooltip}" />
+						</StackPanel>
+						<TextBox
+							FrameworkElement.Height="34"
+							FrameworkElement.Margin="0,5,0,0"
+							MaxLength="7"
+							FrameworkElement.Style="{StaticResource PcBenchmarkTextBox}"
+							TextBox.Text="{Binding CustomLatencyLoaded, UpdateSourceTrigger=LostFocus}" />
+					</StackPanel>
+				</UniformGrid>
+			</StackPanel>
+		</Border>
+		<Border
+			Grid.Row="1"
+			FrameworkElement.MinHeight="540"
+			FrameworkElement.Margin="0,10,0,0"
+			Padding="24"
+			Border.Background="#99000000"
+			CornerRadius="20">
+			<Grid>
+				<Grid
+					FrameworkElement.VerticalAlignment="Top">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="Auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+					</Grid.ColumnDefinitions>
+					<mi:MaterialIcon
+						FrameworkElement.Width="18"
+						FrameworkElement.Height="18"
+						FrameworkElement.Margin="0,0,8,0"
+						FrameworkElement.VerticalAlignment="Top"
+						Control.Foreground="#FF91A8FF"
+						Kind="InformationOutline" />
+					<TextBlock
+						Grid.Column="1"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						Opacity="0.86"
+						TextBlock.Text="{DynamicResource PcBenchmarkDisplayVisibilityNotice}"
+						TextBlock.TextWrapping="Wrap" />
+				</Grid>
+				<StackPanel
+					FrameworkElement.HorizontalAlignment="Center"
+					FrameworkElement.VerticalAlignment="Center">
+					<Button
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.Style="{DynamicResource AnimatedCircleButtonStyle}"
+						ButtonBase.Command="{Binding StartCommand}">
+						<TextBlock
+							FrameworkElement.Margin="20,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="30"
+							TextBlock.FontWeight="SemiBold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource DoBeginUpper}" />
+					</Button>
+					<TextBlock
+						FrameworkElement.Margin="0,18,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						Opacity="0.86">
+						<Run
+							Run.Text="{DynamicResource PcBenchmarkSelectedModeLabel}" /> <Run
+							Run.Text=" " /> <Run
+							Run.Text="{Binding SelectedProfile.Name}" /></TextBlock>
+					<TextBlock
+						FrameworkElement.Margin="0,2,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						TextBlock.FontSize="16"
+						TextBlock.Foreground="#FFFFFFFF"
+						Opacity="0.86"
+						TextBlock.Text="{Binding EstimatedDuration}" />
+				</StackPanel>
+			</Grid>
+		</Border>
+	</Grid>
+</UserControl>

@@ -1,0 +1,836 @@
+<Page
+	x:Class="BoosterX.Modules.Proadvantages.ProadvantagesPage" xmlns:ui="clr-namespace:BoosterX.UI" xmlns:controls="clr-namespace:BoosterX.UI.Controls" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	Title="ProVersionPage">
+	<Grid
+		FrameworkElement.Width="900"
+		FrameworkElement.Margin="0,20,20,20">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="Auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<StackPanel
+			Grid.Row="0"
+			Orientation="Horizontal">
+			<Button
+				Name="BackButton"
+				FrameworkElement.Width="30"
+				FrameworkElement.Height="30"
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+				ToolTip="{DynamicResource Back}"
+				ToolTipService.BetweenShowDelay="50"
+				ToolTipService.InitialShowDelay="50"
+				Click="BackButton_Click">
+				<mi:MaterialIcon
+					FrameworkElement.Width="25"
+					FrameworkElement.Height="25"
+					Control.Foreground="#FFFFFFFF"
+					Kind="ArrowLeft"
+					RenderOptions.BitmapScalingMode="Fant" />
+			</Button>
+			<TextBlock
+				FrameworkElement.Margin="10,0,0,0"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="20"
+				TextBlock.FontWeight="SemiBold"
+				TextBlock.Foreground="#FFFFFFFF"
+				TextBlock.Text="{DynamicResource ProBenefitsTitle}"
+				TextAlignment="Left"
+				TextBlock.TextWrapping="Wrap" />
+			<controls:ArticlePathButton
+				ArticlePath="boosterx/pro-advantages" />
+		</StackPanel>
+		<ScrollViewer
+			Grid.Row="1"
+			FrameworkElement.Margin="0,20,0,0"
+			ScrollViewer.VerticalScrollBarVisibility="Auto">
+			<StackPanel>
+				<Grid>
+					<Border
+						CornerRadius="24"
+						Opacity="0.90">
+						<Border.Background>
+							<ImageBrush
+								ImageSource="pack://application:,,,/BoosterX;component/Resources/Assets/Images/AboutPro/TopFrame.jpg"
+								Stretch="UniformToFill" />
+						</Border.Background>
+					</Border>
+					<Border
+						Border.BorderBrush="#FFFFFFFF"
+						Border.BorderThickness="1"
+						CornerRadius="24"
+						Opacity="0.15" />
+					<Grid
+						FrameworkElement.Margin="20">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="Auto" />
+						</Grid.ColumnDefinitions>
+						<StackPanel
+							Grid.Column="0"
+							FrameworkElement.VerticalAlignment="Center">
+							<TextBlock
+								TextBlock.FontSize="20"
+								TextBlock.FontWeight="Bold"
+								TextBlock.Foreground="#FFFFFFFF"
+								LineHeight="28"
+								TextBlock.Text="{DynamicResource ProBenefitsHeroTitle}"
+								TextBlock.TextWrapping="Wrap" />
+							<TextBlock
+								FrameworkElement.Margin="0,5,320,0"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								LineHeight="22"
+								TextBlock.Text="{DynamicResource ProBenefitsHeroSubtitle}"
+								TextBlock.TextWrapping="Wrap" />
+							<StackPanel
+								FrameworkElement.Margin="0,15,0,0"
+								Orientation="Horizontal">
+								<Border
+									FrameworkElement.Margin="0,0,12,0"
+									Padding="12,6"
+									Border.Background="#33FFFFFF"
+									CornerRadius="16">
+									<StackPanel
+										FrameworkElement.VerticalAlignment="Center"
+										Orientation="Horizontal">
+										<mi:MaterialIcon
+											FrameworkElement.Width="18"
+											FrameworkElement.Height="18"
+											Control.Foreground="#FFFFFFFF"
+											Kind="RocketLaunchOutline"
+											RenderOptions.BitmapScalingMode="Fant" />
+										<TextBlock
+											FrameworkElement.Margin="8,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="15"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource ProBenefitsHeroTagPerformance}"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</Border>
+								<Border
+									FrameworkElement.Margin="0,0,12,0"
+									Padding="12,6"
+									Border.Background="#33FFFFFF"
+									CornerRadius="16">
+									<StackPanel
+										Orientation="Horizontal">
+										<mi:MaterialIcon
+											FrameworkElement.Width="18"
+											FrameworkElement.Height="18"
+											Control.Foreground="#FFFFFFFF"
+											Kind="Timelapse"
+											RenderOptions.BitmapScalingMode="Fant" />
+										<TextBlock
+											FrameworkElement.Margin="8,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="15"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource ProBenefitsHeroTagSupport}"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</Border>
+								<Border
+									FrameworkElement.Margin="0,0,12,0"
+									Padding="12,6"
+									Border.Background="#33FFFFFF"
+									CornerRadius="16">
+									<StackPanel
+										Orientation="Horizontal">
+										<mi:MaterialIcon
+											FrameworkElement.Width="18"
+											FrameworkElement.Height="18"
+											Control.Foreground="#FFFFFFFF"
+											Kind="Cloud"
+											RenderOptions.BitmapScalingMode="Fant" />
+										<TextBlock
+											FrameworkElement.Margin="8,0,0,0"
+											FrameworkElement.VerticalAlignment="Center"
+											TextBlock.FontSize="15"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="#FFFFFFFF"
+											TextBlock.Text="{DynamicResource ProBenefitsHeroTagUpdates}"
+											TextBlock.TextWrapping="Wrap" />
+									</StackPanel>
+								</Border>
+							</StackPanel>
+						</StackPanel>
+					</Grid>
+				</Grid>
+				<Grid
+					FrameworkElement.Margin="10,15,10,0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+						<RowDefinition
+							RowDefinition.Height="Auto" />
+					</Grid.RowDefinitions>
+					<Grid
+						Row="0"
+						Column="0"
+						FrameworkElement.Margin="5">
+						<Border
+							Border.Background="#FF000000"
+							CornerRadius="18"
+							Opacity="0.6" />
+						<StackPanel
+							FrameworkElement.Margin="24">
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="26"
+									FrameworkElement.Height="26"
+									Kind="ThumbsUp"
+									RenderOptions.BitmapScalingMode="Fant">
+									<UIElement.Effect>
+										<DropShadowEffect
+											BlurRadius="10"
+											Direction="-45"
+											Opacity="0.5"
+											ShadowDepth="3"
+											Color="#6942F1" />
+									</UIElement.Effect>
+									<Control.Foreground>
+										<LinearGradientBrush
+											StartPoint="0.5,0"
+											EndPoint="0.5,1">
+											<Brush.RelativeTransform>
+												<TransformGroup>
+													<ScaleTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<SkewTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<RotateTransform
+														Angle="-42.274"
+														CenterX="0.5"
+														CenterY="0.5" />
+													<TranslateTransform />
+												</TransformGroup>
+											</Brush.RelativeTransform>
+											<GradientStop
+												Color="#FF2E5CFF" />
+											<GradientStop
+												Offset="1"
+												Color="#FFC19BFF" />
+											<GradientStop
+												Offset="0.518"
+												Color="#FF5328FF" />
+										</LinearGradientBrush>
+									</Control.Foreground>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.Margin="10,0,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="18"
+									TextBlock.FontWeight="Bold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProBenefitConvinientTitle}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+							<TextBlock
+								FrameworkElement.Margin="0,12,0,0"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								TextBlock.Text="{DynamicResource ProBenefitConvinientDesc}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Grid>
+					<Grid
+						Row="0"
+						Column="1"
+						FrameworkElement.Margin="5">
+						<Border
+							Border.Background="#FF000000"
+							CornerRadius="18"
+							Opacity="0.6" />
+						<StackPanel
+							FrameworkElement.Margin="24">
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="26"
+									FrameworkElement.Height="26"
+									Kind="LightningBoltOutline"
+									RenderOptions.BitmapScalingMode="Fant">
+									<UIElement.Effect>
+										<DropShadowEffect
+											BlurRadius="10"
+											Direction="-45"
+											Opacity="0.5"
+											ShadowDepth="3"
+											Color="#6942F1" />
+									</UIElement.Effect>
+									<Control.Foreground>
+										<LinearGradientBrush
+											StartPoint="0.5,0"
+											EndPoint="0.5,1">
+											<Brush.RelativeTransform>
+												<TransformGroup>
+													<ScaleTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<SkewTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<RotateTransform
+														Angle="-42.274"
+														CenterX="0.5"
+														CenterY="0.5" />
+													<TranslateTransform />
+												</TransformGroup>
+											</Brush.RelativeTransform>
+											<GradientStop
+												Color="#FF2E5CFF" />
+											<GradientStop
+												Offset="1"
+												Color="#FFC19BFF" />
+											<GradientStop
+												Offset="0.518"
+												Color="#FF5328FF" />
+										</LinearGradientBrush>
+									</Control.Foreground>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.Margin="10,0,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="18"
+									TextBlock.FontWeight="Bold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProBenefitPerformanceTitle}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+							<TextBlock
+								FrameworkElement.Margin="0,12,0,0"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								TextBlock.Text="{DynamicResource ProBenefitPerformanceDesc}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Grid>
+					<Grid
+						Row="1"
+						Column="0"
+						FrameworkElement.Margin="5">
+						<Border
+							Border.Background="#FF000000"
+							CornerRadius="18"
+							Opacity="0.6" />
+						<StackPanel
+							FrameworkElement.Margin="24">
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="26"
+									FrameworkElement.Height="26"
+									Kind="TuneVariant"
+									RenderOptions.BitmapScalingMode="Fant">
+									<UIElement.Effect>
+										<DropShadowEffect
+											BlurRadius="10"
+											Direction="-45"
+											Opacity="0.5"
+											ShadowDepth="3"
+											Color="#6942F1" />
+									</UIElement.Effect>
+									<Control.Foreground>
+										<LinearGradientBrush
+											StartPoint="0.5,0"
+											EndPoint="0.5,1">
+											<Brush.RelativeTransform>
+												<TransformGroup>
+													<ScaleTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<SkewTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<RotateTransform
+														Angle="-42.274"
+														CenterX="0.5"
+														CenterY="0.5" />
+													<TranslateTransform />
+												</TransformGroup>
+											</Brush.RelativeTransform>
+											<GradientStop
+												Color="#FF2E5CFF" />
+											<GradientStop
+												Offset="1"
+												Color="#FFC19BFF" />
+											<GradientStop
+												Offset="0.518"
+												Color="#FF5328FF" />
+										</LinearGradientBrush>
+									</Control.Foreground>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.Margin="10,0,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="18"
+									TextBlock.FontWeight="Bold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProBenefitControlTitle}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+							<TextBlock
+								FrameworkElement.Margin="0,12,0,0"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								TextBlock.Text="{DynamicResource ProBenefitControlDesc}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Grid>
+					<Grid
+						Row="1"
+						Column="1"
+						FrameworkElement.Margin="5">
+						<Border
+							Border.Background="#FF000000"
+							CornerRadius="18"
+							Opacity="0.6" />
+						<StackPanel
+							FrameworkElement.Margin="24">
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="26"
+									FrameworkElement.Height="26"
+									Kind="AccountVoice"
+									RenderOptions.BitmapScalingMode="Fant">
+									<UIElement.Effect>
+										<DropShadowEffect
+											BlurRadius="10"
+											Direction="-45"
+											Opacity="0.5"
+											ShadowDepth="3"
+											Color="#6942F1" />
+									</UIElement.Effect>
+									<Control.Foreground>
+										<LinearGradientBrush
+											StartPoint="0.5,0"
+											EndPoint="0.5,1">
+											<Brush.RelativeTransform>
+												<TransformGroup>
+													<ScaleTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<SkewTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<RotateTransform
+														Angle="-42.274"
+														CenterX="0.5"
+														CenterY="0.5" />
+													<TranslateTransform />
+												</TransformGroup>
+											</Brush.RelativeTransform>
+											<GradientStop
+												Color="#FF2E5CFF" />
+											<GradientStop
+												Offset="1"
+												Color="#FFC19BFF" />
+											<GradientStop
+												Offset="0.518"
+												Color="#FF5328FF" />
+										</LinearGradientBrush>
+									</Control.Foreground>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.Margin="10,0,0,0"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="18"
+									TextBlock.FontWeight="Bold"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource ProBenefitSupportTitle}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+							<TextBlock
+								FrameworkElement.Margin="0,12,0,0"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+								TextBlock.Text="{DynamicResource ProBenefitSupportDesc}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+					</Grid>
+				</Grid>
+				<Grid
+					FrameworkElement.Margin="0,10,0,0">
+					<Border
+						Border.Background="#FF000000"
+						CornerRadius="20"
+						Opacity="0.6" />
+					<StackPanel
+						FrameworkElement.Margin="20">
+						<TextBlock
+							TextBlock.FontSize="18"
+							TextBlock.FontWeight="Bold"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource ProBenefitsIncludedTitle}"
+							TextBlock.TextWrapping="Wrap" />
+						<StackPanel
+							FrameworkElement.Margin="0,10,0,0">
+							<StackPanel
+								FrameworkElement.Margin="0,0,0,10"
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="20"
+									FrameworkElement.Height="20"
+									Kind="CheckCircleOutline"
+									RenderOptions.BitmapScalingMode="Fant">
+									<UIElement.Effect>
+										<DropShadowEffect
+											BlurRadius="10"
+											Direction="-45"
+											Opacity="0.5"
+											ShadowDepth="3"
+											Color="#6942F1" />
+									</UIElement.Effect>
+									<Control.Foreground>
+										<LinearGradientBrush
+											StartPoint="0.5,0"
+											EndPoint="0.5,1">
+											<Brush.RelativeTransform>
+												<TransformGroup>
+													<ScaleTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<SkewTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<RotateTransform
+														Angle="-42.274"
+														CenterX="0.5"
+														CenterY="0.5" />
+													<TranslateTransform />
+												</TransformGroup>
+											</Brush.RelativeTransform>
+											<GradientStop
+												Color="#FF2E5CFF" />
+											<GradientStop
+												Offset="1"
+												Color="#FFC19BFF" />
+											<GradientStop
+												Offset="0.518"
+												Color="#FF5328FF" />
+										</LinearGradientBrush>
+									</Control.Foreground>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.Width="830"
+									FrameworkElement.Margin="10,0,0,0"
+									TextBlock.FontSize="15"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									TextBlock.Text="{DynamicResource ProBenefitsIncludedBullet1}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+							<StackPanel
+								FrameworkElement.Margin="0,0,0,10"
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="20"
+									FrameworkElement.Height="20"
+									Kind="CheckCircleOutline"
+									RenderOptions.BitmapScalingMode="Fant">
+									<UIElement.Effect>
+										<DropShadowEffect
+											BlurRadius="10"
+											Direction="-45"
+											Opacity="0.5"
+											ShadowDepth="3"
+											Color="#6942F1" />
+									</UIElement.Effect>
+									<Control.Foreground>
+										<LinearGradientBrush
+											StartPoint="0.5,0"
+											EndPoint="0.5,1">
+											<Brush.RelativeTransform>
+												<TransformGroup>
+													<ScaleTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<SkewTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<RotateTransform
+														Angle="-42.274"
+														CenterX="0.5"
+														CenterY="0.5" />
+													<TranslateTransform />
+												</TransformGroup>
+											</Brush.RelativeTransform>
+											<GradientStop
+												Color="#FF2E5CFF" />
+											<GradientStop
+												Offset="1"
+												Color="#FFC19BFF" />
+											<GradientStop
+												Offset="0.518"
+												Color="#FF5328FF" />
+										</LinearGradientBrush>
+									</Control.Foreground>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.Width="830"
+									FrameworkElement.Margin="10,0,0,0"
+									TextBlock.FontSize="15"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									TextBlock.Text="{DynamicResource ProBenefitsIncludedBullet2}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+							<StackPanel
+								FrameworkElement.Margin="0,0,0,10"
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="20"
+									FrameworkElement.Height="20"
+									Kind="CheckCircleOutline">
+									<UIElement.Effect>
+										<DropShadowEffect
+											BlurRadius="10"
+											Direction="-45"
+											Opacity="0.5"
+											ShadowDepth="3"
+											Color="#6942F1" />
+									</UIElement.Effect>
+									<Control.Foreground>
+										<LinearGradientBrush
+											StartPoint="0.5,0"
+											EndPoint="0.5,1">
+											<Brush.RelativeTransform>
+												<TransformGroup>
+													<ScaleTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<SkewTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<RotateTransform
+														Angle="-42.274"
+														CenterX="0.5"
+														CenterY="0.5" />
+													<TranslateTransform />
+												</TransformGroup>
+											</Brush.RelativeTransform>
+											<GradientStop
+												Color="#FF2E5CFF" />
+											<GradientStop
+												Offset="1"
+												Color="#FFC19BFF" />
+											<GradientStop
+												Offset="0.518"
+												Color="#FF5328FF" />
+										</LinearGradientBrush>
+									</Control.Foreground>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.Width="830"
+									FrameworkElement.Margin="10,0,0,0"
+									TextBlock.FontSize="15"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									TextBlock.Text="{DynamicResource ProBenefitsIncludedBullet3}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+							<StackPanel
+								Orientation="Horizontal">
+								<mi:MaterialIcon
+									FrameworkElement.Width="20"
+									FrameworkElement.Height="20"
+									Kind="CheckCircleOutline"
+									RenderOptions.BitmapScalingMode="Fant">
+									<UIElement.Effect>
+										<DropShadowEffect
+											BlurRadius="10"
+											Direction="-45"
+											Opacity="0.5"
+											ShadowDepth="3"
+											Color="#6942F1" />
+									</UIElement.Effect>
+									<Control.Foreground>
+										<LinearGradientBrush
+											StartPoint="0.5,0"
+											EndPoint="0.5,1">
+											<Brush.RelativeTransform>
+												<TransformGroup>
+													<ScaleTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<SkewTransform
+														CenterX="0.5"
+														CenterY="0.5" />
+													<RotateTransform
+														Angle="-42.274"
+														CenterX="0.5"
+														CenterY="0.5" />
+													<TranslateTransform />
+												</TransformGroup>
+											</Brush.RelativeTransform>
+											<GradientStop
+												Color="#FF2E5CFF" />
+											<GradientStop
+												Offset="1"
+												Color="#FFC19BFF" />
+											<GradientStop
+												Offset="0.518"
+												Color="#FF5328FF" />
+										</LinearGradientBrush>
+									</Control.Foreground>
+								</mi:MaterialIcon>
+								<TextBlock
+									FrameworkElement.Width="830"
+									FrameworkElement.Margin="10,0,0,0"
+									TextBlock.FontSize="15"
+									TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+									TextBlock.Text="{DynamicResource ProBenefitsIncludedBullet4}"
+									TextBlock.TextWrapping="Wrap" />
+							</StackPanel>
+						</StackPanel>
+					</StackPanel>
+				</Grid>
+				<Grid
+					FrameworkElement.Margin="0,15,0,0">
+					<Border
+						CornerRadius="24"
+						Opacity="0.90">
+						<Border.Background>
+							<ImageBrush
+								ImageSource="pack://application:,,,/BoosterX;component/Resources/Assets/Images/AboutPro/LowerFrame.jpg"
+								Stretch="UniformToFill" />
+						</Border.Background>
+					</Border>
+					<Border
+						Border.BorderBrush="#FFFFFFFF"
+						Border.BorderThickness="1"
+						CornerRadius="24"
+						Opacity="0.15" />
+					<Grid
+						FrameworkElement.Margin="20">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="2*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="1*" />
+						</Grid.ColumnDefinitions>
+						<StackPanel
+							Grid.Column="0"
+							FrameworkElement.VerticalAlignment="Center">
+							<TextBlock
+								TextBlock.FontSize="20"
+								TextBlock.FontWeight="Bold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource ProBenefitsCTATitle}"
+								TextBlock.TextWrapping="Wrap" />
+							<TextBlock
+								FrameworkElement.Margin="0,15,0,0"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource ProBenefitsCTADesc}"
+								TextBlock.TextWrapping="Wrap" />
+							<TextBlock
+								FrameworkElement.Margin="0,15,0,0"
+								TextBlock.FontSize="16"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource ProBenefitsSecondaryCTADesc}"
+								TextBlock.TextWrapping="Wrap" />
+						</StackPanel>
+						<StackPanel
+							Grid.Column="1"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center">
+							<Button
+								Name="BuyButton"
+								FrameworkElement.Height="35"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Bottom"
+								FrameworkElement.Style="{DynamicResource WhiteButtonStyle}"
+								Click="BuyButton_Click">
+								<StackPanel
+									FrameworkElement.Margin="20,0,20,0"
+									Orientation="Horizontal">
+									<TextBlock
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Medium"
+										TextBlock.Text="{DynamicResource BuyBoosterX}"
+										TextBlock.TextWrapping="Wrap">
+										<TextBlock.Foreground>
+											<LinearGradientBrush
+												StartPoint="0.5,0"
+												EndPoint="0.5,1">
+												<Brush.RelativeTransform>
+													<TransformGroup>
+														<ScaleTransform
+															CenterX="0.5"
+															CenterY="0.5" />
+														<SkewTransform
+															CenterX="0.5"
+															CenterY="0.5" />
+														<RotateTransform
+															Angle="-90"
+															CenterX="0.5"
+															CenterY="0.5" />
+														<TranslateTransform />
+													</TransformGroup>
+												</Brush.RelativeTransform>
+												<GradientStop
+													Color="#FF2E5CFF" />
+												<GradientStop
+													Offset="1"
+													Color="#FF7D2EFF" />
+												<GradientStop
+													Offset="0.489"
+													Color="#FF5328FF" />
+											</LinearGradientBrush>
+										</TextBlock.Foreground>
+									</TextBlock>
+									<Image
+										FrameworkElement.Height="18"
+										FrameworkElement.Margin="4,0,0,0"
+										RenderOptions.BitmapScalingMode="Fant"
+										Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images\ProLabel.png" />
+								</StackPanel>
+							</Button>
+							<Button
+								FrameworkElement.Height="40"
+								FrameworkElement.Margin="0,5,0,0"
+								FrameworkElement.Style="{DynamicResource InvisibleButton}"
+								Click="OnClick">
+								<StackPanel
+									FrameworkElement.Margin="16,0,16,0"
+									Orientation="Horizontal">
+									<mi:MaterialIcon
+										FrameworkElement.Width="18"
+										FrameworkElement.Height="18"
+										Control.Foreground="#FFFFFFFF"
+										Kind="KeyVariant"
+										RenderOptions.BitmapScalingMode="Fant" />
+									<TextBlock
+										FrameworkElement.Margin="6,0,0,0"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="15"
+										TextBlock.FontWeight="Medium"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource activate}"
+										TextBlock.TextWrapping="Wrap" />
+								</StackPanel>
+							</Button>
+						</StackPanel>
+					</Grid>
+				</Grid>
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</Page>

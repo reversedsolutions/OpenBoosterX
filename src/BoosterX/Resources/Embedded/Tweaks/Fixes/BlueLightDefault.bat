@@ -1,0 +1,3 @@
+Reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\CloudStore\Store\DefaultAccount\Current\default$windows.data.bluelightreduction.bluelightreductionstate\windows.data.bluelightreduction.bluelightreductionstate" /v "Data" /t REG_BINARY /d "434201000a0201002a2a000000" /f
+
+Reg.exe add "HKCU\Software\Microsoft\Windows\CurrentVersion\CloudStore\Store\DefaultAccount\Current\default$windows.data.bluelightreduction.settings\windows.data.bluelightreduction.settings" /v "Data" /t REG_BINARY /d "434201000a0201002a06f5adc2ac062a2b0e1543420100ca140e1500ca1e0e0700ca3200ca3c0000000000" /f

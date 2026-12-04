@@ -1,0 +1,267 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Style
+		x:Key="ScrollBarThumbStyle"
+		TargetType="{x:Type Thumb}">
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate>
+					<Grid
+						Name="Grid">
+						<Rectangle
+							FrameworkElement.Width="Auto"
+							FrameworkElement.Height="Auto"
+							FrameworkElement.HorizontalAlignment="Stretch"
+							FrameworkElement.VerticalAlignment="Stretch"
+							Shape.Fill="#00FFFFFF" />
+						<Border
+							Name="Rectangle1"
+							FrameworkElement.Width="Auto"
+							FrameworkElement.Height="Auto"
+							FrameworkElement.HorizontalAlignment="Stretch"
+							FrameworkElement.VerticalAlignment="Stretch"
+							Border.Background="{TemplateBinding Control.Background}"
+							CornerRadius="3" />
+					</Grid>
+					<ControlTemplate.Triggers>
+						<Trigger
+							Property="FrameworkElement.Tag"
+							Value="Horizontal">
+							<Setter
+								TargetName="Rectangle1"
+								Property="FrameworkElement.Width"
+								Value="auto" />
+							<Setter
+								TargetName="Rectangle1"
+								Property="FrameworkElement.Height"
+								Value="10" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+	<Style
+		x:Key="{x:Type ScrollBar}"
+		TargetType="{x:Type ScrollBar}">
+		<Setter
+			Property="Stylus.IsFlicksEnabled"
+			Value="False" />
+		<Setter
+			Property="Control.Foreground"
+			Value="#FF808080" />
+		<Setter
+			Property="FrameworkElement.Cursor"
+			Value="Hand" />
+		<Setter
+			Property="Control.Background"
+			Value="#FF808080" />
+		<Setter
+			Property="UIElement.Opacity"
+			Value="0.4" />
+		<Setter
+			Property="FrameworkElement.Width"
+			Value="6" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type ScrollBar}">
+					<Grid
+						Name="GridRoot"
+						FrameworkElement.Width="6"
+						FrameworkElement.HorizontalAlignment="Right"
+						Panel.Background="{x:Null}">
+						<Track
+							Name="PART_Track"
+							Grid.Row="0"
+							UIElement.Focusable="False"
+							Track.IsDirectionReversed="True">
+							<Track.Thumb>
+								<Thumb
+									Name="Thumb"
+									Control.Background="{TemplateBinding Control.Foreground}"
+									FrameworkElement.Style="{DynamicResource ScrollBarThumbStyle}" />
+							</Track.Thumb>
+							<Track.IncreaseRepeatButton>
+								<RepeatButton
+									Name="PageUp"
+									ButtonBase.Command="ScrollBar.PageDownCommand"
+									UIElement.Focusable="False"
+									Opacity="0" />
+							</Track.IncreaseRepeatButton>
+							<Track.DecreaseRepeatButton>
+								<RepeatButton
+									Name="PageDown"
+									ButtonBase.Command="ScrollBar.PageUpCommand"
+									UIElement.Focusable="False"
+									Opacity="0" />
+							</Track.DecreaseRepeatButton>
+						</Track>
+					</Grid>
+					<ControlTemplate.Triggers>
+						<Trigger
+							Property="UIElement.IsEnabled"
+							Value="False">
+							<Setter
+								TargetName="Thumb"
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+						</Trigger>
+						<Trigger
+							Property="ScrollBar.Orientation"
+							Value="Horizontal">
+							<Setter
+								TargetName="GridRoot"
+								Property="FrameworkElement.LayoutTransform">
+								<Setter.Value>
+									<RotateTransform
+										Angle="-90" />
+								</Setter.Value>
+							</Setter>
+							<Setter
+								TargetName="PART_Track"
+								Property="FrameworkElement.LayoutTransform">
+								<Setter.Value>
+									<RotateTransform
+										Angle="-90" />
+								</Setter.Value>
+							</Setter>
+							<Setter
+								Property="FrameworkElement.Width"
+								Value="Auto" />
+							<Setter
+								Property="FrameworkElement.Height"
+								Value="12" />
+							<Setter
+								TargetName="Thumb"
+								Property="FrameworkElement.Tag"
+								Value="Horizontal" />
+							<Setter
+								TargetName="PageDown"
+								Property="ButtonBase.Command"
+								Value="ScrollBar.PageLeftCommand" />
+							<Setter
+								TargetName="PageUp"
+								Property="ButtonBase.Command"
+								Value="ScrollBar.PageRightCommand" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+		<Style.Triggers>
+			<EventTrigger
+				RoutedEvent="MouseEnter">
+				<BeginStoryboard>
+					<Storyboard>
+						<DoubleAnimation
+							Storyboard.TargetProperty="Opacity"
+							To="1"
+							Duration="0:0:0.1" />
+					</Storyboard>
+				</BeginStoryboard>
+			</EventTrigger>
+			<EventTrigger
+				RoutedEvent="MouseLeave">
+				<BeginStoryboard>
+					<Storyboard>
+						<DoubleAnimation
+							Storyboard.TargetProperty="Opacity"
+							To="0.4"
+							Duration="0:0:0.1" />
+					</Storyboard>
+				</BeginStoryboard>
+			</EventTrigger>
+		</Style.Triggers>
+	</Style>
+	<Style
+		x:Key="{x:Type ScrollViewer}"
+		TargetType="{x:Type ScrollViewer}">
+		<Setter
+			Property="UIElement.SnapsToDevicePixels"
+			Value="True" />
+		<Setter
+			Property="FrameworkElement.UseLayoutRounding"
+			Value="True" />
+		<Setter
+			Property="Control.Background"
+			Value="#00FFFFFF" />
+		<Setter
+			Property="Control.BorderThickness"
+			Value="0" />
+		<Setter
+			Property="Control.Padding"
+			Value="0" />
+		<Setter
+			Property="Control.Template">
+			<Setter.Value>
+				<ControlTemplate
+					TargetType="{x:Type ScrollViewer}">
+					<Grid
+						Name="Root"
+						UIElement.ClipToBounds="True">
+						<ScrollContentPresenter
+							Name="PART_ScrollContentPresenter"
+							FrameworkElement.Margin="0"
+							CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}" />
+						<ScrollBar
+							Name="PART_VerticalScrollBar"
+							FrameworkElement.Margin="0"
+							FrameworkElement.HorizontalAlignment="Right"
+							FrameworkElement.VerticalAlignment="Stretch"
+							LargeChange="{TemplateBinding ScrollViewer.ViewportHeight}"
+							Maximum="{TemplateBinding ScrollViewer.ScrollableHeight}"
+							Minimum="0"
+							Orientation="Vertical"
+							SmallChange="16"
+							ViewportSize="{TemplateBinding ScrollViewer.ViewportHeight}"
+							UIElement.Visibility="{TemplateBinding ScrollViewer.ComputedVerticalScrollBarVisibility}"
+							FrameworkElement.Style="{StaticResource {x:Type ScrollBar}}"
+							Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+						<ScrollBar
+							Name="PART_HorizontalScrollBar"
+							FrameworkElement.Margin="0"
+							FrameworkElement.HorizontalAlignment="Stretch"
+							FrameworkElement.VerticalAlignment="Bottom"
+							LargeChange="{TemplateBinding ScrollViewer.ViewportWidth}"
+							Maximum="{TemplateBinding ScrollViewer.ScrollableWidth}"
+							Minimum="0"
+							Orientation="Horizontal"
+							SmallChange="16"
+							ViewportSize="{TemplateBinding ScrollViewer.ViewportWidth}"
+							UIElement.Visibility="{TemplateBinding ScrollViewer.ComputedHorizontalScrollBarVisibility}"
+							FrameworkElement.Style="{StaticResource {x:Type ScrollBar}}"
+							Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+					</Grid>
+					<ControlTemplate.Triggers>
+						<Trigger
+							Property="ScrollViewer.ComputedVerticalScrollBarVisibility"
+							Value="Visible">
+							<Setter
+								TargetName="PART_ScrollContentPresenter"
+								Property="FrameworkElement.Margin"
+								Value="0,0,10,0" />
+						</Trigger>
+						<Trigger
+							Property="ScrollViewer.ComputedVerticalScrollBarVisibility"
+							Value="Collapsed">
+							<Setter
+								TargetName="PART_ScrollContentPresenter"
+								Property="FrameworkElement.Margin"
+								Value="0" />
+						</Trigger>
+						<Trigger
+							Property="ScrollViewer.ComputedHorizontalScrollBarVisibility"
+							Value="Visible">
+							<Setter
+								TargetName="PART_ScrollContentPresenter"
+								Property="FrameworkElement.Margin"
+								Value="0,0,5,12" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+</ResourceDictionary>

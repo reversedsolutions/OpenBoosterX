@@ -1,0 +1,110 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.Usefulcmds.UsefulcmdUc" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="auto" />
+		</Grid.RowDefinitions>
+		<Border
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Grid
+			Row="0"
+			FrameworkElement.Margin="20">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="auto" />
+				<ColumnDefinition
+					ColumnDefinition.Width="auto" />
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+				<ColumnDefinition
+					ColumnDefinition.Width="auto" />
+			</Grid.ColumnDefinitions>
+			<mi:MaterialIcon
+				Grid.Column="0"
+				FrameworkElement.Width="23"
+				FrameworkElement.Height="23"
+				FrameworkElement.Margin="0,0,5,0"
+				Control.Foreground="#FFFFFFFF"
+				RenderOptions.BitmapScalingMode="Fant"
+				Kind="{Binding Icon}" />
+			<CheckBox
+				Name="NameCheckBox"
+				Grid.Column="1"
+				Control.Foreground="#FFFFFFFF"
+				RenderOptions.BitmapScalingMode="Fant"
+				FrameworkElement.Style="{DynamicResource TweakOptionToggleStyle}"
+				ContentControl.Content="{Binding Name}"
+				IsChecked="{Binding ShowDescription, Mode=TwoWay}" />
+			<Grid
+				Column="2" />
+			<Button
+				Grid.Column="3"
+				FrameworkElement.Height="30"
+				FrameworkElement.Style="{DynamicResource ApplyButtonStyle}"
+				ButtonBase.Command="{Binding RunCommand}"
+				UIElement.Visibility="{Binding ApplyVisibility}">
+				<ContentControl.Content>
+					<StackPanel
+						FrameworkElement.Margin="10,0,10,0"
+						Orientation="Horizontal">
+						<mi:MaterialIcon
+							FrameworkElement.Width="15"
+							FrameworkElement.Margin="0,0,8,0"
+							Control.Foreground="#FFFFFFFF"
+							Kind="CogPlayOutline" />
+						<TextBlock
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="15"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource Run}" />
+					</StackPanel>
+				</ContentControl.Content>
+			</Button>
+		</Grid>
+		<Grid
+			Row="1"
+			FrameworkElement.Height="0"
+			FrameworkElement.Margin="0,0,0,20"
+			UIElement.ClipToBounds="True"
+			Opacity="0"
+			UIElement.Visibility="Collapsed"
+			ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+			<Grid.RowDefinitions>
+				<RowDefinition
+					RowDefinition.Height="auto" />
+				<RowDefinition
+					RowDefinition.Height="auto" />
+			</Grid.RowDefinitions>
+			<TextBlock
+				Grid.Row="0"
+				FrameworkElement.Margin="0,0,10,0"
+				TextBlock.FontSize="16"
+				TextBlock.FontWeight="Regular"
+				TextBlock.Foreground="#FFDDDDDD"
+				TextBlock.TextWrapping="Wrap"
+				TextBlock.Text="{Binding Description}" />
+			<TextBox
+				Grid.Row="1"
+				FrameworkElement.Margin="0,0,5,0"
+				Control.Padding="5,2,5,2"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				Control.VerticalContentAlignment="Center"
+				Control.FontSize="14"
+				Control.FontWeight="Medium"
+				Control.Foreground="#FFFFFFFF"
+				IsReadOnly="True"
+				Control.Template="{DynamicResource ComboColoredTextBoxTemplate}"
+				TextAlignment="Left"
+				TextWrapping="Wrap"
+				TextBox.Text="{Binding Cmd}" />
+		</Grid>
+	</Grid>
+</UserControl>

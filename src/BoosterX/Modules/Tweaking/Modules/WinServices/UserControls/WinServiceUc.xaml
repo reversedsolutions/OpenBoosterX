@@ -1,0 +1,1599 @@
+<UserControl
+	x:Class="BoosterX.Modules.Tweaking.Modules.WinServices.UserControls.WinServiceUc" xmlns:usercontrols="clr-namespace:BoosterX.Modules.Tweaking.Modules.WinServices.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sp="clr-namespace:System.ServiceProcess;assembly=System.ServiceProcess"
+	FrameworkElement.Margin="0,0,0,5"
+	UIElement.Visibility="{Binding Visibility}">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="CheckBoxStatusTextStyle"
+				TargetType="{x:Type TextBlock}">
+				<Style.Triggers>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="True"
+								Binding="{Binding CheckBoxEnabled}" />
+							<Condition
+								Value="True"
+								Binding="{Binding NewStartModeChanged}" />
+							<Condition
+								Value="False"
+								Binding="{Binding IsDefault}" />
+						</MultiDataTrigger.Conditions>
+						<Setter
+							Property="TextBlock.Foreground"
+							Value="{x:Static ui:ThemeColors.yellowColor}" />
+						<Setter
+							Property="TextBlock.Text"
+							Value="{DynamicResource willbechanged}" />
+					</MultiDataTrigger>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="True"
+								Binding="{Binding CheckBoxEnabled}" />
+							<Condition
+								Value="True"
+								Binding="{Binding NewStartModeChanged}" />
+							<Condition
+								Value="{x:Static sp:ServiceStartMode.Disabled}"
+								Binding="{Binding NewStartMode}" />
+							<Condition
+								Value="False"
+								Binding="{Binding IsDefault}" />
+						</MultiDataTrigger.Conditions>
+						<Setter
+							Property="TextBlock.Foreground"
+							Value="{x:Static ui:ThemeColors.redColor}" />
+						<Setter
+							Property="TextBlock.Text"
+							Value="{DynamicResource willbedisabled}" />
+					</MultiDataTrigger>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="True"
+								Binding="{Binding CheckBoxEnabled}" />
+							<Condition
+								Value="True"
+								Binding="{Binding NewStartModeChanged}" />
+							<Condition
+								Value="True"
+								Binding="{Binding IsDefault}" />
+						</MultiDataTrigger.Conditions>
+						<Setter
+							Property="TextBlock.Foreground"
+							Value="{x:Static ui:ThemeColors.mainColor}" />
+						<Setter
+							Property="TextBlock.Text"
+							Value="{DynamicResource WillBeDefault}" />
+					</MultiDataTrigger>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="True"
+								Binding="{Binding CheckBoxEnabled}" />
+							<Condition
+								Value="False"
+								Binding="{Binding NewStartModeChanged}" />
+							<Condition
+								Value="True"
+								Binding="{Binding IsDefault}" />
+						</MultiDataTrigger.Conditions>
+						<Setter
+							Property="TextBlock.Foreground"
+							Value="{x:Static ui:ThemeColors.mainColor}" />
+						<Setter
+							Property="TextBlock.Text"
+							Value="{DynamicResource default}" />
+					</MultiDataTrigger>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="True"
+								Binding="{Binding CheckBoxEnabled}" />
+							<Condition
+								Value="False"
+								Binding="{Binding NewStartModeChanged}" />
+							<Condition
+								Value="False"
+								Binding="{Binding IsDefault}" />
+						</MultiDataTrigger.Conditions>
+						<Setter
+							Property="TextBlock.Foreground"
+							Value="{x:Static ui:ThemeColors.redColor}" />
+						<Setter
+							Property="TextBlock.Text"
+							Value="{DynamicResource SetChanged}" />
+					</MultiDataTrigger>
+					<DataTrigger
+						Value="False"
+						Binding="{Binding DefaultStartNodeExists}">
+						<Setter
+							Property="TextBlock.Foreground"
+							Value="{x:Static ui:ThemeColors.grayColor}" />
+						<Setter
+							Property="TextBlock.Text"
+							Value="{DynamicResource Unknown}" />
+					</DataTrigger>
+					<MultiDataTrigger>
+						<MultiDataTrigger.Conditions>
+							<Condition
+								Value="True"
+								Binding="{Binding DefaultStartNodeExists}" />
+							<Condition
+								Value="True"
+								Binding="{Binding IsBlocked}" />
+						</MultiDataTrigger.Conditions>
+						<Setter
+							Property="TextBlock.Foreground"
+							Value="{x:Static ui:ThemeColors.grayColor}" />
+						<Setter
+							Property="TextBlock.Text"
+							Value="{DynamicResource Blocked}" />
+					</MultiDataTrigger>
+				</Style.Triggers>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<StackPanel
+			Grid.Column="0">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition
+						ColumnDefinition.Width="*" />
+					<ColumnDefinition
+						ColumnDefinition.Width="auto" />
+				</Grid.ColumnDefinitions>
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="*" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+					<RowDefinition
+						RowDefinition.Height="auto" />
+				</Grid.RowDefinitions>
+				<Border
+					Grid.Row="0"
+					Grid.RowSpan="2"
+					Grid.Column="0"
+					Grid.ColumnSpan="2"
+					Border.Background="#FF000000"
+					CornerRadius="20"
+					Opacity="0.6" />
+				<Grid
+					Name="ChildGridForSizeAlignment"
+					Row="0"
+					Column="0"
+					FrameworkElement.Margin="15,10,15,10"
+					SizeChanged="ChildGridForSizeAlignment_SizeChanged">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+						<ColumnDefinition
+							ColumnDefinition.Width="auto" />
+					</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>
+						<RowDefinition
+							RowDefinition.Height="*" />
+						<RowDefinition
+							RowDefinition.Height="auto" />
+					</Grid.RowDefinitions>
+					<StackPanel
+						Grid.Row="0"
+						Grid.Column="0"
+						Orientation="Horizontal">
+						<Button
+							FrameworkElement.Width="15"
+							FrameworkElement.Margin="0,-8,5,0"
+							Control.FontSize="24"
+							Click="OnClick">
+							<FrameworkElement.Style>
+								<Style
+									BasedOn="{StaticResource ThinVioletTextButtonStyle}"
+									TargetType="{x:Type Button}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="False"
+											Binding="{Binding ShowChildList}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+											<Setter
+												Property="ContentControl.Content"
+												Value="+" />
+											<Setter
+												Property="Control.Foreground"
+												Value="{x:Static ui:ThemeColors.mainColor}" />
+										</DataTrigger>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding DependenciesTreeHasValue}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+											<Setter
+												Property="ContentControl.Content"
+												Value="+" />
+											<Setter
+												Property="Control.Foreground"
+												Value="{x:Static ui:ThemeColors.mainColor}" />
+										</DataTrigger>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding ShowChildList}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+											<Setter
+												Property="ContentControl.Content"
+												Value="−" />
+											<Setter
+												Property="Control.Foreground"
+												Value="{x:Static ui:ThemeColors.redColor}" />
+										</DataTrigger>
+										<DataTrigger
+											Value="False"
+											Binding="{Binding DependenciesTreeHasValue}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Collapsed" />
+											<Setter
+												Property="ContentControl.Content"
+												Value="" />
+											<Setter
+												Property="UIElement.IsEnabled"
+												Value="False" />
+											<Setter
+												Property="Control.Foreground"
+												Value="{x:Static ui:ThemeColors.redColor}" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</Button>
+						<Image
+							FrameworkElement.Width="20"
+							FrameworkElement.Height="20"
+							RenderOptions.BitmapScalingMode="Fant"
+							SnapsToDevicePixels="True"
+							Image.Source="{Binding Icon}" />
+						<CheckBox
+							Name="NameCheckBox"
+							FrameworkElement.Margin="5,0,0,0"
+							Control.Foreground="#FFFFFFFF"
+							ContentControl.Content="{Binding ServiceViewName}"
+							Checked="NameCheckBox_Checked">
+							<FrameworkElement.Style>
+								<Style
+									BasedOn="{StaticResource {x:Type ToggleButton}}"
+									TargetType="{x:Type CheckBox}">
+									<Setter
+										Property="Control.Background"
+										Value="#00FFFFFF" />
+									<Setter
+										Property="FrameworkElement.Cursor"
+										Value="Hand" />
+									<Setter
+										Property="Control.Template">
+										<Setter.Value>
+											<ControlTemplate
+												TargetType="{x:Type CheckBox}">
+												<StackPanel
+													Orientation="Horizontal">
+													<TextBlock
+														Grid.Column="0"
+														FrameworkElement.HorizontalAlignment="Left"
+														FrameworkElement.VerticalAlignment="Center"
+														TextBlock.FontSize="16"
+														TextBlock.FontWeight="Regular"
+														TextBlock.Foreground="{TemplateBinding Control.Foreground}"
+														TextBlock.Text="{TemplateBinding ContentControl.Content}"
+														TextBlock.TextTrimming="CharacterEllipsis" />
+													<Image
+														Grid.Column="1"
+														FrameworkElement.Width="10"
+														FrameworkElement.Margin="5,0,0,0">
+														<Image.Source>
+															<DrawingImage>
+																<DrawingImage.Drawing>
+																	<DrawingGroup
+																		ClipGeometry="M0,0 L0,5 L7,5 L7,0 L0,0 Z">
+																		<GeometryDrawing
+																			Brush="#FFFFFFFF"
+																			Geometry="F1 M7,5 M0,0 M0.8225,0.5 L3.5,2.97439 L6.1775,0.5 L7,1.2655 L3.5,4.5 L0,1.2655 L0.8225,0.5 Z" />
+																	</DrawingGroup>
+																</DrawingImage.Drawing>
+															</DrawingImage>
+														</Image.Source>
+														<FrameworkElement.LayoutTransform>
+															<RotateTransform
+																x:Name="ExpandArrow"
+																Angle="0" />
+														</FrameworkElement.LayoutTransform>
+													</Image>
+												</StackPanel>
+												<ControlTemplate.Triggers>
+													<DataTrigger
+														Value="True"
+														Binding="{Binding IsBlocked}">
+														<Setter
+															Value="{x:Static ui:ThemeColors.grayColor}"
+															Property="Control.Foreground" />
+													</DataTrigger>
+													<DataTrigger
+														Value="False"
+														Binding="{Binding IsBlocked}">
+														<Setter
+															Property="Control.Foreground"
+															Value="#FFFFFFFF" />
+													</DataTrigger>
+													<MultiTrigger>
+														<MultiTrigger.Conditions>
+															<Condition
+																Property="ToggleButton.IsChecked"
+																Value="True" />
+														</MultiTrigger.Conditions>
+														<TriggerBase.EnterActions>
+															<BeginStoryboard>
+																<Storyboard>
+																	<DoubleAnimation
+																		Storyboard.TargetName="ExpandArrow"
+																		Storyboard.TargetProperty="Angle"
+																		To="180"
+																		Duration="0:0:0.2" />
+																</Storyboard>
+															</BeginStoryboard>
+														</TriggerBase.EnterActions>
+														<TriggerBase.ExitActions>
+															<BeginStoryboard>
+																<Storyboard>
+																	<DoubleAnimation
+																		Storyboard.TargetName="ExpandArrow"
+																		Storyboard.TargetProperty="Angle"
+																		To="0"
+																		Duration="0:0:0.2" />
+																</Storyboard>
+															</BeginStoryboard>
+														</TriggerBase.ExitActions>
+													</MultiTrigger>
+												</ControlTemplate.Triggers>
+											</ControlTemplate>
+										</Setter.Value>
+									</Setter>
+								</Style>
+							</FrameworkElement.Style>
+						</CheckBox>
+					</StackPanel>
+					<StackPanel
+						Name="StartupAndStatusStackPanel"
+						Grid.Row="1"
+						Grid.Column="0"
+						Grid.ColumnSpan="3"
+						FrameworkElement.HorizontalAlignment="Left"
+						Orientation="Horizontal">
+						<Grid
+							FrameworkElement.Width="225"
+							FrameworkElement.Margin="0,0,0,0"
+							FrameworkElement.HorizontalAlignment="Center">
+							<FrameworkElement.Resources>
+								<ResourceDictionary>
+									<Style
+										x:Key="StartModeTextStyle"
+										TargetType="{x:Type TextBlock}">
+										<Style.Setters>
+											<Setter
+												Property="TextBlock.FontFamily"
+												Value="{DynamicResource GlobalFontFamily}" />
+										</Style.Setters>
+										<Style.Triggers>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.Disabled}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="True"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.redColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource StartModeWillBeDisabled}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.Manual}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="True"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.yellowColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource StartModeWillBeManual}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.Automatic}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="True"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource StartModeWillBeAutomatic}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.Disabled}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="False"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.redColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource Disabled}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.Manual}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="False"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.yellowColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource Manual}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.Automatic}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="False"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource Automatic}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.System}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="False"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource System}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.Boot}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="False"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource Boot}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.System}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="True"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource StartModeWillBeSystem}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceStartMode.Boot}"
+														Binding="{Binding NewStartMode}" />
+													<Condition
+														Value="True"
+														Binding="{Binding NewStartModeChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource StartModeWillBeBoot}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding IsBlocked}">
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.grayColor}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</ResourceDictionary>
+							</FrameworkElement.Resources>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								Grid.Column="0"
+								FrameworkElement.Margin="0,0,5,0"
+								FrameworkElement.VerticalAlignment="Center"
+								DataContext="{DynamicResource StartupType}"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								RenderOptions.BitmapScalingMode="Fant"
+								SnapsToDevicePixels="True"
+								TextOptions.TextRenderingMode="ClearType"
+								TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+							<Grid
+								Column="1"
+								Cursor="Hand">
+								<StackPanel
+									Name="MainTextBlocksStackPanel"
+									FrameworkElement.HorizontalAlignment="Left"
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										RenderOptions.BitmapScalingMode="Fant"
+										SnapsToDevicePixels="True"
+										FrameworkElement.Style="{StaticResource StartModeTextStyle}"
+										TextOptions.TextRenderingMode="ClearType" />
+								</StackPanel>
+								<ComboBox
+									FrameworkElement.Height="22"
+									FrameworkElement.HorizontalAlignment="Left"
+									ItemsControl.ItemContainerStyle="{StaticResource DefaultComboBoxItemStyle}"
+									Opacity="0"
+									SelectedValuePath="Tag"
+									FrameworkElement.Width="{Binding ElementName=MainTextBlocksStackPanel, Path=ActualWidth}"
+									UIElement.IsEnabled="{Binding IsClickable}"
+									SelectedValue="{Binding NewStartMode, Mode=TwoWay}">
+									<ComboBoxItem>
+										<TextBlock
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+											TextBlock.Text="{DynamicResource Boot}" />
+										<FrameworkElement.Tag>
+											<sp:ServiceStartMode>Boot</sp:ServiceStartMode>
+										</FrameworkElement.Tag>
+										<FrameworkElement.Style>
+											<Style
+												BasedOn="{StaticResource DefaultComboBoxItemStyle}"
+												TargetType="{x:Type ComboBoxItem}">
+												<Style.Triggers>
+													<DataTrigger
+														Value="False"
+														Binding="{Binding IsService}">
+														<DataTrigger.Setters>
+															<Setter
+																Property="UIElement.Visibility"
+																Value="Visible" />
+														</DataTrigger.Setters>
+													</DataTrigger>
+													<DataTrigger
+														Value="True"
+														Binding="{Binding IsService}">
+														<DataTrigger.Setters>
+															<Setter
+																Property="UIElement.Visibility"
+																Value="Collapsed" />
+														</DataTrigger.Setters>
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</ComboBoxItem>
+									<ComboBoxItem>
+										<TextBlock
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+											RenderOptions.BitmapScalingMode="Fant"
+											SnapsToDevicePixels="True"
+											TextBlock.Text="{DynamicResource System}"
+											TextOptions.TextRenderingMode="ClearType" />
+										<FrameworkElement.Tag>
+											<sp:ServiceStartMode>System</sp:ServiceStartMode>
+										</FrameworkElement.Tag>
+										<FrameworkElement.Style>
+											<Style
+												BasedOn="{StaticResource DefaultComboBoxItemStyle}"
+												TargetType="{x:Type ComboBoxItem}">
+												<Style.Triggers>
+													<DataTrigger
+														Value="False"
+														Binding="{Binding IsService}">
+														<DataTrigger.Setters>
+															<Setter
+																Property="UIElement.Visibility"
+																Value="Visible" />
+														</DataTrigger.Setters>
+													</DataTrigger>
+													<DataTrigger
+														Value="True"
+														Binding="{Binding IsService}">
+														<DataTrigger.Setters>
+															<Setter
+																Property="UIElement.Visibility"
+																Value="Collapsed" />
+														</DataTrigger.Setters>
+													</DataTrigger>
+												</Style.Triggers>
+											</Style>
+										</FrameworkElement.Style>
+									</ComboBoxItem>
+									<ComboBoxItem>
+										<TextBlock
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+											TextBlock.Text="{DynamicResource Automatic}" />
+										<FrameworkElement.Tag>
+											<sp:ServiceStartMode>Automatic</sp:ServiceStartMode>
+										</FrameworkElement.Tag>
+									</ComboBoxItem>
+									<ComboBoxItem>
+										<TextBlock
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.yellowColor}"
+											TextBlock.Text="{DynamicResource Manual}" />
+										<FrameworkElement.Tag>
+											<sp:ServiceStartMode>Manual</sp:ServiceStartMode>
+										</FrameworkElement.Tag>
+									</ComboBoxItem>
+									<ComboBoxItem>
+										<TextBlock
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+											TextBlock.Text="{DynamicResource Disabled}" />
+										<FrameworkElement.Tag>
+											<sp:ServiceStartMode>Disabled</sp:ServiceStartMode>
+										</FrameworkElement.Tag>
+									</ComboBoxItem>
+									<FrameworkElement.Style>
+										<Style
+											BasedOn="{StaticResource DefaultComboBoxStyle}"
+											TargetType="{x:Type ComboBox}">
+											<Style.Triggers>
+												<DataTrigger
+													Value="True"
+													Binding="{Binding IsBlocked}">
+													<Setter
+														Property="UIElement.IsEnabled"
+														Value="False" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</FrameworkElement.Style>
+								</ComboBox>
+							</Grid>
+						</Grid>
+						<Grid
+							FrameworkElement.Width="180"
+							FrameworkElement.Margin="10,0,0,0"
+							FrameworkElement.HorizontalAlignment="Center">
+							<FrameworkElement.Resources>
+								<ResourceDictionary>
+									<Style
+										x:Key="ServiceStatusTextStyle"
+										TargetType="{x:Type TextBlock}">
+										<Style.Setters>
+											<Setter
+												Property="TextBlock.FontFamily"
+												Value="{DynamicResource GlobalFontFamily}" />
+										</Style.Setters>
+										<Style.Triggers>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceControllerStatus.Stopped}"
+														Binding="{Binding NewStatus}" />
+													<Condition
+														Value="True"
+														Binding="{Binding NewStatusChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.redColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource StatusWillBeStopped}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceControllerStatus.Running}"
+														Binding="{Binding NewStatus}" />
+													<Condition
+														Value="True"
+														Binding="{Binding NewStatusChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource StatusWillBeRunning}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceControllerStatus.Stopped}"
+														Binding="{Binding NewStatus}" />
+													<Condition
+														Value="False"
+														Binding="{Binding NewStatusChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.redColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource Stopped}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<MultiDataTrigger>
+												<MultiDataTrigger.Conditions>
+													<Condition
+														Value="{x:Static sp:ServiceControllerStatus.Running}"
+														Binding="{Binding NewStatus}" />
+													<Condition
+														Value="False"
+														Binding="{Binding NewStatusChanged}" />
+												</MultiDataTrigger.Conditions>
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.mainColor}" />
+												<Setter
+													Property="TextBlock.Text"
+													Value="{DynamicResource Running}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</MultiDataTrigger>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding IsBlocked}">
+												<Setter
+													Property="TextBlock.Foreground"
+													Value="{x:Static ui:ThemeColors.grayColor}" />
+												<TriggerBase.EnterActions>
+													<BeginStoryboard>
+														<Storyboard>
+															<DoubleAnimation
+																Storyboard.TargetProperty="Opacity"
+																To="0"
+																Duration="0:0:0.01" />
+															<DoubleAnimation
+																BeginTime="0:0:0.01"
+																Storyboard.TargetProperty="Opacity"
+																To="1"
+																Duration="0:0:0.2" />
+														</Storyboard>
+													</BeginStoryboard>
+												</TriggerBase.EnterActions>
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</ResourceDictionary>
+							</FrameworkElement.Resources>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition
+									ColumnDefinition.Width="auto" />
+								<ColumnDefinition
+									ColumnDefinition.Width="*" />
+							</Grid.ColumnDefinitions>
+							<TextBlock
+								Grid.Column="0"
+								FrameworkElement.Margin="0,0,5,0"
+								FrameworkElement.VerticalAlignment="Center"
+								DataContext="{DynamicResource Status}"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								RenderOptions.BitmapScalingMode="Fant"
+								SnapsToDevicePixels="True"
+								TextOptions.TextRenderingMode="ClearType"
+								TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+							<Grid
+								Column="1"
+								Cursor="Hand">
+								<StackPanel
+									Name="MainTextBlocksStackPanel2"
+									FrameworkElement.HorizontalAlignment="Left"
+									Cursor="Hand"
+									Orientation="Horizontal">
+									<TextBlock
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										RenderOptions.BitmapScalingMode="Fant"
+										SnapsToDevicePixels="True"
+										FrameworkElement.Style="{StaticResource ServiceStatusTextStyle}"
+										TextOptions.TextRenderingMode="ClearType" />
+								</StackPanel>
+								<ComboBox
+									FrameworkElement.Height="22"
+									FrameworkElement.HorizontalAlignment="Left"
+									ItemsControl.ItemContainerStyle="{StaticResource DefaultComboBoxItemStyle}"
+									Opacity="0"
+									SelectedValuePath="Tag"
+									FrameworkElement.Width="{Binding ElementName=MainTextBlocksStackPanel2, Path=ActualWidth}"
+									UIElement.IsEnabled="{Binding IsClickable}"
+									SelectedValue="{Binding NewStatus, Mode=TwoWay}">
+									<ComboBoxItem>
+										<TextBlock
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+											RenderOptions.BitmapScalingMode="Fant"
+											SnapsToDevicePixels="True"
+											TextBlock.Text="{DynamicResource Start}"
+											TextOptions.TextRenderingMode="ClearType" />
+										<FrameworkElement.Tag>
+											<sp:ServiceControllerStatus>Running</sp:ServiceControllerStatus>
+										</FrameworkElement.Tag>
+									</ComboBoxItem>
+									<ComboBoxItem>
+										<TextBlock
+											TextBlock.FontSize="16"
+											TextBlock.FontWeight="Regular"
+											TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+											TextBlock.Text="{DynamicResource Stop}" />
+										<FrameworkElement.Tag>
+											<sp:ServiceControllerStatus>Stopped</sp:ServiceControllerStatus>
+										</FrameworkElement.Tag>
+									</ComboBoxItem>
+									<FrameworkElement.Style>
+										<Style
+											BasedOn="{StaticResource DefaultComboBoxStyle}"
+											TargetType="{x:Type ComboBox}">
+											<Style.Triggers>
+												<DataTrigger
+													Value="True"
+													Binding="{Binding IsBlocked}">
+													<Setter
+														Property="UIElement.IsEnabled"
+														Value="False" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</FrameworkElement.Style>
+								</ComboBox>
+							</Grid>
+						</Grid>
+					</StackPanel>
+					<TextBlock
+						Grid.Row="0"
+						Grid.Column="2"
+						FrameworkElement.Width="150"
+						FrameworkElement.Margin="5,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						TextBlock.FontFamily="{DynamicResource GlobalFontFamily}"
+						TextBlock.FontSize="15"
+						TextBlock.FontWeight="Medium"
+						FrameworkElement.Style="{StaticResource CheckBoxStatusTextStyle}"
+						TextAlignment="Right" />
+					<CheckBox
+						Grid.Row="0"
+						Grid.Column="3"
+						FrameworkElement.Margin="10,0,0,0"
+						FrameworkElement.HorizontalAlignment="Center"
+						FrameworkElement.VerticalAlignment="Center"
+						IsChecked="{Binding Path=SwitchIsChecked}"
+						UIElement.IsEnabled="{Binding CheckBoxEnabled}"
+						FrameworkElement.Style="{Binding CheckBoxStyle}"
+						Click="OnClick_3"
+						PreviewMouseDown="OnPreviewMouseDown" />
+					<StackPanel
+						Grid.Column="4"
+						Orientation="Horizontal">
+						<Button
+							FrameworkElement.Height="18"
+							FrameworkElement.Margin="10,2,4,2"
+							ToolTip="{DynamicResource RevertTree}"
+							ToolTipService.InitialShowDelay="50"
+							ButtonBase.Command="{Binding RevertTreeCommand}"
+							UIElement.IsEnabled="{Binding IsClickable}">
+							<Image
+								FrameworkElement.Width="15"
+								Image.Source="{StaticResource RollbackDoubleDrawingImage}" />
+							<FrameworkElement.Style>
+								<Style
+									BasedOn="{StaticResource InvisibleButton}"
+									TargetType="{x:Type Button}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding DependenciesTreeHasChanges}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+										<DataTrigger
+											Value="False"
+											Binding="{Binding DependenciesTreeHasChanges}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Collapsed" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</Button>
+						<Button
+							FrameworkElement.Width="15"
+							FrameworkElement.Margin="4,2,4,2"
+							ToolTip="{DynamicResource Revert}"
+							ToolTipService.InitialShowDelay="50"
+							ButtonBase.Command="{Binding RevertCommand}"
+							UIElement.IsEnabled="{Binding IsClickable}">
+							<Image
+								Image.Source="{StaticResource RollbackDrawingImage}" />
+							<FrameworkElement.Style>
+								<Style
+									BasedOn="{StaticResource InvisibleButton}"
+									TargetType="{x:Type Button}">
+									<Style.Triggers>
+										<DataTrigger
+											Value="True"
+											Binding="{Binding HasChanges}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Visible" />
+										</DataTrigger>
+										<DataTrigger
+											Value="False"
+											Binding="{Binding HasChanges}">
+											<Setter
+												Property="UIElement.Visibility"
+												Value="Collapsed" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</FrameworkElement.Style>
+						</Button>
+					</StackPanel>
+				</Grid>
+				<Grid
+					Name="DescriptionBorder"
+					Row="1"
+					Column="0"
+					ColumnSpan="3"
+					FrameworkElement.Margin="15,0,15,10"
+					Opacity="0"
+					UIElement.Visibility="Collapsed">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+					</Grid.ColumnDefinitions>
+					<Border>
+						<StackPanel
+							Orientation="Vertical">
+							<Button
+								FrameworkElement.Margin="0,0,0,10"
+								FrameworkElement.HorizontalAlignment="Left"
+								Cursor="Hand"
+								Control.FontSize="14"
+								Control.FontWeight="Regular"
+								Control.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+								FrameworkElement.Style="{StaticResource InvisibleButton}"
+								Click="OnClick_2">
+								<ContentControl.Content>
+									<StackPanel
+										Orientation="Horizontal">
+										<TextBlock
+											TextBlock.Text="{DynamicResource OpenRegistryLocation}" />
+										<Image
+											FrameworkElement.Width="12"
+											FrameworkElement.Margin="5,0,0,0"
+											Image.Source="{StaticResource OpenFileIcon}" />
+									</StackPanel>
+								</ContentControl.Content>
+							</Button>
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition
+										ColumnDefinition.Width="*" />
+								</Grid.ColumnDefinitions>
+								<Border
+									Name="WidthBorder"
+									Grid.Column="0"
+									FrameworkElement.Margin="200,0,0,0" />
+								<StackPanel
+									Grid.Column="0"
+									Orientation="Vertical">
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource Name}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}"
+											TextBlock.Text="{Binding ServiceName}" />
+									</StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource DisplayName}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}"
+											TextBlock.Text="{Binding DisplayName}" />
+									</StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource Type}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}">
+											<FrameworkElement.Style>
+												<Style
+													BasedOn="{StaticResource WhiteTextBlockStyle}"
+													TargetType="{x:Type TextBlock}">
+													<Style.Triggers>
+														<DataTrigger
+															Value="True"
+															Binding="{Binding IsService}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource Service}" />
+														</DataTrigger>
+														<DataTrigger
+															Value="False"
+															Binding="{Binding IsService}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource Driver}" />
+														</DataTrigger>
+													</Style.Triggers>
+												</Style>
+											</FrameworkElement.Style>
+										</TextBlock>
+									</StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource DefaultStartUpType}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}"
+											TextBlock.Text="{Binding DefaultStartMode}">
+											<FrameworkElement.Style>
+												<Style
+													BasedOn="{StaticResource WhiteTextBlockStyle}"
+													TargetType="{x:Type TextBlock}">
+													<Style.Triggers>
+														<DataTrigger
+															Value="{x:Static sp:ServiceStartMode.Automatic}"
+															Binding="{Binding DefaultStartMode}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource Automatic}" />
+														</DataTrigger>
+														<DataTrigger
+															Value="{x:Static sp:ServiceStartMode.Manual}"
+															Binding="{Binding DefaultStartMode}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource Manual}" />
+														</DataTrigger>
+														<DataTrigger
+															Value="{x:Static sp:ServiceStartMode.Disabled}"
+															Binding="{Binding DefaultStartMode}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource Disabled}" />
+														</DataTrigger>
+														<DataTrigger
+															Value="{x:Static sp:ServiceStartMode.Boot}"
+															Binding="{Binding DefaultStartMode}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource Boot}" />
+														</DataTrigger>
+														<DataTrigger
+															Value="{x:Static sp:ServiceStartMode.System}"
+															Binding="{Binding DefaultStartMode}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource System}" />
+														</DataTrigger>
+														<DataTrigger
+															Binding="{Binding DefaultStartMode}"
+															Value="{x:Null}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource Unknown}" />
+														</DataTrigger>
+													</Style.Triggers>
+												</Style>
+											</FrameworkElement.Style>
+										</TextBlock>
+									</StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource Description}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}"
+											TextBlock.Text="{Binding Path=Description}" />
+									</StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource DependsOn}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}"
+											TextBlock.Text="{Binding DependOnString}" />
+									</StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource ServiceDependencies}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}"
+											TextBlock.Text="{Binding ServiceDependencies}" />
+									</StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource IsRequired}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}">
+											<FrameworkElement.Style>
+												<Style
+													BasedOn="{StaticResource WhiteTextBlockStyle}"
+													TargetType="{x:Type TextBlock}">
+													<Style.Triggers>
+														<DataTrigger
+															Value="True"
+															Binding="{Binding IsBlocked}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource Required}" />
+															<Setter
+																Property="TextBlock.Foreground"
+																Value="#FFF00259" />
+														</DataTrigger>
+														<DataTrigger
+															Value="False"
+															Binding="{Binding IsBlocked}">
+															<Setter
+																Property="TextBlock.Text"
+																Value="{DynamicResource NotRequired}" />
+														</DataTrigger>
+													</Style.Triggers>
+												</Style>
+											</FrameworkElement.Style>
+										</TextBlock>
+									</StackPanel>
+									<StackPanel
+										FrameworkElement.Margin="0,0,0,6"
+										Orientation="Horizontal">
+										<TextBlock
+											FrameworkElement.Width="200"
+											DataContext="{DynamicResource WhatWillNotWork}"
+											FrameworkElement.Style="{StaticResource AccentFieldLabelTextStyle}"
+											TextBlock.Text="{Binding Path=., StringFormat={}{0}:}" />
+										<TextBlock
+											FrameworkElement.Style="{StaticResource WhiteTextBlockStyle}"
+											TextBlock.TextWrapping="Wrap"
+											FrameworkElement.Width="{Binding ElementName=WidthBorder, Path=ActualWidth}"
+											TextBlock.Text="{Binding WillBrake}" />
+									</StackPanel>
+								</StackPanel>
+							</Grid>
+						</StackPanel>
+					</Border>
+					<FrameworkElement.Style>
+						<Style
+							TargetType="{x:Type Grid}">
+							<Setter
+								Property="UIElement.ClipToBounds"
+								Value="True" />
+							<Setter
+								Property="FrameworkElement.Height"
+								Value="0" />
+							<Setter
+								Property="UIElement.Opacity"
+								Value="0" />
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+							<Setter
+								Property="ui:CurrentAnimationHelper.IsExpanded"
+								Value="False" />
+							<Style.Triggers>
+								<DataTrigger
+									Value="True"
+									Binding="{Binding ElementName=NameCheckBox, Path=IsChecked}">
+									<Setter
+										Property="ui:CurrentAnimationHelper.IsExpanded"
+										Value="True" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</FrameworkElement.Style>
+				</Grid>
+			</Grid>
+			<Grid
+				FrameworkElement.Margin="20,5,0,0"
+				UIElement.Visibility="Collapsed">
+				<ListView
+					FrameworkElement.Margin="10,0,0,0"
+					ui:DependencyObjectHelper2.Enabled="True"
+					ItemsControl.ItemContainerStyle="{StaticResource TransparentListViewItemStyle}"
+					ScrollViewer.CanContentScroll="False"
+					ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+					ItemsControl.ItemsSource="{Binding DependenciesTree}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<usercontrols:WinServiceUc
+								DataContext="{Binding}" />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ListView>
+				<FrameworkElement.Style>
+					<Style
+						TargetType="{x:Type Grid}">
+						<Setter
+							Property="UIElement.ClipToBounds"
+							Value="True" />
+						<Setter
+							Property="FrameworkElement.Height"
+							Value="0" />
+						<Setter
+							Property="UIElement.Opacity"
+							Value="0" />
+						<Setter
+							Property="UIElement.Visibility"
+							Value="Collapsed" />
+						<Setter
+							Property="ui:CurrentAnimationHelper.IsExpanded"
+							Value="False" />
+						<Style.Triggers>
+							<DataTrigger
+								Value="True"
+								Binding="{Binding ShowChildList}">
+								<Setter
+									Property="ui:CurrentAnimationHelper.IsExpanded"
+									Value="True" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+			</Grid>
+		</StackPanel>
+	</Grid>
+</UserControl>

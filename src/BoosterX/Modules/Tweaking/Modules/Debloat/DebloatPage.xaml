@@ -1,0 +1,701 @@
+<Page
+	x:Class="BoosterX.Modules.Tweaking.Modules.Debloat.DebloatPage" xmlns:usercontrols="clr-namespace:BoosterX.Modules.Common.JsonTweak.UserControls" xmlns:loading="clr-namespace:BoosterX.Modules.Common.UserControls.Loading" xmlns:bx1="clr-namespace:BoosterX.Modules.Tweaking.Modules.Debloat.UserControls" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF"
+	Title="Apps">
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition
+				ColumnDefinition.Width="*" />
+		</Grid.ColumnDefinitions>
+		<Grid
+			Row="0"
+			Column="0"
+			FrameworkElement.Width="625"
+			FrameworkElement.HorizontalAlignment="Left">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.Margin="0,6.5,0,6.5"
+				Orientation="Vertical">
+				<Grid
+					FrameworkElement.VerticalAlignment="Top">
+					<StackPanel
+						FrameworkElement.HorizontalAlignment="Stretch"
+						FrameworkElement.VerticalAlignment="Center"
+						Orientation="Horizontal">
+						<Button
+							Name="Deleteallbtn"
+							FrameworkElement.Width="150"
+							FrameworkElement.Height="36"
+							FrameworkElement.Margin="6.5,0,0,0"
+							Control.Background="#FFD93B3B"
+							FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+							UIElement.Visibility="Collapsed"
+							Click="Deleteallbtn_Click">
+							<ContentControl.Content>
+								<StackPanel
+									Orientation="Horizontal">
+									<Image
+										FrameworkElement.Width="15"
+										FrameworkElement.Margin="0,0,8,0"
+										Image.Source="{StaticResource WarningIcon}" />
+									<TextBlock
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource deleteall}" />
+								</StackPanel>
+							</ContentControl.Content>
+						</Button>
+						<Button
+							Name="OptimalBtn"
+							FrameworkElement.Width="150"
+							FrameworkElement.Height="36"
+							FrameworkElement.Margin="4,0,0,0"
+							Control.Background="{x:Static ui:ThemeColors.mainColor}"
+							ToolTip="{DynamicResource DebloatOptimalToolTip}"
+							ToolTipService.BetweenShowDelay="50"
+							ToolTipService.InitialShowDelay="50"
+							FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+							Click="OptimalBtn_Click">
+							<ContentControl.Content>
+								<StackPanel
+									Orientation="Horizontal">
+									<Image
+										FrameworkElement.Width="15"
+										FrameworkElement.Margin="0,0,8,0"
+										Image.Source="{StaticResource SpeedometerMiddle}" />
+									<TextBlock
+										FrameworkElement.HorizontalAlignment="Center"
+										FrameworkElement.VerticalAlignment="Center"
+										TextBlock.FontSize="16"
+										TextBlock.FontWeight="Regular"
+										TextBlock.Foreground="#FFFFFFFF"
+										TextBlock.Text="{DynamicResource optimal}" />
+								</StackPanel>
+							</ContentControl.Content>
+						</Button>
+					</StackPanel>
+					<Button
+						Name="refreshbtn"
+						FrameworkElement.Width="150"
+						FrameworkElement.Height="36"
+						FrameworkElement.Margin="0,0,5,0"
+						FrameworkElement.HorizontalAlignment="Right"
+						Control.Background="{x:Static ui:ThemeColors.darkComboColor}"
+						FrameworkElement.Style="{DynamicResource TweakingTopButton}"
+						Click="refreshbtn_Click">
+						<ContentControl.Content>
+							<StackPanel
+								Orientation="Horizontal">
+								<Image
+									FrameworkElement.Width="15"
+									FrameworkElement.Margin="0,0,8,0"
+									Image.Source="{StaticResource RefreshIcon}" />
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Center"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="16"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									TextBlock.Text="{DynamicResource update}" />
+							</StackPanel>
+						</ContentControl.Content>
+					</Button>
+				</Grid>
+				<StackPanel
+					FrameworkElement.Margin="10,6.5,10,0"
+					FrameworkElement.VerticalAlignment="Bottom"
+					Cursor="Hand">
+					<Grid
+						FrameworkElement.VerticalAlignment="Center">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+						</Grid.ColumnDefinitions>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="auto" />
+							<RowDefinition
+								RowDefinition.Height="auto" />
+						</Grid.RowDefinitions>
+						<StackPanel
+							Grid.Row="0"
+							Grid.Column="0"
+							Orientation="Horizontal">
+							<TextBlock
+								Grid.Column="0"
+								FrameworkElement.Margin="5,0,0,0"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center"
+								TextBlock.FontSize="16"
+								TextBlock.FontWeight="Regular"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource appsprofuncl}"
+								TextBlock.TextTrimming="CharacterEllipsis" />
+							<Image
+								FrameworkElement.Height="20"
+								FrameworkElement.Margin="5,0,0,0"
+								Image.Source="pack://application:,,,/BoosterX;component/Resources/Assets/Images\ProLabel.png" />
+							<Image
+								FrameworkElement.Margin="5,0,0,0"
+								Image.Source="{DynamicResource iSvg}"
+								ToolTip="{DynamicResource appsprofuncldesc}"
+								ToolTipService.BetweenShowDelay="50"
+								ToolTipService.InitialShowDelay="50" />
+						</StackPanel>
+						<TextBlock
+							Name="CleanPathsStatus"
+							Grid.Row="0"
+							Grid.Column="1"
+							FrameworkElement.Width="125"
+							FrameworkElement.Margin="5,0,0,0"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="15"
+							TextBlock.FontWeight="Medium"
+							TextBlock.Foreground="#FFFFFFFF"
+							Opacity="0"
+							TextBlock.Text="Отключено"
+							TextAlignment="Right" />
+						<CheckBox
+							Name="CleanPaths"
+							Grid.Row="0"
+							Grid.Column="2"
+							FrameworkElement.Margin="10,0,0,0"
+							FrameworkElement.HorizontalAlignment="Center"
+							FrameworkElement.VerticalAlignment="Center"
+							FrameworkElement.Style="{DynamicResource InitialRightONSwitchStyle}"
+							Checked="CleanPaths_Checked"
+							Unchecked="CleanPaths_Unchecked" />
+					</Grid>
+				</StackPanel>
+			</StackPanel>
+		</Grid>
+		<StackPanel
+			Grid.Row="1"
+			FrameworkElement.Margin="0,10,0,0"
+			Orientation="Horizontal">
+			<RadioButton
+				Name="AllRB"
+				FrameworkElement.Margin="0,0,5,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				ContentControl.Content="{DynamicResource Everything}"
+				GroupName="TopV"
+				IsChecked="True"
+				FrameworkElement.Style="{StaticResource AccentOutlineRadioButtonStyle}"
+				Checked="AllRB_Checked" />
+			<RadioButton
+				FrameworkElement.Margin="0,0,5,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				ContentControl.Content="{DynamicResource CustomUninstall}"
+				GroupName="TopV"
+				FrameworkElement.Style="{StaticResource AccentOutlineRadioButtonStyle}"
+				Checked="OnChecked" />
+			<RadioButton
+				FrameworkElement.Margin="0,0,5,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				ContentControl.Content="{DynamicResource AppsUWP}"
+				GroupName="TopV"
+				FrameworkElement.Style="{StaticResource AccentOutlineRadioButtonStyle}"
+				Checked="OnChecked_2" />
+			<RadioButton
+				FrameworkElement.Margin="0,0,5,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				ContentControl.Content="{DynamicResource NonRemovableApps}"
+				GroupName="TopV"
+				FrameworkElement.Style="{StaticResource AccentOutlineRadioButtonStyle}"
+				UIElement.Visibility="Collapsed"
+				Checked="OnChecked_3" />
+			<RadioButton
+				FrameworkElement.Margin="0,0,5,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				ContentControl.Content="{DynamicResource LegacyApps}"
+				GroupName="TopV"
+				FrameworkElement.Style="{StaticResource AccentOutlineRadioButtonStyle}"
+				UIElement.Visibility="Collapsed" />
+		</StackPanel>
+		<loading:Loadingelements
+			Grid.Row="2"
+			Grid.Column="0"
+			FrameworkElement.VerticalAlignment="Top"
+			Opacity="{Binding AnimationOpacity}"
+			UIElement.Visibility="{Binding AnimationVisibility}" />
+		<ScrollViewer
+			Grid.Row="2"
+			Grid.Column="0"
+			FrameworkElement.Margin="0,10,0,0"
+			ScrollViewer.CanContentScroll="True"
+			ScrollViewer.VerticalScrollBarVisibility="Auto"
+			Opacity="{Binding MainOpacity}">
+			<Grid>
+				<Grid.RowDefinitions>
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+					<RowDefinition
+						RowDefinition.Height="Auto" />
+				</Grid.RowDefinitions>
+				<Grid
+					Name="CustomName1"
+					Row="0"
+					FrameworkElement.HorizontalAlignment="Left">
+					<Path
+						ui:IsEnabledHelper.CornerRadius="15"
+						ui:IsEnabledHelper.InvertedRadius="10"
+						ui:IsEnabledHelper.IsEnabled="True"
+						Shape.Fill="{x:Static ui:ThemeColors.inactiveColor}"
+						IsHitTestVisible="False"
+						Opacity="0.2"
+						RenderOptions.BitmapScalingMode="Fant"
+						Stretch="None"
+						ui:IsEnabledHelper.IsConnected="{Binding ElementName=TipCheckBox1, Path=IsChecked}"
+						ui:IsEnabledHelper.MainElement="{Binding ElementName=CustomTipBody}"
+						ui:IsEnabledHelper.TopElement="{Binding ElementName=CustomTipBadge}" />
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="Auto" />
+							<RowDefinition
+								RowDefinition.Height="Auto" />
+						</Grid.RowDefinitions>
+						<StackPanel
+							Grid.Row="0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Margin="0,6,10,8"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource CustomUninstall}" />
+							<Grid
+								Name="CustomTipBadge"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center">
+								<Grid
+									FrameworkElement.Margin="10,5,10,5">
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<mi:MaterialIcon
+										Grid.Column="0"
+										FrameworkElement.Height="20"
+										Control.Foreground="#FFFFFFFF"
+										Kind="Idea" />
+									<Grid
+										Column="1">
+										<StackPanel
+											FrameworkElement.Margin="5,0,15,0"
+											Orientation="Horizontal">
+											<TextBlock
+												FrameworkElement.HorizontalAlignment="Center"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="14"
+												TextBlock.FontWeight="SemiBold"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource RecommendedToRead}" />
+											<TextBlock
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.HorizontalAlignment="Center"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="14"
+												TextBlock.FontWeight="SemiBold"
+												TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+												TextBlock.Text="{DynamicResource description}" />
+										</StackPanel>
+										<CheckBox
+											Name="TipCheckBox1"
+											Grid.Column="1"
+											IsHitTestVisible="True"
+											FrameworkElement.Style="{DynamicResource EmptyTweaksToggleStyle}" />
+									</Grid>
+								</Grid>
+							</Grid>
+						</StackPanel>
+						<Grid
+							Name="CustomTipBody"
+							Row="1"
+							FrameworkElement.HorizontalAlignment="Left">
+							<StackPanel
+								FrameworkElement.Margin="10"
+								Opacity="0"
+								UIElement.Visibility="Collapsed">
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									Opacity="0.9"
+									TextBlock.Text="{DynamicResource CustomUninstallDescription}"
+									TextBlock.TextWrapping="Wrap" />
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource SmoothCollapsibleStackPanelBaseStyle}"
+										TargetType="{x:Type StackPanel}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=TipCheckBox1, Path=IsChecked}">
+												<Setter
+													Property="ui:CurrentAnimationHelper.IsExpanded"
+													Value="True" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</StackPanel>
+						</Grid>
+					</Grid>
+				</Grid>
+				<ItemsControl
+					Name="CustomList"
+					Grid.Row="1"
+					FrameworkElement.Margin="0,5,0,10"
+					ItemsControl.ItemsSource="{Binding CustomDebloatList}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<usercontrols:MaintweakUc
+								DataContext="{Binding}" />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+				<Grid
+					Name="AppxBlock1"
+					Row="2"
+					FrameworkElement.HorizontalAlignment="Left">
+					<Path
+						ui:IsEnabledHelper.CornerRadius="15"
+						ui:IsEnabledHelper.InvertedRadius="10"
+						ui:IsEnabledHelper.IsEnabled="True"
+						Shape.Fill="{x:Static ui:ThemeColors.inactiveColor}"
+						IsHitTestVisible="False"
+						Opacity="0.2"
+						RenderOptions.BitmapScalingMode="Fant"
+						Stretch="None"
+						ui:IsEnabledHelper.IsConnected="{Binding ElementName=TipCheckBox, Path=IsChecked}"
+						ui:IsEnabledHelper.MainElement="{Binding ElementName=AppxTipBody}"
+						ui:IsEnabledHelper.TopElement="{Binding ElementName=AppxTipBadge}" />
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="Auto" />
+							<RowDefinition
+								RowDefinition.Height="Auto" />
+						</Grid.RowDefinitions>
+						<StackPanel
+							Grid.Row="0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Orientation="Horizontal">
+							<TextBlock
+								Name="TopText"
+								FrameworkElement.Margin="0,6,10,8"
+								TextBlock.FontSize="18"
+								TextBlock.FontWeight="SemiBold"
+								TextBlock.Foreground="#FFFFFFFF"
+								TextBlock.Text="{DynamicResource AppsUWP}" />
+							<Grid
+								Name="AppxTipBadge"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center">
+								<Grid
+									FrameworkElement.Margin="10,5,10,5">
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<mi:MaterialIcon
+										Grid.Column="0"
+										FrameworkElement.Height="20"
+										Control.Foreground="#FFFFFFFF"
+										Kind="Idea" />
+									<Grid
+										Column="1">
+										<StackPanel
+											FrameworkElement.Margin="5,0,15,0"
+											Orientation="Horizontal">
+											<TextBlock
+												FrameworkElement.HorizontalAlignment="Center"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="14"
+												TextBlock.FontWeight="SemiBold"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource RecommendedToClick}" />
+											<TextBlock
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.HorizontalAlignment="Center"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="14"
+												TextBlock.FontWeight="SemiBold"
+												TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+												TextBlock.Text="{DynamicResource optimal}" />
+										</StackPanel>
+										<CheckBox
+											Name="TipCheckBox"
+											Grid.Column="1"
+											IsHitTestVisible="True"
+											FrameworkElement.Style="{DynamicResource EmptyTweaksToggleStyle}" />
+									</Grid>
+								</Grid>
+							</Grid>
+						</StackPanel>
+						<Grid
+							Name="AppxTipBody"
+							Row="1"
+							FrameworkElement.HorizontalAlignment="Left">
+							<StackPanel
+								FrameworkElement.Margin="10"
+								Opacity="0"
+								UIElement.Visibility="Collapsed">
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									Opacity="0.9"
+									TextBlock.Text="{DynamicResource UwpAppsRecommendation}"
+									TextBlock.TextWrapping="Wrap" />
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource SmoothCollapsibleStackPanelBaseStyle}"
+										TargetType="{x:Type StackPanel}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=TipCheckBox, Path=IsChecked}">
+												<Setter
+													Property="ui:CurrentAnimationHelper.IsExpanded"
+													Value="True" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</StackPanel>
+						</Grid>
+					</Grid>
+				</Grid>
+				<Grid
+					Name="ServiceWarningGrid"
+					Row="3"
+					FrameworkElement.Margin="0,5,0,10"
+					UIElement.Visibility="Collapsed">
+					<Border
+						Border.Background="#FF000000"
+						CornerRadius="10"
+						Opacity="0.6" />
+					<Grid
+						FrameworkElement.Margin="20,10,20,10">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="*" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+							<ColumnDefinition
+								ColumnDefinition.Width="auto" />
+						</Grid.ColumnDefinitions>
+						<TextBlock
+							Grid.Column="0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.Text="{DynamicResource AppxSvcRequired}"
+							TextBlock.TextWrapping="Wrap" />
+						<TextBlock
+							Name="StatusTB"
+							Grid.Column="2"
+							FrameworkElement.Margin="10,0,0,0"
+							FrameworkElement.HorizontalAlignment="Left"
+							FrameworkElement.VerticalAlignment="Center"
+							TextBlock.FontSize="16"
+							TextBlock.FontWeight="Regular"
+							TextBlock.Foreground="#FFFFFFFF"
+							TextBlock.TextTrimming="CharacterEllipsis" />
+						<Button
+							Name="FixServiceButton"
+							Grid.Column="3"
+							FrameworkElement.Margin="10,0,0,0"
+							ContentControl.Content="{DynamicResource fix}"
+							FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+							Click="FixServiceButton_Click" />
+					</Grid>
+				</Grid>
+				<ItemsControl
+					Name="AppxsList"
+					Grid.Row="4"
+					FrameworkElement.Margin="0,5,0,10"
+					ItemsControl.ItemsSource="{Binding WinUwpAppsModels}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<bx1:AppxdebloatitemUc />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+				<Grid
+					Name="AppxNonRemovableBlock1"
+					Row="5"
+					FrameworkElement.HorizontalAlignment="Left"
+					UIElement.Visibility="Collapsed">
+					<Path
+						ui:IsEnabledHelper.CornerRadius="15"
+						ui:IsEnabledHelper.InvertedRadius="10"
+						ui:IsEnabledHelper.IsEnabled="True"
+						Shape.Fill="{x:Static ui:ThemeColors.inactiveColor}"
+						IsHitTestVisible="False"
+						Opacity="0.2"
+						RenderOptions.BitmapScalingMode="Fant"
+						Stretch="None"
+						ui:IsEnabledHelper.IsConnected="{Binding ElementName=TipCheckBox3, Path=IsChecked}"
+						ui:IsEnabledHelper.MainElement="{Binding ElementName=NonRemovableTipBody}"
+						ui:IsEnabledHelper.TopElement="{Binding ElementName=NonRemovableTipBadge}" />
+					<Grid>
+						<Grid.RowDefinitions>
+							<RowDefinition
+								RowDefinition.Height="Auto" />
+							<RowDefinition
+								RowDefinition.Height="Auto" />
+						</Grid.RowDefinitions>
+						<StackPanel
+							Grid.Row="0"
+							FrameworkElement.HorizontalAlignment="Left"
+							Orientation="Horizontal">
+							<TextBlock
+								FrameworkElement.Style="{DynamicResource SectionTitleTextStyle}"
+								TextBlock.Text="{DynamicResource NonRemovableApps}" />
+							<Grid
+								Name="NonRemovableTipBadge"
+								FrameworkElement.HorizontalAlignment="Left"
+								FrameworkElement.VerticalAlignment="Center">
+								<Grid
+									FrameworkElement.Margin="10,5,10,5">
+									<Grid.ColumnDefinitions>
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+										<ColumnDefinition
+											ColumnDefinition.Width="Auto" />
+									</Grid.ColumnDefinitions>
+									<mi:MaterialIcon
+										Grid.Column="0"
+										FrameworkElement.Height="20"
+										Control.Foreground="#FFFFFFFF"
+										Kind="Idea" />
+									<Grid
+										Column="1">
+										<StackPanel
+											FrameworkElement.Margin="5,0,15,0"
+											Orientation="Horizontal">
+											<TextBlock
+												FrameworkElement.HorizontalAlignment="Center"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="14"
+												TextBlock.FontWeight="SemiBold"
+												TextBlock.Foreground="#FFFFFFFF"
+												TextBlock.Text="{DynamicResource RecommendedToDelete}" />
+											<TextBlock
+												FrameworkElement.Margin="5,0,0,0"
+												FrameworkElement.HorizontalAlignment="Center"
+												FrameworkElement.VerticalAlignment="Center"
+												TextBlock.FontSize="14"
+												TextBlock.FontWeight="SemiBold"
+												TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+												TextBlock.Text="{DynamicResource choosingly}" />
+										</StackPanel>
+										<CheckBox
+											Name="TipCheckBox3"
+											Grid.Column="1"
+											IsHitTestVisible="True"
+											FrameworkElement.Style="{DynamicResource EmptyTweaksToggleStyle}" />
+									</Grid>
+								</Grid>
+							</Grid>
+						</StackPanel>
+						<Grid
+							Name="NonRemovableTipBody"
+							Row="1"
+							FrameworkElement.HorizontalAlignment="Left">
+							<StackPanel
+								FrameworkElement.Margin="10"
+								Opacity="0"
+								UIElement.Visibility="Collapsed">
+								<TextBlock
+									FrameworkElement.HorizontalAlignment="Left"
+									FrameworkElement.VerticalAlignment="Center"
+									TextBlock.FontSize="14"
+									TextBlock.FontWeight="Regular"
+									TextBlock.Foreground="#FFFFFFFF"
+									Opacity="0.9"
+									TextBlock.Text="{DynamicResource NonRemovableAppsDesc}"
+									TextBlock.TextWrapping="Wrap" />
+								<FrameworkElement.Style>
+									<Style
+										BasedOn="{StaticResource SmoothCollapsibleStackPanelBaseStyle}"
+										TargetType="{x:Type StackPanel}">
+										<Style.Triggers>
+											<DataTrigger
+												Value="True"
+												Binding="{Binding ElementName=TipCheckBox3, Path=IsChecked}">
+												<Setter
+													Property="ui:CurrentAnimationHelper.IsExpanded"
+													Value="True" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</FrameworkElement.Style>
+							</StackPanel>
+						</Grid>
+					</Grid>
+				</Grid>
+				<ItemsControl
+					Name="AppxNonRemovableList"
+					Grid.Row="6"
+					FrameworkElement.Margin="0,0,0,5"
+					UIElement.Visibility="Collapsed"
+					ItemsControl.ItemsSource="{Binding NonRemovableWinUwpAppsModels}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<bx1:AppxdebloatitemUc />
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</Grid>
+		</ScrollViewer>
+	</Grid>
+</Page>

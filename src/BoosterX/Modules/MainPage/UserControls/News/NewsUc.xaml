@@ -1,0 +1,313 @@
+<UserControl
+	x:Class="BoosterX.Modules.MainPage.UserControls.News.NewsUc" xmlns:news="clr-namespace:BoosterX.Modules.MainPage.UserControls.News" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF" xmlns:beh="clr-namespace:BoosterX.Modules.Common.Behaviours">
+	<FrameworkElement.Resources>
+		<ResourceDictionary>
+			<Style
+				x:Key="NewsHeaderTextStyle"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="18" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Medium" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Style.Triggers>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding IsFullPage, RelativeSource={RelativeSource AncestorType={x:Type news:NewsUc}}}">
+						<Setter
+							Property="TextBlock.FontSize"
+							Value="24" />
+						<Setter
+							Property="TextBlock.FontWeight"
+							Value="SemiBold" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+			<Style
+				x:Key="NewsMetadataTextStyle"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="14" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Regular" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Style.Triggers>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding IsFullPage, RelativeSource={RelativeSource AncestorType={x:Type news:NewsUc}}}">
+						<Setter
+							Property="TextBlock.FontSize"
+							Value="16" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+			<Style
+				x:Key="NewsMetadataTextStyleMedium"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="14" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Medium" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Style.Triggers>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding IsFullPage, RelativeSource={RelativeSource AncestorType={x:Type news:NewsUc}}}">
+						<Setter
+							Property="TextBlock.FontSize"
+							Value="16" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+			<Style
+				x:Key="NewsContentTextStyle"
+				TargetType="{x:Type TextBlock}">
+				<Setter
+					Property="TextBlock.FontSize"
+					Value="15" />
+				<Setter
+					Property="TextBlock.FontFamily"
+					Value="{DynamicResource GlobalFontFamily}" />
+				<Setter
+					Property="TextBlock.FontWeight"
+					Value="Regular" />
+				<Style.Triggers>
+					<DataTrigger
+						Value="True"
+						Binding="{Binding IsFullPage, RelativeSource={RelativeSource AncestorType={x:Type news:NewsUc}}}">
+						<Setter
+							Property="TextBlock.FontSize"
+							Value="18" />
+						<Setter
+							Property="TextBlock.LineHeight"
+							Value="26" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+		</ResourceDictionary>
+	</FrameworkElement.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+			<RowDefinition
+				RowDefinition.Height="*" />
+		</Grid.RowDefinitions>
+		<Border
+			Grid.RowSpan="2"
+			FrameworkElement.Width="auto"
+			FrameworkElement.Height="auto"
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Grid
+			Name="NewsGrid"
+			FrameworkElement.Margin="20,20,20,0">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+				<ColumnDefinition
+					ColumnDefinition.Width="Auto" />
+			</Grid.ColumnDefinitions>
+			<StackPanel
+				Grid.Column="0"
+				Orientation="Horizontal">
+				<TextBlock
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.Foreground="#FFFFFFFF"
+					FrameworkElement.Style="{StaticResource NewsHeaderTextStyle}"
+					TextBlock.Text="{DynamicResource News}" />
+				<TextBlock
+					FrameworkElement.Margin="10,0,0,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.Foreground="{x:Static ui:ThemeColors.redColor}"
+					FrameworkElement.Style="{StaticResource NewsHeaderTextStyle}"
+					TextBlock.Text="{Binding Error}" />
+			</StackPanel>
+			<Button
+				Grid.Column="1"
+				FrameworkElement.Width="30"
+				FrameworkElement.Height="30"
+				FrameworkElement.HorizontalAlignment="Right"
+				FrameworkElement.VerticalAlignment="Center"
+				ToolTip="{DynamicResource OpenNewsPage}"
+				ToolTipService.BetweenShowDelay="50"
+				ToolTipService.InitialShowDelay="50"
+				Click="OnClick">
+				<FrameworkElement.Style>
+					<Style
+						BasedOn="{StaticResource OutlineButtonStyle}"
+						TargetType="{x:Type Button}">
+						<Setter
+							Property="UIElement.Opacity"
+							Value="0" />
+						<Setter
+							Property="UIElement.IsHitTestVisible"
+							Value="False" />
+						<Style.Triggers>
+							<DataTrigger
+								Value="True"
+								Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type news:NewsUc}}}">
+								<Setter
+									Property="UIElement.IsHitTestVisible"
+									Value="True" />
+								<TriggerBase.EnterActions>
+									<BeginStoryboard
+										HandoffBehavior="SnapshotAndReplace">
+										<Storyboard>
+											<DoubleAnimation
+												Storyboard.TargetProperty="Opacity"
+												To="1"
+												Duration="0:0:0.18" />
+										</Storyboard>
+									</BeginStoryboard>
+								</TriggerBase.EnterActions>
+								<TriggerBase.ExitActions>
+									<BeginStoryboard
+										HandoffBehavior="SnapshotAndReplace">
+										<Storyboard>
+											<DoubleAnimation
+												Storyboard.TargetProperty="Opacity"
+												To="0"
+												Duration="0:0:0.18" />
+										</Storyboard>
+									</BeginStoryboard>
+								</TriggerBase.ExitActions>
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</FrameworkElement.Style>
+				<mi:MaterialIcon
+					FrameworkElement.Width="20"
+					FrameworkElement.Height="20"
+					Control.Foreground="#FFFFFFFF"
+					Kind="Fullscreen"
+					RenderOptions.BitmapScalingMode="Fant" />
+			</Button>
+			<FrameworkElement.Style>
+				<Style
+					TargetType="{x:Type Grid}">
+					<Style.Triggers>
+						<DataTrigger
+							Value="True"
+							Binding="{Binding IsFullPage, RelativeSource={RelativeSource AncestorType={x:Type news:NewsUc}}}">
+							<Setter
+								Property="UIElement.Visibility"
+								Value="Collapsed" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</FrameworkElement.Style>
+		</Grid>
+		<ScrollViewer
+			Grid.Row="1"
+			ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+			ScrollViewer.VerticalScrollBarVisibility="Auto">
+			<ItemsControl
+				ItemsControl.ItemsSource="{Binding News}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<StackPanel
+							FrameworkElement.HorizontalAlignment="Stretch"
+							FrameworkElement.VerticalAlignment="Top"
+							Orientation="Vertical">
+							<Grid>
+								<Border
+									FrameworkElement.Height="30"
+									FrameworkElement.VerticalAlignment="Center"
+									Border.Background="{x:Static ui:ThemeColors.mainColor}"
+									CornerRadius="15"
+									Opacity="0.1" />
+								<StackPanel
+									FrameworkElement.Margin="10,0,10,0"
+									FrameworkElement.VerticalAlignment="Center"
+									Orientation="Horizontal">
+									<TextBlock
+										TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+										Opacity="0.7"
+										FrameworkElement.Style="{StaticResource NewsMetadataTextStyle}"
+										TextBlock.Text="{Binding DateCreated}" />
+									<TextBlock
+										FrameworkElement.Margin="10,0,0,0"
+										TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+										Opacity="0.7"
+										FrameworkElement.Style="{StaticResource NewsMetadataTextStyleMedium}"
+										TextBlock.Text="{Binding Creator}" />
+									<TextBlock
+										FrameworkElement.Margin="10,0,0,0"
+										TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor}"
+										FrameworkElement.Style="{StaticResource NewsMetadataTextStyle}"
+										TextBlock.Text="{Binding Name}" />
+								</StackPanel>
+							</Grid>
+							<StackPanel
+								FrameworkElement.Margin="0,6,5,10">
+								<TextBlock
+									beh:TextBlockService.ShowToolTipWhenTrimmed="False"
+									Opacity="0.6"
+									FrameworkElement.Style="{StaticResource NewsContentTextStyle}"
+									TextAlignment="Left"
+									TextBlock.TextWrapping="Wrap"
+									TextBlock.Foreground="{Binding Color}"
+									TextBlock.Text="{Binding Content}" />
+							</StackPanel>
+							<ItemsControl
+								FrameworkElement.Margin="0,0,0,10"
+								ItemsControl.ItemsSource="{Binding Buttons}"
+								UIElement.Visibility="{Binding ButtonsVisibility}">
+								<ItemsControl.ItemsPanel>
+									<ItemsPanelTemplate>
+										<StackPanel
+											FrameworkElement.HorizontalAlignment="Left"
+											FrameworkElement.VerticalAlignment="Top"
+											Orientation="Horizontal" />
+									</ItemsPanelTemplate>
+								</ItemsControl.ItemsPanel>
+								<ItemsControl.ItemTemplate>
+									<DataTemplate>
+										<Button
+											FrameworkElement.Margin="0,0,10,0"
+											ButtonBase.Command="{Binding Command}"
+											ContentControl.Content="{Binding Content}"
+											FrameworkElement.Style="{Binding Style}" />
+									</DataTemplate>
+								</ItemsControl.ItemTemplate>
+							</ItemsControl>
+						</StackPanel>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+			<FrameworkElement.Style>
+				<Style
+					TargetType="{x:Type ScrollViewer}">
+					<Setter
+						Property="FrameworkElement.Margin"
+						Value="20,8,20,20" />
+					<Style.Triggers>
+						<DataTrigger
+							Value="True"
+							Binding="{Binding IsFullPage, RelativeSource={RelativeSource AncestorType={x:Type news:NewsUc}}}">
+							<Setter
+								Property="FrameworkElement.Margin"
+								Value="20" />
+						</DataTrigger>
+					</Style.Triggers>
+				</Style>
+			</FrameworkElement.Style>
+		</ScrollViewer>
+	</Grid>
+</UserControl>

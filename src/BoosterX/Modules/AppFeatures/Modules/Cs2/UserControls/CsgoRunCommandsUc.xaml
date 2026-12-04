@@ -1,0 +1,57 @@
+<UserControl
+	x:Class="BoosterX.Modules.AppFeatures.Modules.Cs2.UserControls.CsgoRunCommandsUc" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<Grid
+		FrameworkElement.Margin="0,0,0,5">
+		<Grid.RowDefinitions>
+			<RowDefinition
+				RowDefinition.Height="auto" />
+		</Grid.RowDefinitions>
+		<Grid
+			Row="0">
+			<Border
+				Border.Background="#FF000000"
+				CornerRadius="20"
+				Opacity="0.6" />
+			<StackPanel
+				FrameworkElement.Margin="10">
+				<Grid
+					FrameworkElement.VerticalAlignment="Center">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+						<ColumnDefinition
+							ColumnDefinition.Width="*" />
+					</Grid.ColumnDefinitions>
+					<TextBox
+						Grid.Row="0"
+						Grid.Column="0"
+						FrameworkElement.Margin="0,0,0,0"
+						FrameworkElement.VerticalAlignment="Center"
+						Control.Background="#00FFFFFF"
+						CaretBrush="#FFFFFFFF"
+						Control.FontSize="15"
+						Control.FontWeight="Medium"
+						Control.Foreground="#FFFFFFFF"
+						IsReadOnly="True"
+						Control.Template="{DynamicResource TextBoxTranparentControlTemplate}"
+						TextAlignment="Left"
+						TextBox.Text="{Binding Command, Mode=OneWay}" />
+					<TextBox
+						Grid.Row="0"
+						Grid.Column="1"
+						FrameworkElement.VerticalAlignment="Center"
+						Control.Background="#00FFFFFF"
+						CaretBrush="#FFDDDDDD"
+						Control.FontSize="15"
+						Control.FontWeight="Regular"
+						Control.Foreground="#FFDDDDDD"
+						IsReadOnly="True"
+						Control.Template="{DynamicResource TextBoxTranparentControlTemplate}"
+						TextAlignment="Left"
+						TextWrapping="Wrap"
+						TextBox.Text="{Binding Description, Mode=OneWay}" />
+				</Grid>
+			</StackPanel>
+		</Grid>
+	</Grid>
+</UserControl>

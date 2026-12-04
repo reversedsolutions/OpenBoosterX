@@ -1,0 +1,9 @@
+namespace NvidiaX.NVIDIA.Native.NVAPI;
+
+public enum EValues_OGL_FORCE_BLIT : uint
+{
+	OGL_FORCE_BLIT_ON = 1u,
+	OGL_FORCE_BLIT_OFF = 0u,
+	OGL_FORCE_BLIT_NUM_VALUES = 2u,
+	OGL_FORCE_BLIT_DEFAULT = 0u
+}

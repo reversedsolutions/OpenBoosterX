@@ -1,0 +1,154 @@
+<UserControl
+	x:Class="BoosterX.Modules.Backup.UserControls.BackupsUc" xmlns:ui="clr-namespace:BoosterX.UI" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mi="clr-namespace:Material.Icons.WPF;assembly=Material.Icons.WPF">
+	<Grid>
+		<Border
+			Grid.ColumnSpan="4"
+			Border.Background="#FF000000"
+			CornerRadius="20"
+			Opacity="0.6" />
+		<Grid
+			FrameworkElement.Margin="15">
+			<Grid.RowDefinitions>
+				<RowDefinition />
+				<RowDefinition />
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition
+					ColumnDefinition.Width="auto" />
+				<ColumnDefinition
+					ColumnDefinition.Width="*" />
+			</Grid.ColumnDefinitions>
+			<StackPanel
+				Orientation="Horizontal">
+				<TextBox
+					Name="NameTB"
+					FrameworkElement.MaxWidth="300"
+					Grid.Column="0"
+					FrameworkElement.Margin="0,0,0,0"
+					Control.Padding="5,2,5,2"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					Control.Background="#00FFFFFF"
+					CaretBrush="#FFFFFFFF"
+					Cursor="IBeam"
+					Control.FontSize="16"
+					Control.FontWeight="Regular"
+					Control.Foreground="#FFFFFFFF"
+					Control.Template="{DynamicResource ComboColoredTextBoxTemplate}"
+					IsReadOnly="{Binding IsNameReadOnly}"
+					TextBox.Text="{Binding Name, Mode=TwoWay}"
+					GotFocus="NameTB_GotFocus"
+					PreviewTextInput="NameTB_PreviewTextInput" />
+				<Button
+					Name="OKButton"
+					FrameworkElement.Height="0"
+					FrameworkElement.Margin="10,0,0,0"
+					UIElement.ClipToBounds="True"
+					ContentControl.Content="OK"
+					Opacity="0"
+					FrameworkElement.Style="{StaticResource MediumRoundedButtonBlue}"
+					UIElement.Visibility="Collapsed"
+					ui:CurrentAnimationHelper.IsExpanded="{Binding ElementName=NameTB, Path=IsFocused}"
+					ButtonBase.Command="{Binding Rename}" />
+			</StackPanel>
+			<TextBlock
+				Grid.Row="1"
+				Grid.Column="0"
+				FrameworkElement.Margin="0,0,0,0"
+				FrameworkElement.HorizontalAlignment="Left"
+				FrameworkElement.VerticalAlignment="Center"
+				TextBlock.FontSize="16"
+				TextBlock.FontWeight="Regular"
+				TextBlock.Foreground="{x:Static ui:ThemeColors.mainColor3}"
+				Opacity="0.5"
+				TextBlock.TextTrimming="CharacterEllipsis"
+				TextBlock.Text="{Binding DateCreated}" />
+			<StackPanel
+				Grid.Row="0"
+				Grid.RowSpan="2"
+				Grid.Column="1"
+				FrameworkElement.Height="40"
+				FrameworkElement.HorizontalAlignment="Right"
+				FrameworkElement.VerticalAlignment="Center"
+				Orientation="Horizontal">
+				<TextBlock
+					FrameworkElement.Margin="10,0,10,0"
+					FrameworkElement.HorizontalAlignment="Left"
+					FrameworkElement.VerticalAlignment="Center"
+					TextBlock.FontSize="16"
+					TextBlock.FontWeight="Regular"
+					TextBlock.TextTrimming="CharacterEllipsis"
+					TextBlock.Foreground="{Binding StatusColor}"
+					Opacity="{Binding StatusOpacity}"
+					TextBlock.Text="{Binding StatusText}" />
+				<StackPanel
+					FrameworkElement.Width="40"
+					FrameworkElement.Height="40"
+					FrameworkElement.Margin="10,0,10,0"
+					ToolTip="{DynamicResource CloudBackupSynced}"
+					ToolTipService.BetweenShowDelay="50"
+					ToolTipService.InitialShowDelay="50"
+					UIElement.Visibility="{Binding IsSyncedVisibility}">
+					<mi:MaterialIcon
+						FrameworkElement.Margin="5"
+						Control.Foreground="{x:Static ui:ThemeColors.mainColor2}"
+						Kind="CloudCheckVariantOutline"
+						ToolTip="{DynamicResource CloudBackupSynced}"
+						ToolTipService.BetweenShowDelay="50"
+						ToolTipService.InitialShowDelay="50" />
+				</StackPanel>
+				<Button
+					FrameworkElement.Margin="10,0,10,0"
+					FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+					ToolTip="{DynamicResource LoadToCloud}"
+					ToolTipService.BetweenShowDelay="50"
+					ToolTipService.InitialShowDelay="50"
+					ButtonBase.Command="{Binding UploadToCloud}"
+					UIElement.Visibility="{Binding UploadVisibility}">
+					<mi:MaterialIcon
+						FrameworkElement.Margin="5"
+						Cursor="Hand"
+						Control.Foreground="#FFFFFFFF"
+						Kind="CloudUploadOutline" />
+				</Button>
+				<Button
+					FrameworkElement.Margin="10,0,10,0"
+					FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+					ToolTip="{DynamicResource OpenLocation}"
+					ToolTipService.BetweenShowDelay="50"
+					ToolTipService.InitialShowDelay="50"
+					ButtonBase.Command="{Binding OpenLocation}"
+					UIElement.Visibility="{Binding OpenLocationVisibility}">
+					<mi:MaterialIcon
+						FrameworkElement.Margin="5"
+						Control.Foreground="#FFFFFFFF"
+						Kind="FolderOutline" />
+				</Button>
+				<Button
+					FrameworkElement.Margin="10,0,10,0"
+					FrameworkElement.Style="{DynamicResource OutlineButtonStyle}"
+					ToolTip="{DynamicResource Delete}"
+					ToolTipService.BetweenShowDelay="50"
+					ToolTipService.InitialShowDelay="50"
+					ButtonBase.Command="{Binding Delete}">
+					<mi:MaterialIcon
+						FrameworkElement.Margin="5"
+						Control.Foreground="#FFFFFFFF"
+						Kind="TrashCanOutline" />
+				</Button>
+				<Button
+					FrameworkElement.Margin="10,5,0,5"
+					ContentControl.Content="{DynamicResource Open}"
+					FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+					ButtonBase.Command="{Binding Choose}"
+					UIElement.Visibility="{Binding OpenVisibility}" />
+				<Button
+					FrameworkElement.Margin="10,5,0,5"
+					ContentControl.Content="{DynamicResource download}"
+					FrameworkElement.Style="{DynamicResource MediumRoundedButtonBlue}"
+					ButtonBase.Command="{Binding Download}"
+					UIElement.Visibility="{Binding DownloadVisibility}" />
+			</StackPanel>
+		</Grid>
+	</Grid>
+</UserControl>
